@@ -14,6 +14,8 @@ Outputs: reports/sample_patient_report.md.
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import pandas as pd
 
 from . import config
@@ -42,20 +44,29 @@ def score_band(p: float) -> str:
     return f"{risk_band(p)} model score"
 
 
+@lru_cache(maxsize=1)
+def _baseline() -> dict:
+    """Cohort baseline, computed once per process. Read-only: never writes to disk."""
+    return _cohort_baseline(load_processed(save=False))
+
+
 def explain_prediction(input_record: dict, top_k: int = 4) -> dict:
     """Local explanation for one patient record (see module docstring)."""
-    bundle = load_model()
-    model = bundle["model"]
-    df = load_processed()
-    base = _cohort_baseline(df)
+    model = load_model()["model"]
+    base = _baseline()
 
-    score = _score(model, input_record)
-    contribs = {}
+    # Score the record and its 13 one-feature-at-a-time perturbations in a single
+    # batch (row 0 = actual record). Identical math to scoring them one by one.
+    rows = [dict(input_record)]
     for f in config.FEATURES:
         perturbed = dict(input_record)
         perturbed[f] = base[f]
-        # score(actual) - score(feature -> baseline): + => feature pushes score up
-        contribs[f] = score - _score(model, perturbed)
+        rows.append(perturbed)
+    X = pd.DataFrame([{f: r.get(f) for f in config.FEATURES} for r in rows])
+    scores = model.predict_proba(X)[:, 1]
+    score = float(scores[0])
+    # score(actual) - score(feature -> baseline): + => feature pushes score up
+    contribs = {f: score - float(s) for f, s in zip(config.FEATURES, scores[1:])}
 
     def fmt(items):
         return [{"feature": f,
@@ -88,7 +99,7 @@ def _factor_rows(factors):
 
 def build_report(record: dict) -> str:
     exp = explain_prediction(record)
-    df = load_processed()
+    df = load_processed(save=False)
     base = _cohort_baseline(df)
 
     inputs = "\n".join(
