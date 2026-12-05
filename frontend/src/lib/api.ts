@@ -35,6 +35,7 @@ export type PredictErrorKind =
   | "validation"
   | "unreachable"
   | "server"
+  | "busy"
   | "timeout";
 
 export type PredictResult =
@@ -62,6 +63,7 @@ export async function predict(record: PatientRecord): Promise<PredictResult> {
       return { ok: true, data };
     }
     if (res.status === 422) return { ok: false, kind: "validation" };
+    if (res.status === 429) return { ok: false, kind: "busy" };
     return { ok: false, kind: "server" };
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
@@ -82,6 +84,8 @@ export const ERROR_COPY: Record<PredictErrorKind, string> = {
     "The model service is waking up or unavailable. The rest of the site still works — try again in a moment, or read the Results page meanwhile.",
   server:
     "The model couldn't score that pattern just now. Nothing was stored. Please try again.",
+  busy:
+    "Too many scoring requests from this connection. Wait about a minute and try again. Nothing was stored.",
   timeout:
     "That took too long to score. Try again, or load a preset pattern.",
 };

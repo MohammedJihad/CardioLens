@@ -158,3 +158,24 @@ and expose `$PORT` the same way.
 - Deploying changes **none** of the frozen science (`src/ models/ reports/ data/ notebooks/ tests/`); the model artifact is unchanged.
 
 *CardioLens is an educational ML demo on historical public research data — not medical advice.*
+
+## API protection settings (added December 2026)
+
+The API ships with built-in, dependency-free protection (`api/protection.py`):
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `RATE_LIMIT_PER_MINUTE` | `30` | `POST /predict` requests allowed per client address per 60 s (then HTTP 429 + `Retry-After`) |
+| `MAX_BODY_BYTES` | `4096` | Larger request bodies get HTTP 413 (a real request is under 300 bytes) |
+
+- The start commands in `render.yaml` and the `Dockerfile` pass `--proxy-headers
+  --forwarded-allow-ips='*'` so the limiter sees the real caller behind the host's
+  proxy. Only use that flag where the API is reachable **only** through the
+  host's proxy (true on Render, Fly, Railway, HF Spaces).
+- Limits are per process: with several workers/instances each keeps its own
+  table. This is abuse protection for a free demo, not DDoS defence.
+- Request bodies are never stored or logged; 422 responses do not echo inputs.
+- `GET /ready` returns 503 until the model loads and scores a reference record —
+  point the host's health check at `/ready` if it supports readiness probes.
+- Measured locally (`python quality/load_test.py`): see
+  `quality/load_test_results.json`.

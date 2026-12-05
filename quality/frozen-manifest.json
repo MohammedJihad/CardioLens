@@ -84,5 +84,5 @@
   "src/train.py": "e886a29a7795a7d21b0c71b78c0efe1dc92deefc84b7fcb4ad83e6061bda34fe",
   "src/uncertainty.py": "4c5d8ffbdb0ff10486eabcf5067553a5f618670043584415c4c89e2b7bdedf87",
   "tests/conftest.py": "65e37ce226388f66c83c5f5921f7483e1cfd408f4dbc80c6162c0d18a26e43ee",
-  "tests/test_pipeline.py": "04543e16b6d1a253b4c3252808c255b72aa1eb4cb3be184011348472d8e18a89"
+  "tests/test_pipeline.py": "8a4d24861bde1d960fb24ccf8e8966c8747803f317b02f128ee9ca0cd31f8375"
 }

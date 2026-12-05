@@ -69,13 +69,23 @@ Switzerland's earlier AUC was *inflated* by the bug; the other two were deflated
 - `/evidence` reads a copy of `provenance.json` inside `frontend/` (a test keeps
   the copies identical) so a Vercel build rooted at `frontend/` still resolves it.
 
-## Not changed (still open)
-- The protected test that expects a removed Streamlit app still fails — an owner
-  decision, deliberately not bypassed.
-- Model choice (Random Forest + isotonic), the `ca`/`thal` clinical-circularity
-  issue, and saturated 1.0 scores are documented in
-  `docs/audit/CardioLens_Independent_Assessment_AR.md` but not addressed here.
-- No rate limiting on the API.
+## Follow-up work (December 2026, second pass — uncommitted at time of writing)
+- **Streamlit test retired**: replaced by tests of the shipped app (readiness,
+  model info, explanation shape, score equality, unknown-field rejection without
+  echoing inputs, rate limit, body cap, security headers, CORS, limiter memory
+  bound, snapshot-vs-report equality, /try labels vs `CANONICAL_MEANING`).
+- **API protection** (`api/protection.py`): per-client rate limit on /predict,
+  body-size cap, security headers, `/ready` probe, startup warm-up, 422 without
+  input echo, `extra="forbid"`. `/predict` now scores once instead of twice.
+  Load/concurrency results: `quality/load_test_results.json`.
+- **Dossier PDF corrected** in place by
+  `docs/final-dossier/build/update_dossier_2026_12.py` (numbers re-typeset in the
+  PDF's own fonts, three charts regenerated from `reports/`); original archived
+  in `docs/final-dossier/superseded/2026-06_original/`.
+- Still open by design: model choice (Random Forest + isotonic), the `ca`/`thal`
+  clinical-circularity issue and saturated 1.0 scores belong to the frozen 1.x
+  model; CardioLens 2.0 research (`research/cardiolens2/`) addresses them with an
+  independent model rather than by editing the historical one.
 
 ## Frozen-file guard
 `quality/frozen-manifest.json` was regenerated after this correction, so
