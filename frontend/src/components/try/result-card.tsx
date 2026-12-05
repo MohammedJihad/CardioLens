@@ -35,7 +35,7 @@ export function ResultCard({ data }: { data: PredictionResponse }) {
           <h2 className="text-2xl leading-snug">What moved this score</h2>
           <p className="mt-s2 max-w-measure text-base leading-normal text-muted">
             Within this model, these inputs pushed the score up or down. This is a
-            model-based explanation — it is not causal and not medical advice.
+            model-based, one-feature-at-a-time comparison against cohort reference values. These changes do not add up to the score and are not SHAP values. They are not causal and are not medical advice.
           </p>
           <div className="mt-s5">
             <FactorBars

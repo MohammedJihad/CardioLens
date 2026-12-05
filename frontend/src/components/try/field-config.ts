@@ -8,7 +8,7 @@
  *
  * Coded categorical features (cp/restecg/slope/ca/thal) render as labelled
  * <select>s. Each option pairs the integer value the API expects with the
- * DOCUMENTED UCI label from this project's own schema/config — no invented
+ * VERIFIED recoded label from the independent UCI record reconciliation — no invented
  * clinical names (see src/schema.py ENCODINGS / UCI_TO_CANONICAL and
  * src/config.py FEATURE_LABELS). `ca` stays a plain numeric select (0–4).
  * Binary features use neutral Yes/No (and Female/Male) selects. The value the
@@ -56,10 +56,10 @@ export const FIELDS: FieldDef[] = [
   {
     name: "cp", label: "Chest pain type", group: "Vitals & labs", min: 0, max: 3, step: 1, integer: true,
     options: [
-      { value: 0, label: "0 — typical angina" },
+      { value: 0, label: "0 — asymptomatic" },
       { value: 1, label: "1 — atypical angina" },
       { value: 2, label: "2 — non-anginal pain" },
-      { value: 3, label: "3 — asymptomatic" },
+      { value: 3, label: "3 — typical angina" },
     ],
   },
   { name: "trestbps", label: "Resting blood pressure", group: "Vitals & labs", min: 80, max: 220, step: 1, integer: false, unit: "mmHg" },
@@ -75,9 +75,9 @@ export const FIELDS: FieldDef[] = [
   {
     name: "restecg", label: "Resting ECG result", group: "ECG & exercise", min: 0, max: 2, step: 1, integer: true,
     options: [
-      { value: 0, label: "0 — normal" },
-      { value: 1, label: "1 — ST-T wave abnormality" },
-      { value: 2, label: "2 — left ventricular hypertrophy" },
+      { value: 0, label: "0 — left ventricular hypertrophy" },
+      { value: 1, label: "1 — normal" },
+      { value: 2, label: "2 — ST-T wave abnormality" },
     ],
   },
   { name: "thalach", label: "Maximum heart rate", group: "ECG & exercise", min: 60, max: 220, step: 1, integer: false, unit: "bpm" },
@@ -92,9 +92,9 @@ export const FIELDS: FieldDef[] = [
   {
     name: "slope", label: "ST slope", group: "ECG & exercise", min: 0, max: 2, step: 1, integer: true,
     options: [
-      { value: 0, label: "0 — upsloping" },
+      { value: 0, label: "0 — downsloping" },
       { value: 1, label: "1 — flat" },
-      { value: 2, label: "2 — downsloping" },
+      { value: 2, label: "2 — upsloping" },
     ],
   },
   {
@@ -108,11 +108,11 @@ export const FIELDS: FieldDef[] = [
     ],
   },
   {
-    name: "thal", label: "Thalassemia result", group: "ECG & exercise", min: 0, max: 3, step: 1, integer: true,
+    name: "thal", label: "Thallium test result", group: "ECG & exercise", min: 0, max: 3, step: 1, integer: true,
     options: [
       { value: 0, label: "0 — unknown" },
-      { value: 1, label: "1 — normal" },
-      { value: 2, label: "2 — fixed defect" },
+      { value: 1, label: "1 — fixed defect" },
+      { value: 2, label: "2 — normal" },
       { value: 3, label: "3 — reversible defect" },
     ],
   },

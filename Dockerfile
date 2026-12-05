@@ -13,9 +13,8 @@ RUN pip install --no-cache-dir -r api/requirements.txt
 # Copy the project (model, src, raw data, reports, config)
 COPY . .
 
-# Regenerate the processed dataset the explanation step reads at runtime
-# (data/processed/*.csv is gitignored; data/raw/heart_cleveland.csv is committed)
-RUN python -m src.data
+# Use the packaged frozen dataset; never regenerate research assets during build.
+# Release gate: legacy explanation code still writes at request time; see docs/evolution/DECISIONS.md.
 
 # Most hosts inject $PORT (Render/Railway/Fly). HF Spaces expects 7860 — set PORT there.
 ENV PORT=8000

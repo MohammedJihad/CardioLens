@@ -39,7 +39,7 @@ export function Navigation() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-s2 md:flex">
+        <ul className="hidden items-center gap-s2 xl:flex">
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href);
             return (
@@ -70,7 +70,7 @@ export function Navigation() {
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-border bg-subtle text-ink transition-colors duration-fast hover:bg-border focus-visible:outline-focus md:hidden"
+            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full border border-border bg-subtle text-ink transition-colors duration-fast hover:bg-border focus-visible:outline-focus xl:hidden"
           >
             <span aria-hidden="true" className="text-base leading-none">
               {open ? "✕" : "☰"}
@@ -83,7 +83,7 @@ export function Navigation() {
       {open ? (
         <ul
           id="mobile-nav"
-          className="border-t border-border bg-surface px-s5 py-s3 md:hidden"
+          className="border-t border-border bg-surface px-s5 py-s3 xl:hidden"
         >
           {NAV_LINKS.map((link) => {
             const active = isActive(pathname, link.href);

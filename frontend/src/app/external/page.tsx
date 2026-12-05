@@ -27,7 +27,7 @@ const BEATS: { eyebrow: string; line: React.ReactNode; caveat: string }[] = [
     line: (
       <>Ranking ability held up reasonably: ROC-AUC {fmt3(e.hungarian.roc_auc)}.</>
     ),
-    caveat: "Discrimination partly transfers.",
+    caveat: "Historical estimate; interpretation pending encoding review.",
   },
   {
     eyebrow: "New cohort — VA",
@@ -39,7 +39,7 @@ const BEATS: { eyebrow: string; line: React.ReactNode; caveat: string }[] = [
     line: (
       <>ROC-AUC {fmt3(e.switzerland.roc_auc)}, but the probabilities drifted.</>
     ),
-    caveat: "Calibration is the first thing to break.",
+    caveat: "Probability quality requires separate assessment.",
   },
   {
     eyebrow: "The catch — calibration",
@@ -55,11 +55,11 @@ const BEATS: { eyebrow: string; line: React.ReactNode; caveat: string }[] = [
     eyebrow: "Why — missing features",
     line: (
       <>
-        Two of the model&apos;s strongest inputs were {e.missing_range} missing in
+        The major-vessel feature was {e.missing_range_ca} missing in
         these cohorts.
       </>
     ),
-    caveat: "The model leaned on signals the new data barely had.",
+    caveat: "Missingness, population differences and encoding errors are confounded here.",
   },
 ];
 

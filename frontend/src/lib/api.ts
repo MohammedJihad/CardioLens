@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Minimal client for the FastAPI model service.
  *
  * - Base URL from NEXT_PUBLIC_API_BASE_URL (default http://127.0.0.1:8000).
@@ -58,6 +58,7 @@ export async function predict(record: PatientRecord): Promise<PredictResult> {
 
     if (res.ok) {
       const data = (await res.json()) as PredictionResponse;
+      if (!validPrediction(data)) return { ok: false, kind: "server" };
       return { ok: true, data };
     }
     if (res.status === 422) return { ok: false, kind: "validation" };
@@ -85,3 +86,17 @@ export const ERROR_COPY: Record<PredictErrorKind, string> = {
     "That took too long to score. Try again, or load a preset pattern.",
 };
 
+
+/** Reject malformed wire data before rendering a score or factor width. */
+export function validPrediction(value: unknown): value is PredictionResponse {
+  if (!value || typeof value !== "object") return false;
+  const v = value as Record<string, unknown>;
+  const probability = (x: unknown) => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 1;
+  const factors = (x: unknown, direction: string) => Array.isArray(x) && x.every(f =>
+    f && typeof f.feature === "string" && f.direction === direction && probability(f.magnitude));
+  return probability(v.model_score) && probability(v.default_threshold) &&
+    (v.selected_threshold === null || probability(v.selected_threshold)) &&
+    typeof v.above_default_threshold === "boolean" &&
+    [v.model, v.score_band, v.disclaimer].every(x => typeof x === "string") &&
+    factors(v.top_positive_factors, "up") && factors(v.top_negative_factors, "down");
+}

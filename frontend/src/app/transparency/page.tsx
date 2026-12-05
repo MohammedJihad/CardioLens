@@ -49,8 +49,8 @@ const METHODOLOGY = [
   },
   { title: "Target-inversion fix", detail: "a labeling bug found and corrected." },
   {
-    title: "Harmonized encodings",
-    detail: "cohorts made comparable before testing.",
+    title: "Encoding audit pending",
+    detail: "source reconciliation found mismatches; see Evidence.",
   },
 ];
 

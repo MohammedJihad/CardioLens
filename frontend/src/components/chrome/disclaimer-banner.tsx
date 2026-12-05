@@ -16,6 +16,9 @@ export function DisclaimerBanner() {
           not a medical verdict and not a clinical tool.
         </span>
       </div>
+      <p className="mx-auto max-w-container px-s5 pb-s3 text-sm text-muted">
+        Research audit: external results have unresolved category-encoding issues. <a className="underline" href="/evidence">Read the evidence note</a>.
+      </p>
     </div>
   );
 }

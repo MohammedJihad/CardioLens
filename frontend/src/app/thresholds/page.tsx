@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ThresholdExplorer } from "@/components/threshold-explorer";
 import { SectionHeader } from "@/components/section-header";
 import { TickDivider } from "@/components/tick-divider";
 import { Card } from "@/components/ui/card";
@@ -106,11 +107,7 @@ export default function ThresholdsPage() {
         {t.fn_selected} but raises false positives from {m.confusion.fp} to {t.fp}.
       </ChartCaveat>
 
-      <div className="mt-s5">
-        <NotInSnapshot detail={`The report snapshot holds only the single ${fmtThreshold(
-          t.selected
-        )} operating-point row, not a full sweep of sensitivity/specificity across every threshold. We show the before/after above rather than drawing a sweep curve we don't have the data for; a full curve would need the per-threshold series added to the report.`} />
-      </div>
+      <ThresholdExplorer />
 
       <TickDivider className="my-s8" />
 
@@ -124,11 +121,11 @@ export default function ThresholdsPage() {
         <MetricCard
           label="Brier score"
           value={fmt3(m.brier)}
-          sub="internal calibration error (lower is better)"
+          sub="overall probabilistic error (lower is better)"
         />
       </div>
       <div className="mt-s5">
-        <NotInSnapshot detail="The per-bin calibration curve (predicted vs observed by probability band) isn't in the report snapshot, so we don't plot it here. The headline Brier score above is the calibration summary we do have; the External test page shows how calibration weakened on unseen cohorts." />
+        <NotInSnapshot detail="The per-bin calibration curve (predicted vs observed by probability band) isn't in the report snapshot, so we don't plot it here. The headline Brier score above is the probabilistic score we do have; the External test page shows how calibration weakened on unseen cohorts." />
         <ChartCaveat>
           Calibration held internally and weakened externally — see the External test.
         </ChartCaveat>
