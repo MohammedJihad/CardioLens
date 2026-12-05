@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "reports"
 OUT_DIR = ROOT / "web-data"
 OUT_FILE = OUT_DIR / "reports-summary.json"
+FRONTEND_FILE = ROOT / "frontend" / "src" / "data" / "reports-summary.json"
 
 SOURCES = [
     "reports/metrics.json",
@@ -97,6 +98,7 @@ def build_external() -> dict:
                 "label": row["cohort"].strip(),
                 "n": int(row["n"]),
                 "disease_rate": r3(row["disease_rate"]),
+                "mean_score": r3(row["mean_score"]),   # calibration-in-the-large
                 "roc_auc": r3(row["roc_auc"]),
                 "roc_auc_ci": _ci(row["roc_auc_ci"]),
                 "pr_auc": r3(row["pr_auc"]),
@@ -137,7 +139,9 @@ def main() -> None:
     summary = build_summary()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     text = json.dumps(summary, indent=2, ensure_ascii=False)
-    OUT_FILE.write_text(text + "\n", encoding="utf-8")
+    # Write both copies from one serialisation so they can never drift apart.
+    for out in (OUT_FILE, FRONTEND_FILE):
+        out.write_text(text + "\n", encoding="utf-8")
     print(text)
 
 

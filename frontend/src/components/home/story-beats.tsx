@@ -26,7 +26,7 @@ const BEATS = [
     headline: "Then we tried to break it.",
     intro:
       "We ran the same frozen model on cohorts it had never seen. Its ability to rank cases partly survived; its calibrated probabilities did not.",
-    caveat: "Discrimination partially transfers; calibration does not.",
+    caveat: "Ranking partly transfers; probabilities do not.",
   },
 ];
 

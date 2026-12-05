@@ -27,7 +27,7 @@ const BEATS: { eyebrow: string; line: React.ReactNode; caveat: string }[] = [
     line: (
       <>Ranking ability held up reasonably: ROC-AUC {fmt3(e.hungarian.roc_auc)}.</>
     ),
-    caveat: "Historical estimate; interpretation pending encoding review.",
+    caveat: "Corrected December 2026 after an encoding fix — see Evidence.",
   },
   {
     eyebrow: "New cohort — VA",
@@ -45,11 +45,11 @@ const BEATS: { eyebrow: string; line: React.ReactNode; caveat: string }[] = [
     eyebrow: "The catch — calibration",
     line: (
       <>
-        Brier score worsened across cohorts ({fmt3(e.hungarian.brier)} →{" "}
-        {fmt3(e.va.brier)}).
+        On VA the average score was {fmt3(e.va.mean_score)}, while{" "}
+        {fmt3(e.va.disease_rate)} of patients had disease.
       </>
     ),
-    caveat: "Good ranking can hide bad calibration.",
+    caveat: "Good ranking can hide badly calibrated probabilities.",
   },
   {
     eyebrow: "Why — missing features",
@@ -59,7 +59,7 @@ const BEATS: { eyebrow: string; line: React.ReactNode; caveat: string }[] = [
         these cohorts.
       </>
     ),
-    caveat: "Missingness, population differences and encoding errors are confounded here.",
+    caveat: "Missingness, base rates and population differences are confounded here.",
   },
 ];
 
@@ -112,8 +112,8 @@ export default function ExternalPage() {
       <Card className="border-l-2 border-l-accent p-s6">
         <p className="eyebrow mb-s3">The gap that matters</p>
         <p className="max-w-measure font-display text-3xl leading-snug text-ink">
-          Discrimination partially transfers. Calibration does not. That gap is the
-          most important thing on this whole site.
+          Ranking partly transfers. Probabilities do not. That gap is the most
+          important thing on this whole site.
         </p>
         <p className="mt-s5 font-mono text-2xs text-muted">
           Retrospective educational validation on historical public research data.

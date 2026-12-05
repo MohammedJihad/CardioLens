@@ -15,7 +15,7 @@ export const NAV_LINKS = [
 export const SITE = {
   name: "CardioLens",
   tagline: "A calibrated lens on heart-disease research data.",
-  // Educational repo link placeholder â€” wired in a later phase / by the owner.
+  // Educational repo link placeholder — wired in a later phase / by the owner.
   repoUrl: "https://github.com/MohammedJihad/CardioLens",
 } as const;
 

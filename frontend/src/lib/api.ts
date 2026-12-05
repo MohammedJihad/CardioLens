@@ -79,7 +79,7 @@ export const ERROR_COPY: Record<PredictErrorKind, string> = {
   validation:
     "Some fields need a valid value before the model can score this pattern.",
   unreachable:
-    "The model service is waking up or unavailable. The rest of the site still works â€” try again in a moment, or read the Results page meanwhile.",
+    "The model service is waking up or unavailable. The rest of the site still works — try again in a moment, or read the Results page meanwhile.",
   server:
     "The model couldn't score that pattern just now. Nothing was stored. Please try again.",
   timeout:

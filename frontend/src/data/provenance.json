@@ -1,0 +1,44 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/45/heart+disease.zip",
+  "license": "CC BY 4.0",
+  "citation": "Janosi et al., UCI Heart Disease, DOI 10.24432/C52P4X",
+  "method": "Exact matching on eight unchanged numeric/binary fields; only unique source matches retained. No model scoring or data modification.",
+  "rows": 303,
+  "uniquely_matched": 303,
+  "mappings": {
+    "cp": {
+      "1.0 -> 3": 23,
+      "3.0 -> 2": 87,
+      "2.0 -> 1": 50,
+      "4.0 -> 0": 143
+    },
+    "slope": {
+      "3.0 -> 0": 21,
+      "1.0 -> 2": 142,
+      "2.0 -> 1": 140
+    },
+    "thal": {
+      "6.0 -> 1": 18,
+      "3.0 -> 2": 166,
+      "7.0 -> 3": 117,
+      "? -> 0": 2
+    },
+    "restecg": {
+      "2.0 -> 0": 147,
+      "0.0 -> 1": 152,
+      "1.0 -> 2": 4
+    },
+    "target": {
+      "0 -> 1": 165,
+      "2 -> 0": 36,
+      "1 -> 0": 54,
+      "3 -> 0": 35,
+      "4 -> 0": 13
+    }
+  },
+  "files": {
+    "uci-heart.zip": "b17cd273da9ce1caa4710fce80227ea454d4dbf9fcbc8e6a9121672751563adc",
+    "uci-heart\\processed.cleveland.data": "a74b7efa387bc9d108d7d0115d831fe9b414b29ae7124f331b622b4efa0427c8",
+    "baseline\\CardioLens-main\\data\\raw\\heart_cleveland.csv": "e31e52eb5ee890c1a11a3baef3df95e8174718d5b94b0a8b77665ec3c07328ff"
+  }
+}

@@ -27,3 +27,28 @@ test('verified categories preserve numeric contract and source semantics', () =>
   assert.match(label('thal',2),/normal/);
   assert.equal(FIELDS.length,13);
 });
+
+test('snapshots and provenance copies cannot drift from their sources', () => {
+  const read = (p) => fs.readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(read('src/data/reports-summary.json'), read('../web-data/reports-summary.json'));
+  assert.deepEqual(JSON.parse(read('src/data/provenance.json')), JSON.parse(read('../docs/evolution/provenance.json')));
+});
+
+test('category labels come from the same meaning table as the Python schema', () => {
+  const { FIELDS } = moduleFrom('src/components/try/field-config.ts');
+  const schema = fs.readFileSync('../src/schema.py', 'utf8');
+  for (const name of ['cp', 'slope', 'restecg', 'thal']) {
+    for (const opt of FIELDS.find(f => f.name === name).options) {
+      const meaning = opt.label.split('—')[1].trim();
+      assert.ok(schema.includes(`${opt.value}: "${meaning}"`), `${name}=${opt.value} "${meaning}" not in CANONICAL_MEANING`);
+    }
+  }
+});
+
+test('source files contain no UTF-8 mojibake', () => {
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
+    e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]);
+  for (const f of walk('src').filter(f => /\.(tsx?|json|css)$/.test(f))) {
+    assert.ok(!/â€|Ã[\u0080-¿]/.test(fs.readFileSync(f, 'utf8')), `mojibake in ${f}`);
+  }
+});

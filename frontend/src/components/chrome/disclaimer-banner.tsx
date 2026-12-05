@@ -17,7 +17,7 @@ export function DisclaimerBanner() {
         </span>
       </div>
       <p className="mx-auto max-w-container px-s5 pb-s3 text-sm text-muted">
-        Research audit: external results have unresolved category-encoding issues. <a className="underline" href="/evidence">Read the evidence note</a>.
+        Correction (December 2026): external results and input labels were regenerated after a category-encoding fix. <a className="underline" href="/evidence">Read what changed</a>.
       </p>
     </div>
   );

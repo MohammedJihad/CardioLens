@@ -5,7 +5,7 @@
     "reports/external_validation_metrics.csv"
   ],
   "year": 2026,
-  "note": "Values copied verbatim from the frozen research reports and re-rounded for display only \u2014 nothing here is recomputed. Educational ML demo; model scores on historical public research data, not medical advice.",
+  "note": "Values copied verbatim from the frozen research reports and re-rounded for display only — nothing here is recomputed. Educational ML demo; model scores on historical public research data, not medical advice.",
   "metrics": {
     "roc_auc": 0.892,
     "pr_auc": 0.853,
@@ -39,15 +39,16 @@
       "label": "Hungarian",
       "n": 294,
       "disease_rate": 0.361,
-      "roc_auc": 0.857,
+      "mean_score": 0.28,
+      "roc_auc": 0.874,
       "roc_auc_ci": [
-        0.81,
-        0.902
+        0.829,
+        0.916
       ],
-      "pr_auc": 0.753,
-      "brier": 0.178,
-      "sens_at_0.2": 0.887,
-      "spec_at_0.2": 0.638,
+      "pr_auc": 0.808,
+      "brier": 0.15,
+      "sens_at_0.2": 0.906,
+      "spec_at_0.2": 0.596,
       "ca_missing_pct": 99.0,
       "thal_missing_pct": 90.0
     },
@@ -55,15 +56,16 @@
       "label": "VA Long Beach",
       "n": 200,
       "disease_rate": 0.745,
-      "roc_auc": 0.672,
+      "mean_score": 0.437,
+      "roc_auc": 0.723,
       "roc_auc_ci": [
-        0.581,
-        0.754
+        0.643,
+        0.798
       ],
-      "pr_auc": 0.83,
-      "brier": 0.339,
-      "sens_at_0.2": 0.866,
-      "spec_at_0.2": 0.314,
+      "pr_auc": 0.859,
+      "brier": 0.274,
+      "sens_at_0.2": 0.919,
+      "spec_at_0.2": 0.294,
       "ca_missing_pct": 99.0,
       "thal_missing_pct": 83.0
     },
@@ -71,14 +73,15 @@
       "label": "Switzerland",
       "n": 123,
       "disease_rate": 0.935,
-      "roc_auc": 0.81,
+      "mean_score": 0.501,
+      "roc_auc": 0.739,
       "roc_auc_ci": [
-        0.623,
-        0.962
+        0.588,
+        0.907
       ],
-      "pr_auc": 0.981,
-      "brier": 0.337,
-      "sens_at_0.2": 0.974,
+      "pr_auc": 0.978,
+      "brier": 0.29,
+      "sens_at_0.2": 0.904,
       "spec_at_0.2": 0.375,
       "ca_missing_pct": 96.0,
       "thal_missing_pct": 42.0

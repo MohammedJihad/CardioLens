@@ -6,7 +6,7 @@ import { CardTable } from "@/components/transparency/card-table";
 import { ReportCard } from "@/components/transparency/report-card";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { reports } from "@/data/reports";
+import { reports, fmt3 } from "@/data/reports";
 
 export const metadata: Metadata = { title: "Transparency" };
 
@@ -280,30 +280,50 @@ export default function TransparencyPage() {
       <H3>External validation (Phase 5)</H3>
       <Lead>
         The deployed model, trained only on Cleveland, was applied unchanged to
-        three independent UCI cohorts (encodings harmonised). Result —{" "}
+        three further UCI cohorts from the same 1980s multi-centre study, after
+        translating their category codes into the training encoding (corrected
+        December 2026 — see{" "}
+        <Link href="/evidence" className="text-accent-text">
+          Evidence
+        </Link>
+        ). Result —{" "}
         <strong className="text-ink">
-          discrimination partially transfers, calibration does not
+          ranking partly transfers, probabilities do not
         </strong>
         .
       </Lead>
       <div className="mt-s5">
         <CardTable
-          caption="External validation across three independent UCI cohorts."
-          headers={["Cohort", "n", "Disease rate", "ROC-AUC", "Brier"]}
+          caption="External validation across three UCI cohorts (corrected encoding)."
+          headers={["Cohort", "n", "Disease rate", "Mean model score", "ROC-AUC", "Brier"]}
           rows={[
-            ["Cleveland (internal test)", "61", "0.46", "0.892", "0.137"],
-            ["Hungarian", "294", "0.36", "0.857", "0.178"],
-            ["VA Long Beach", "200", "0.75", "0.672", "0.339"],
-            ["Switzerland", "123", "0.94", "0.810", "0.337"],
+            [
+              "Cleveland (internal test)",
+              String(reports.metrics.n_test),
+              "—",
+              "—",
+              fmt3(reports.metrics.roc_auc),
+              fmt3(reports.metrics.brier),
+            ],
+            ...[reports.external.hungarian, reports.external.va, reports.external.switzerland].map((c) => [
+              c.label,
+              String(c.n),
+              fmt3(c.disease_rate),
+              fmt3(c.mean_score),
+              fmt3(c.roc_auc),
+              fmt3(c.brier),
+            ]),
           ]}
         />
       </div>
       <Lead>
-        ROC-AUC drops on every cohort (VA worst) and Brier worsens sharply
-        everywhere, because the model’s top features <code>ca</code>/<code>thal</code>{" "}
-        are missing in 83–99% of external rows (imputed with Cleveland’s mode) and
-        the base rates differ widely. Honest conclusion: the model would need
-        external recalibration/retraining before any use elsewhere.
+        ROC-AUC is lower on every cohort, and the average model score misses each
+        cohort’s observed rate — far below it on VA and Switzerland. Three causes
+        are confounded and cannot be separated here: very different base rates,
+        heavy missingness of the top features <code>ca</code>/<code>thal</code>{" "}
+        (imputed with Cleveland’s mode), and different populations. Honest
+        conclusion: the model would need local recalibration or retraining before
+        any use elsewhere.
       </Lead>
       <p className="mt-s3 max-w-measure text-sm leading-normal text-muted">
         See the{" "}
@@ -327,9 +347,15 @@ export default function TransparencyPage() {
       <Bullets
         items={[
           <>
+            <strong className="text-ink">v0.5 (December 2026):</strong> corrected the
+            category-code translation for external cohorts (chest pain, ST slope,
+            resting ECG, thallium) and the /try labels; external results regenerated
+            with the same frozen model. Superseded results are archived, not deleted.
+          </>,
+          <>
             <strong className="text-ink">v0.4 (Phase 5):</strong> external validation
-            on UCI Hungarian/VA/Switzerland cohorts — discrimination partially
-            transfers, calibration does not; documented honestly.
+            on UCI Hungarian/VA/Switzerland cohorts (its category translation was
+            later found to be wrong — see v0.5).
           </>,
           <>
             <strong className="text-ink">v0.3 (Phase 3):</strong> data card,
