@@ -1,0 +1,73 @@
+{
+ "repCV_full_LR(C=1)": "0.921 \u00b1 0.025",
+ "repCV_full_LR(C=0.1)": "0.920 \u00b1 0.026",
+ "repCV_full_RF": "0.909 \u00b1 0.029",
+ "repCV_core9_LR(C=0.1)": "0.880 \u00b1 0.033",
+ "repCV_core9_RF": "0.865 \u00b1 0.040",
+ "LOSO_core9_LR": {
+  "Cleveland": {
+   "auc": 0.873,
+   "brier": 0.163,
+   "mean_pred": 0.568,
+   "base": 0.457
+  },
+  "Hungarian": {
+   "auc": 0.883,
+   "brier": 0.162,
+   "mean_pred": 0.521,
+   "base": 0.361
+  },
+  "VA Long Beach": {
+   "auc": 0.749,
+   "brier": 0.167,
+   "mean_pred": 0.725,
+   "base": 0.745
+  },
+  "Switzerland": {
+   "auc": 0.735,
+   "brier": 0.176,
+   "mean_pred": 0.643,
+   "base": 0.935
+  }
+ },
+ "LOSO_all13_HGB_missing_indicators": {
+  "Cleveland": {
+   "auc": 0.874,
+   "brier": 0.181,
+   "mean_pred": 0.595,
+   "base": 0.457
+  },
+  "Hungarian": {
+   "auc": 0.884,
+   "brier": 0.204,
+   "mean_pred": 0.597,
+   "base": 0.361
+  },
+  "VA Long Beach": {
+   "auc": 0.712,
+   "brier": 0.208,
+   "mean_pred": 0.579,
+   "base": 0.745
+  },
+  "Switzerland": {
+   "auc": 0.758,
+   "brier": 0.182,
+   "mean_pred": 0.602,
+   "base": 0.935
+  }
+ },
+ "ClevelandOnly_core9_LR_external": {
+  "Hungarian": {
+   "auc": 0.878,
+   "brier": 0.13
+  },
+  "VA Long Beach": {
+   "auc": 0.737,
+   "brier": 0.178
+  },
+  "Switzerland": {
+   "auc": 0.748,
+   "brier": 0.176
+  }
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "test_auc": 0.8918,
+ "test_brier": 0.1371,
+ "test_unique_probs": 42,
+ "ca_eq_4_rows": 4,
+ "thal_eq_0_rows": 2,
+ "external": {
+  "Hungarian": {
+   "n": 294,
+   "base_rate": 0.361,
+   "reported_auc": 0.857,
+   "reported_brier": 0.178,
+   "reported_mean_pred": 0.234,
+   "corrected_auc": 0.874,
+   "corrected_brier": 0.15,
+   "corrected_mean_pred": 0.28
+  },
+  "VA Long Beach": {
+   "n": 200,
+   "base_rate": 0.745,
+   "reported_auc": 0.672,
+   "reported_brier": 0.339,
+   "reported_mean_pred": 0.346,
+   "corrected_auc": 0.723,
+   "corrected_brier": 0.274,
+   "corrected_mean_pred": 0.437
+  },
+  "Switzerland": {
+   "n": 123,
+   "base_rate": 0.935,
+   "reported_auc": 0.81,
+   "reported_brier": 0.337,
+   "reported_mean_pred": 0.413,
+   "corrected_auc": 0.739,
+   "corrected_brier": 0.29,
+   "corrected_mean_pred": 0.501
+  }
+ },
+ "ui_label_check": {
+  "cp": [
+   {
+    "code": 0,
+    "ui_label": "typical angina",
+    "true_meaning": "asymptomatic",
+    "train_disease_rate": 0.73,
+    "score": 0.106
+   },
+   {
+    "code": 1,
+    "ui_label": "atypical angina",
+    "true_meaning": "atypical angina",
+    "train_disease_rate": 0.18,
+    "score": 0.253
+   },
+   {
+    "code": 2,
+    "ui_label": "non-anginal pain",
+    "true_meaning": "non-anginal pain",
+    "train_disease_rate": 0.21,
+    "score": 0.253
+   },
+   {
+    "code": 3,
+    "ui_label": "asymptomatic",
+    "true_meaning": "typical angina",
+    "train_disease_rate": 0.3,
+    "score": 0.287
+   }
+  ],
+  "slope": [
+   {
+    "code": 0,
+    "ui_label": "upsloping",
+    "true_meaning": "downsloping",
+    "train_disease_rate": 0.57,
+    "score": 0.111
+   },
+   {
+    "code": 1,
+    "ui_label": "flat",
+    "true_meaning": "flat",
+    "train_disease_rate": 0.65,
+    "score": 0.253
+   },
+   {
+    "code": 2,
+    "ui_label": "downsloping",
+    "true_meaning": "upsloping",
+    "train_disease_rate": 0.25,
+    "score": 0.052
+   }
+  ],
+  "restecg": [
+   {
+    "code": 0,
+    "ui_label": "normal",
+    "true_meaning": "LV hypertrophy",
+    "train_disease_rate": 0.54,
+    "score": 0.241
+   },
+   {
+    "code": 1,
+    "ui_label": "ST-T abnormality",
+    "true_meaning": "normal",
+    "train_disease_rate": 0.37,
+    "score": 0.253
+   },
+   {
+    "code": 2,
+    "ui_label": "LV hypertrophy",
+    "true_meaning": "ST-T abnormality",
+    "train_disease_rate": 0.75,
+    "score": 0.253
+   }
+  ],
+  "thal": [
+   {
+    "code": 0,
+    "ui_label": "unknown",
+    "true_meaning": "missing(artefact)",
+    "train_disease_rate": 0.5,
+    "score": 0.507
+   },
+   {
+    "code": 1,
+    "ui_label": "normal",
+    "true_meaning": "fixed defect",
+    "train_disease_rate": 0.67,
+    "score": 0.41
+   },
+   {
+    "code": 2,
+    "ui_label": "fixed defect",
+    "true_meaning": "normal",
+    "train_disease_rate": 0.22,
+    "score": 0.253
+   },
+   {
+    "code": 3,
+    "ui_label": "reversible defect",
+    "true_meaning": "reversible defect",
+    "train_disease_rate": 0.76,
+    "score": 0.616
+   }
+  ]
+ },
+ "predict_latency_s_median": 2.383,
+ "14_raw_predicts_s": 1.775,
+ "joblib_load_s": 0.279,
+ "predict_response": {
+  "model_score": 1.0,
+  "score_band": "Very high model score",
+  "default_threshold": 0.5,
+  "above_default_threshold": true,
+  "selected_threshold": 0.2,
+  "model": "Random Forest",
+  "disclaimer": "Educational model score only \u2014 not a diagnosis, not medical advice, and not a medical device. No clinical validation.",
+  "top_positive_factors": [
+   {
+    "feature": "Thalassemia result",
+    "direction": "up",
+    "magnitude": 0.0722
+   }
+  ],
+  "top_negative_factors": []
+ }
+}
