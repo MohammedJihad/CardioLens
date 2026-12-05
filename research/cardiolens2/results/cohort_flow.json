@@ -1,0 +1,52 @@
+{
+  "flow": [
+    {
+      "step": "all NHANES participants, 1999-2008",
+      "n": 51623
+    },
+    {
+      "step": "aged 40-79 at exam",
+      "n": 14737
+    },
+    {
+      "step": "eligible for mortality linkage",
+      "n": 14721
+    },
+    {
+      "step": "examined (follow-up from exam available)",
+      "n": 14008
+    },
+    {
+      "step": "no self-reported prior CHD/angina/MI/HF/stroke",
+      "n": 11937
+    },
+    {
+      "step": "with >=120 months follow-up if alive",
+      "n": 11937
+    }
+  ],
+  "by_split": {
+    "development": {
+      "n": 6774,
+      "cvd_deaths_10y": 222,
+      "cvd_death_rate": 0.0328,
+      "other_deaths_10y": 683
+    },
+    "temporal_validation": {
+      "n": 5163,
+      "cvd_deaths_10y": 149,
+      "cvd_death_rate": 0.0289,
+      "other_deaths_10y": 460
+    }
+  },
+  "missing_pct": {
+    "sbp": 4.3,
+    "bp_med": 0.4,
+    "smoker": 0.1,
+    "diabetes": 0.1,
+    "bmi": 2.1,
+    "total_chol": 5.3,
+    "hdl": 5.3,
+    "hba1c": 4.3
+  }
+}

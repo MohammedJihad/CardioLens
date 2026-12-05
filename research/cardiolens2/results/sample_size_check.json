@@ -1,0 +1,19 @@
+{
+  "riley_criterion1_shrinkage_0.9": {
+    "tier0_office": {
+      "params": 13,
+      "r2_cs": 0.0357,
+      "n_required": 3209,
+      "n_available": 6774,
+      "events_per_param": 17.1
+    },
+    "tier1_labs": {
+      "params": 18,
+      "r2_cs": 0.0363,
+      "n_required": 4368,
+      "n_available": 6774,
+      "events_per_param": 12.3
+    }
+  },
+  "note": "Approximate: R2_cs estimated from the development CV log loss of logistic regression; parameters = columns after imputation indicators. Tree ensembles have far more effective parameters."
+}
