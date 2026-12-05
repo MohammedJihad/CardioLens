@@ -1,4 +1,7 @@
 # CardioLens — Educational ML Demo
+
+> **Historical record — superseded in part (December 2026).** The external-validation numbers below were produced with an incorrect category-code translation. They are kept unchanged as a record of what was reported at the time. Current results: `reports/external_validation_report.md`; details: `docs/evolution/CORRECTION_2026-12.md`.
+
 ### A Responsible Machine-Learning Case Study on Historical Heart-Disease Research Data
 
 > **Not medical advice.** Every figure is a *model score on historical public research data* — not a medical verdict and not a clinical tool. Generated June 2026. Companion to `CardioLens_Project_Dossier.pdf` (the premium, fully-designed version).

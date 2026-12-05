@@ -29,7 +29,9 @@ def load_test_predictions():
 
 def write_report(path, text: str) -> None:
     config.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    # Always UTF-8: the OS default (e.g. cp1256 on Arabic Windows) cannot encode
+    # characters such as "→" and silently produced mojibake in earlier builds.
+    path.write_text(text, encoding="utf-8")
 
 
 EDU_DISCLAIMER = (

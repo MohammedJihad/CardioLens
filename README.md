@@ -66,18 +66,20 @@ Because the test set is small, intervals are wide. For example, ROC-AUC is 0.892
 
 ## External validation
 
-The central lesson of CardioLens is that discrimination partially transfers, but calibration does not.
+The central lesson of CardioLens: ranking ability partly transfers to new sites, but the model's probabilities do not.
 
-The model was trained only on Cleveland and applied unchanged to three independent UCI cohorts.
+> **Correction (December 2026).** The first external validation translated the external cohorts' category codes (`cp`, `slope`, `restecg`, `thal`) into the training encoding incorrectly, and the /try form showed the same wrong labels. Both were fixed and the external results were regenerated with the same frozen model. Superseded outputs: `reports/superseded/2026-12_external_encoding_bug/`. Details: `docs/evolution/CORRECTION_2026-12.md`.
 
-| Cohort | n | ROC-AUC | Brier | ca / thal missing |
-|---|---:|---:|---:|---:|
-| Cleveland internal | 61 | 0.892 | 0.137 | not applicable |
-| Hungarian | 294 | 0.857 | 0.178 | 99% / 90% |
-| VA Long Beach | 200 | 0.672 | 0.339 | 99% / 83% |
-| Switzerland | 123 | 0.810 | 0.337 | 96% / 42% |
+The model was trained only on Cleveland and applied unchanged to three further UCI cohorts from the same 1980s multi-centre study (Detrano et al., 1989). "Mean score" is the model's average output; for a calibrated model it would be close to the observed disease rate.
 
-The model's strongest features, ca and thal, are often missing externally. This is one reason the model's probability calibration degrades outside the original training cohort.
+| Cohort | n | Disease rate | Mean score | ROC-AUC | Brier | ca / thal missing |
+|---|---:|---:|---:|---:|---:|---:|
+| Cleveland internal | 61 | — | — | 0.892 | 0.137 | not applicable |
+| Hungarian | 294 | 0.36 | 0.28 | 0.874 | 0.150 | 99% / 90% |
+| VA Long Beach | 200 | 0.74 | 0.44 | 0.723 | 0.274 | 99% / 83% |
+| Switzerland | 123 | 0.94 | 0.50 | 0.739 | 0.290 | 96% / 42% |
+
+Base-rate differences, heavy missingness of `ca`/`thal`, and population differences are all present and cannot be separated in this analysis.
 
 ---
 

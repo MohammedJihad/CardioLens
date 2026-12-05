@@ -20,22 +20,39 @@ CANONICAL_NUMERIC = ["age", "trestbps", "chol", "thalach", "oldpeak"]
 CANONICAL_CATEGORICAL = ["sex", "cp", "fbs", "restecg", "exang", "slope", "ca", "thal"]
 
 # Translation: ORIGINAL UCI value -> CANONICAL (training) value.
-# cp and slope are a clean "-1" shift.
+#
+# CORRECTED 2026-12 (see docs/evolution/CORRECTION_2026-12.md). The Kaggle
+# recoding is NOT a "-1" shift. Verified two independent ways:
+#   1. record-level reconciliation of all 303 rows against the original UCI
+#      processed.cleveland.data (docs/evolution/provenance.json), and
+#   2. category counts + disease-rate signatures (docs/audit/experiments/).
+# Meanings in the canonical (training) encoding:
+#   cp      0=asymptomatic 1=atypical angina 2=non-anginal pain 3=typical angina
+#   slope   0=downsloping  1=flat            2=upsloping
+#   restecg 0=LV hypertrophy 1=normal        2=ST-T wave abnormality
+#   thal    0=missing (Kaggle artefact) 1=fixed defect 2=normal 3=reversible defect
+# (`thal` is the thallium stress-test result, not thalassemia.)
+# The previous "-1 shift" table mis-mapped cp, slope and thal and left restecg
+# untranslated, which invalidated the first external-validation run.
 UCI_TO_CANONICAL = {
-    "cp": {1: 0, 2: 1, 3: 2, 4: 3},        # typical/atypical/non-anginal/asymptomatic
-    "slope": {1: 0, 2: 1, 3: 2},           # up / flat / down
-    # thal: 3=normal, 6=fixed defect, 7=reversible defect.
-    # NOTE: the current Kaggle CSV uses thal in {0,1,2,3} where the meaning of 0
-    # is ambiguous (often treated as missing/unknown). We map the three real UCI
-    # categories onto {1,2,3} and leave 0 reserved for unknown. This ambiguity
-    # is intentionally surfaced here and must be resolved (with documentation)
-    # at the start of Phase 1 before trusting any thal-dependent comparison.
-    "thal": {3: 1, 6: 2, 7: 3},
+    "cp": {1: 3, 2: 1, 3: 2, 4: 0},
+    "slope": {1: 2, 2: 1, 3: 0},
+    "restecg": {0: 1, 1: 2, 2: 0},
+    "thal": {3: 2, 6: 1, 7: 3},
+}
+
+# Human-readable meaning of each canonical code — the single source of truth for
+# UI labels and for the semantic tests in tests/test_pipeline.py.
+CANONICAL_MEANING = {
+    "cp": {0: "asymptomatic", 1: "atypical angina", 2: "non-anginal pain", 3: "typical angina"},
+    "slope": {0: "downsloping", 1: "flat", 2: "upsloping"},
+    "restecg": {0: "left ventricular hypertrophy", 1: "normal", 2: "ST-T wave abnormality"},
+    "thal": {0: "unknown", 1: "fixed defect", 2: "normal", 3: "reversible defect"},
 }
 
 ENCODINGS = {
-    "canonical": "training encoding (cp 0-3, slope 0-2, thal 0-3)",
-    "uci_original": "historical UCI encoding (cp 1-4, slope 1-3, thal 3/6/7)",
+    "canonical": "training encoding (Kaggle recoding; see CANONICAL_MEANING)",
+    "uci_original": "historical UCI encoding (cp 1-4, slope 1-3, restecg 0-2, thal 3/6/7)",
 }
 
 

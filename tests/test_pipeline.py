@@ -71,15 +71,52 @@ def test_kaggle_inverted_rule_flips_and_rejects_nonbinary():
 
 
 def test_schema_harmonize_remaps_uci_encodings():
-    """UCI-original cp/slope/thal translate into the canonical encoding."""
+    """UCI-original cp/slope/restecg/thal translate into the canonical encoding.
+
+    Expected values come from record-level reconciliation against the original
+    UCI file (docs/evolution/provenance.json), NOT from a "-1 shift" assumption.
+    """
     from src.schema import harmonize
-    df = pd.DataFrame({"cp": [1, 4], "slope": [1, 3], "thal": [3, 7]})
+    df = pd.DataFrame({"cp": [1, 4], "slope": [1, 3], "restecg": [0, 2], "thal": [3, 7]})
     out = harmonize(df, "uci_original")
-    assert list(out["cp"]) == [0, 3]
-    assert list(out["slope"]) == [0, 2]
-    assert list(out["thal"]) == [1, 3]
+    assert list(out["cp"]) == [3, 0]          # typical angina, asymptomatic
+    assert list(out["slope"]) == [2, 0]       # upsloping, downsloping
+    assert list(out["restecg"]) == [1, 0]     # normal, LV hypertrophy
+    assert list(out["thal"]) == [2, 3]        # normal, reversible defect
     # canonical encoding is returned untouched
     assert harmonize(df, "canonical").equals(df)
+
+
+def test_schema_mapping_matches_reconciled_provenance():
+    """Every pair in the reconciliation record must agree with UCI_TO_CANONICAL."""
+    import json
+    from src.schema import UCI_TO_CANONICAL
+    prov = json.loads((config.ROOT / "docs/evolution/provenance.json").read_text())
+    for field, pairs in prov["mappings"].items():
+        if field == "target":
+            continue
+        for pair in pairs:
+            src_val, dst_val = (s.strip() for s in pair.split("->"))
+            if src_val == "?":
+                continue  # missing in source -> Kaggle artefact code, not a real category
+            assert UCI_TO_CANONICAL[field][int(float(src_val))] == int(dst_val), (field, pair)
+
+
+def test_canonical_codes_have_expected_clinical_signature():
+    """Semantic contract: disease rate per canonical code must match its meaning.
+
+    Asymptomatic chest pain, flat/downsloping ST and reversible thallium defects
+    are the classic high-prevalence groups in this cohort; upsloping ST and a
+    normal thallium result are the low-prevalence groups. A future recoding
+    error flips these inequalities and fails here, even if the mapping table
+    itself is internally consistent.
+    """
+    df = load_processed(save=False)
+    rate = lambda f, v: df.loc[df[f] == v, config.TARGET].mean()  # noqa: E731
+    assert rate("cp", 0) > 0.6 > rate("cp", 1)          # asymptomatic >> atypical
+    assert rate("slope", 1) > 0.5 > rate("slope", 2)    # flat >> upsloping
+    assert rate("thal", 3) > 0.6 > rate("thal", 2)      # reversible >> normal
+    assert (df["restecg"] == 2).sum() < 10              # ST-T abnormality is the rare class
 
 
 def test_predict_one_schema():
@@ -406,3 +443,18 @@ def test_docs_have_no_stale_no_external_validation_claim():
         if not p.exists():
             continue
         assert "no external validation" not in p.read_text().lower()
+
+
+def test_inference_path_never_writes_to_disk(monkeypatch):
+    """The live /predict path (score + explanation) must be read-only."""
+    import src.patient_report as pr
+    from src.predict import EXAMPLE, predict_one
+    pr._baseline.cache_clear()
+
+    def _refuse(*_a, **_k):
+        raise AssertionError("inference attempted to write a file")
+
+    monkeypatch.setattr(pd.DataFrame, "to_csv", _refuse)
+    assert 0.0 <= predict_one(EXAMPLE)["model_score"] <= 1.0
+    out = pr.explain_prediction(EXAMPLE)
+    assert 0.0 <= out["model_score"] <= 1.0
