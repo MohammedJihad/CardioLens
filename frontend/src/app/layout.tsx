@@ -5,6 +5,7 @@ import { ThemeScript } from "@/components/chrome/theme-script";
 import { DisclaimerBanner } from "@/components/chrome/disclaimer-banner";
 import { Navigation } from "@/components/chrome/navigation";
 import { Footer } from "@/components/chrome/footer";
+import { SITE } from "@/lib/site";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -31,12 +32,25 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://cardiolens-psi.vercel.app"),
   title: {
-    default: "CardioLens — a calibrated lens on a heart-disease model",
-    template: "%s · CardioLens",
+    default: "CardioLens 2.0 — a research lens on cardiovascular risk models",
+    template: "%s · CardioLens 2.0",
   },
-  description:
-    "An educational ML demo that presents a frozen heart-disease model as a readable case study — model scores on historical public research data. Not medical advice.",
+  description: SITE.description,
+  openGraph: {
+    title: "CardioLens 2.0",
+    description: SITE.description,
+    type: "website",
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E1117" },
+  ],
 };
 
 export default function RootLayout({

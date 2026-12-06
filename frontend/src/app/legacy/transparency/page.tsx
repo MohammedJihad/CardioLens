@@ -283,7 +283,7 @@ export default function TransparencyPage() {
         three further UCI cohorts from the same 1980s multi-centre study, after
         translating their category codes into the training encoding (corrected
         December 2026 — see{" "}
-        <Link href="/evidence" className="text-accent-text">
+        <Link href="/legacy/evidence" className="text-accent-text">
           Evidence
         </Link>
         ). Result —{" "}
@@ -327,7 +327,7 @@ export default function TransparencyPage() {
       </Lead>
       <p className="mt-s3 max-w-measure text-sm leading-normal text-muted">
         See the{" "}
-        <Link href="/external" className="text-accent-text">
+        <Link href="/legacy/external" className="text-accent-text">
           External test
         </Link>{" "}
         page for per-feature missingness by cohort (ca{" "}
