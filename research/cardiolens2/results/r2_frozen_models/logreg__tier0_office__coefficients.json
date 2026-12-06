@@ -1,0 +1,68 @@
+{
+  "tier": "tier0_office",
+  "continuous": [
+    "age",
+    "sbp",
+    "bmi"
+  ],
+  "binary": [
+    "male",
+    "bp_med",
+    "smoker",
+    "diabetes"
+  ],
+  "continuous_impute_median": [
+    56.0,
+    126.0,
+    28.1
+  ],
+  "binary_impute_most_frequent": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "feature_names_out": [
+    "cont__age",
+    "cont__sbp",
+    "cont__bmi",
+    "cont__missingindicator_sbp",
+    "cont__missingindicator_bmi",
+    "bin__male",
+    "bin__bp_med",
+    "bin__smoker",
+    "bin__diabetes",
+    "bin__missingindicator_bp_med",
+    "bin__missingindicator_smoker",
+    "bin__missingindicator_diabetes"
+  ],
+  "scaler_mean": [
+    56.72698332914467,
+    129.21392868113148,
+    28.984900728826336,
+    0.043478260869565216,
+    0.020859512440311635
+  ],
+  "scaler_scale": [
+    11.122239748743958,
+    19.63334578009387,
+    6.214559254627449,
+    0.20393111999232305,
+    0.14291393627307356
+  ],
+  "coef": [
+    0.8654757157035913,
+    0.2804563985831932,
+    0.07374390918953634,
+    -0.0020333107295799372,
+    0.1487461797576108,
+    0.5054687119814244,
+    0.4477080329893735,
+    0.8732971332715902,
+    0.4894284153799954,
+    0.05174354499278751,
+    -0.05689121892343591,
+    -0.03403335195247591
+  ],
+  "intercept": -4.679807022292235
+}

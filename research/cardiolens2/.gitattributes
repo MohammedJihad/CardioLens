@@ -1,0 +1,2 @@
+# Frozen protocol texts are hashed byte-for-byte: never convert line endings.
+PROTOCOL*.frozen.md -text

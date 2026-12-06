@@ -39,3 +39,9 @@ unclear · ❌ disqualifying problem.
   public-use files).
 - US population; prior-CVD exclusion relies on self-report; public-use mortality
   data are perturbed; survey weights are not used in model fitting.
+
+## R2 external validation sources (added 2026-12-06, see PROTOCOL_R2.md)
+| Source | Size after exclusions | Role | Licence |
+|---|---|---|---|
+| NHANES III (1988–1994) adult/exam/lab + 2019 public-use LMF | 7,500 adults 40–79, 392 CVD deaths in 10 years | Primary external validation (different era and survey design) | Federal public domain; NCHS citation ✅ |
+| NHANES 2009–2010 + 2019 public-use LMF | 3,125 adults 40–79, 61 CVD deaths in 9 years | Supporting external validation (later cycle) | Federal public domain ✅ |
