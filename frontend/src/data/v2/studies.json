@@ -1,0 +1,7824 @@
+{
+ "study_a": {
+  "source": "https://github.com/MohammedJihad/CardioLens/blob/main/research/cardiolens2/results/study_a_results.json",
+  "protocol": "https://github.com/MohammedJihad/CardioLens/blob/main/research/cardiolens2/PROTOCOL.md",
+  "n_dev": 6774,
+  "n_val": 5163,
+  "events_dev": 222,
+  "events_val": 149,
+  "cv_repeats": 5,
+  "selection": {
+   "tier0_office": {
+    "selected": "logreg",
+    "best_by_log_loss": "catboost",
+    "within_1se": [
+     "logreg",
+     "catboost",
+     "lightgbm",
+     "xgboost",
+     "random_forest"
+    ],
+    "reason": "simplest model within 1 SE of best CV log loss that passes the calibration gate",
+    "table": [
+     {
+      "model": "catboost",
+      "ll": 0.12587,
+      "ll_sd": 0.00558,
+      "n": 25,
+      "auc": 0.78354,
+      "slope": 1.00097,
+      "o_e": 1.01993,
+      "ll_se": 0.00112
+     },
+     {
+      "model": "lightgbm",
+      "ll": 0.12591,
+      "ll_sd": 0.00566,
+      "n": 25,
+      "auc": 0.78192,
+      "slope": 0.96437,
+      "o_e": 1.00444,
+      "ll_se": 0.00113
+     },
+     {
+      "model": "logreg",
+      "ll": 0.12606,
+      "ll_sd": 0.00563,
+      "n": 25,
+      "auc": 0.78461,
+      "slope": 1.00908,
+      "o_e": 1.00026,
+      "ll_se": 0.00113
+     },
+     {
+      "model": "random_forest",
+      "ll": 0.12662,
+      "ll_sd": 0.005,
+      "n": 25,
+      "auc": 0.78365,
+      "slope": 1.13589,
+      "o_e": 1.00112,
+      "ll_se": 0.001
+     },
+     {
+      "model": "spline_logreg",
+      "ll": 0.12786,
+      "ll_sd": 0.00597,
+      "n": 25,
+      "auc": 0.77632,
+      "slope": 0.99082,
+      "o_e": 1.00272,
+      "ll_se": 0.00119
+     },
+     {
+      "model": "xgboost",
+      "ll": 0.12595,
+      "ll_sd": 0.00544,
+      "n": 25,
+      "auc": 0.78313,
+      "slope": 1.00245,
+      "o_e": 1.01197,
+      "ll_se": 0.00109
+     }
+    ]
+   },
+   "tier1_labs": {
+    "selected": "logreg",
+    "best_by_log_loss": "logreg",
+    "within_1se": [
+     "logreg",
+     "catboost",
+     "lightgbm",
+     "xgboost"
+    ],
+    "reason": "simplest model within 1 SE of best CV log loss that passes the calibration gate",
+    "table": [
+     {
+      "model": "catboost",
+      "ll": 0.12675,
+      "ll_sd": 0.00544,
+      "n": 25,
+      "auc": 0.7794,
+      "slope": 1.04288,
+      "o_e": 1.03122,
+      "ll_se": 0.00109
+     },
+     {
+      "model": "lightgbm",
+      "ll": 0.12648,
+      "ll_sd": 0.00541,
+      "n": 25,
+      "auc": 0.78052,
+      "slope": 0.97724,
+      "o_e": 1.00953,
+      "ll_se": 0.00108
+     },
+     {
+      "model": "logreg",
+      "ll": 0.12574,
+      "ll_sd": 0.00575,
+      "n": 25,
+      "auc": 0.78573,
+      "slope": 1.00483,
+      "o_e": 1.00022,
+      "ll_se": 0.00115
+     },
+     {
+      "model": "random_forest",
+      "ll": 0.12781,
+      "ll_sd": 0.00487,
+      "n": 25,
+      "auc": 0.7778,
+      "slope": 1.11027,
+      "o_e": 1.00125,
+      "ll_se": 0.00097
+     },
+     {
+      "model": "spline_logreg",
+      "ll": 0.128,
+      "ll_sd": 0.00617,
+      "n": 25,
+      "auc": 0.77333,
+      "slope": 0.98636,
+      "o_e": 1.00221,
+      "ll_se": 0.00123
+     },
+     {
+      "model": "xgboost",
+      "ll": 0.12599,
+      "ll_sd": 0.005,
+      "n": 25,
+      "auc": 0.78381,
+      "slope": 1.02997,
+      "o_e": 1.0172,
+      "ll_se": 0.001
+     }
+    ]
+   }
+  },
+  "temporal_validation": [
+   {
+    "model": "logreg",
+    "tier": "tier0_office",
+    "params": {
+     "clf__C": 10
+    },
+    "raw": {
+     "roc_auc": 0.7931,
+     "roc_auc_ci": [
+      0.76189,
+      0.82072
+     ],
+     "log_loss": 0.11546,
+     "log_loss_ci": [
+      0.10089,
+      0.13056
+     ],
+     "brier": 0.02726,
+     "scaled_brier": 0.02802,
+     "pr_auc": 0.09261,
+     "cal_slope": 0.94437,
+     "cal_intercept": -0.0429,
+     "o_e": 0.96127,
+     "ece": 0.00858,
+     "mean_pred": 0.03002,
+     "max_pred": 0.59387,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00174,
+     "top_decile_observed": 0.09496,
+     "top_decile_predicted": 0.12132,
+     "sens_at_7_5pct": 0.32215,
+     "spec_at_7_5pct": 0.91404,
+     "accuracy_at_0_5_for_reference_only": 0.97095,
+     "net_benefit_0.05": 0.00752,
+     "net_benefit_0.075": 0.00253,
+     "net_benefit_0.1": 0.00101,
+     "net_benefit_0.2": -0.00068,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00282,
+       0.00193,
+       517
+      ],
+      [
+       0.00494,
+       0.00387,
+       517
+      ],
+      [
+       0.00713,
+       0.00193,
+       517
+      ],
+      [
+       0.00995,
+       0.00388,
+       516
+      ],
+      [
+       0.01356,
+       0.00969,
+       516
+      ],
+      [
+       0.01859,
+       0.02326,
+       516
+      ],
+      [
+       0.02642,
+       0.03876,
+       516
+      ],
+      [
+       0.0382,
+       0.03295,
+       516
+      ],
+      [
+       0.05743,
+       0.07752,
+       516
+      ],
+      [
+       0.12132,
+       0.09496,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79292,
+     "roc_auc_ci": [
+      0.76173,
+      0.82061
+     ],
+     "log_loss": 0.11553,
+     "log_loss_ci": [
+      0.1011,
+      0.13048
+     ],
+     "brier": 0.02719,
+     "scaled_brier": 0.0304,
+     "pr_auc": 0.09255,
+     "cal_slope": 1.01705,
+     "cal_intercept": -0.04901,
+     "o_e": 0.95553,
+     "ece": 0.00725,
+     "mean_pred": 0.0302,
+     "max_pred": 0.53275,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00097,
+     "top_decile_observed": 0.0969,
+     "top_decile_predicted": 0.11455,
+     "sens_at_7_5pct": 0.31544,
+     "spec_at_7_5pct": 0.92082,
+     "accuracy_at_0_5_for_reference_only": 0.97095,
+     "net_benefit_0.05": 0.00756,
+     "net_benefit_0.075": 0.00287,
+     "net_benefit_0.1": 0.00099,
+     "net_benefit_0.2": -0.00039,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00372,
+       0.00193,
+       517
+      ],
+      [
+       0.0061,
+       0.00387,
+       517
+      ],
+      [
+       0.00845,
+       0.00193,
+       517
+      ],
+      [
+       0.01137,
+       0.00388,
+       516
+      ],
+      [
+       0.01502,
+       0.00969,
+       516
+      ],
+      [
+       0.02002,
+       0.02326,
+       516
+      ],
+      [
+       0.02758,
+       0.03682,
+       516
+      ],
+      [
+       0.03875,
+       0.03682,
+       516
+      ],
+      [
+       0.0566,
+       0.07364,
+       516
+      ],
+      [
+       0.11455,
+       0.0969,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "spline_logreg",
+    "tier": "tier0_office",
+    "params": {
+     "clf__C": 0.1
+    },
+    "raw": {
+     "roc_auc": 0.79974,
+     "roc_auc_ci": [
+      0.76667,
+      0.82855
+     ],
+     "log_loss": 0.11818,
+     "log_loss_ci": [
+      0.1038,
+      0.13393
+     ],
+     "brier": 0.02756,
+     "scaled_brier": 0.0172,
+     "pr_auc": 0.09452,
+     "cal_slope": 0.85978,
+     "cal_intercept": -0.10522,
+     "o_e": 0.90881,
+     "ece": 0.00828,
+     "mean_pred": 0.03175,
+     "max_pred": 1.0,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00252,
+     "top_decile_observed": 0.10078,
+     "top_decile_predicted": 0.13154,
+     "sens_at_7_5pct": 0.34899,
+     "spec_at_7_5pct": 0.91245,
+     "accuracy_at_0_5_for_reference_only": 0.97056,
+     "net_benefit_0.05": 0.00769,
+     "net_benefit_0.075": 0.00318,
+     "net_benefit_0.1": 0.00049,
+     "net_benefit_0.2": -0.00107,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00479,
+       0.00387,
+       517
+      ],
+      [
+       0.00718,
+       0.00193,
+       517
+      ],
+      [
+       0.00892,
+       0.00387,
+       517
+      ],
+      [
+       0.01121,
+       0.00388,
+       516
+      ],
+      [
+       0.01431,
+       0.00775,
+       516
+      ],
+      [
+       0.0188,
+       0.02326,
+       516
+      ],
+      [
+       0.02624,
+       0.02907,
+       516
+      ],
+      [
+       0.03764,
+       0.0407,
+       516
+      ],
+      [
+       0.05708,
+       0.07364,
+       516
+      ],
+      [
+       0.13154,
+       0.10078,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79883,
+     "roc_auc_ci": [
+      0.76555,
+      0.82781
+     ],
+     "log_loss": 0.11592,
+     "log_loss_ci": [
+      0.10203,
+      0.13086
+     ],
+     "brier": 0.02736,
+     "scaled_brier": 0.02439,
+     "pr_auc": 0.09428,
+     "cal_slope": 1.02021,
+     "cal_intercept": -0.10467,
+     "o_e": 0.90804,
+     "ece": 0.0067,
+     "mean_pred": 0.03178,
+     "max_pred": 0.8,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00194,
+     "top_decile_observed": 0.10659,
+     "top_decile_predicted": 0.12181,
+     "sens_at_7_5pct": 0.33557,
+     "spec_at_7_5pct": 0.91703,
+     "accuracy_at_0_5_for_reference_only": 0.97056,
+     "net_benefit_0.05": 0.00773,
+     "net_benefit_0.075": 0.00315,
+     "net_benefit_0.1": 0.00088,
+     "net_benefit_0.2": -0.00073,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.0061,
+       0.00387,
+       517
+      ],
+      [
+       0.00863,
+       0.00193,
+       517
+      ],
+      [
+       0.01043,
+       0.00387,
+       517
+      ],
+      [
+       0.01279,
+       0.00388,
+       516
+      ],
+      [
+       0.01582,
+       0.00775,
+       516
+      ],
+      [
+       0.02033,
+       0.02713,
+       516
+      ],
+      [
+       0.02755,
+       0.02713,
+       516
+      ],
+      [
+       0.03832,
+       0.0407,
+       516
+      ],
+      [
+       0.05617,
+       0.06589,
+       516
+      ],
+      [
+       0.12181,
+       0.10659,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "random_forest",
+    "tier": "tier0_office",
+    "params": {
+     "clf__max_features": "sqrt",
+     "clf__min_samples_leaf": 20
+    },
+    "raw": {
+     "roc_auc": 0.78791,
+     "roc_auc_ci": [
+      0.75332,
+      0.81675
+     ],
+     "log_loss": 0.11561,
+     "log_loss_ci": [
+      0.10169,
+      0.13001
+     ],
+     "brier": 0.02707,
+     "scaled_brier": 0.03449,
+     "pr_auc": 0.09064,
+     "cal_slope": 1.08768,
+     "cal_intercept": -0.09482,
+     "o_e": 0.915,
+     "ece": 0.00632,
+     "mean_pred": 0.03154,
+     "max_pred": 0.23324,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.0,
+     "top_decile_observed": 0.0969,
+     "top_decile_predicted": 0.11006,
+     "sens_at_7_5pct": 0.34228,
+     "spec_at_7_5pct": 0.90128,
+     "accuracy_at_0_5_for_reference_only": 0.97114,
+     "net_benefit_0.05": 0.00641,
+     "net_benefit_0.075": 0.0021,
+     "net_benefit_0.1": 0.00116,
+     "net_benefit_0.2": 0.0001,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00327,
+       0.00193,
+       517
+      ],
+      [
+       0.00569,
+       0.00387,
+       517
+      ],
+      [
+       0.00805,
+       0.00774,
+       517
+      ],
+      [
+       0.01171,
+       0.00388,
+       516
+      ],
+      [
+       0.01669,
+       0.01163,
+       516
+      ],
+      [
+       0.02295,
+       0.01357,
+       516
+      ],
+      [
+       0.0313,
+       0.02519,
+       516
+      ],
+      [
+       0.04325,
+       0.06008,
+       516
+      ],
+      [
+       0.06258,
+       0.06395,
+       516
+      ],
+      [
+       0.11006,
+       0.0969,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.78675,
+     "roc_auc_ci": [
+      0.75241,
+      0.81608
+     ],
+     "log_loss": 0.11917,
+     "log_loss_ci": [
+      0.10469,
+      0.13433
+     ],
+     "brier": 0.02756,
+     "scaled_brier": 0.01729,
+     "pr_auc": 0.09083,
+     "cal_slope": 0.95431,
+     "cal_intercept": -0.07931,
+     "o_e": 0.92954,
+     "ece": 0.01202,
+     "mean_pred": 0.03105,
+     "max_pred": 0.57699,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.0031,
+     "top_decile_observed": 0.0969,
+     "top_decile_predicted": 0.12336,
+     "sens_at_7_5pct": 0.2953,
+     "spec_at_7_5pct": 0.93379,
+     "accuracy_at_0_5_for_reference_only": 0.97095,
+     "net_benefit_0.05": 0.00577,
+     "net_benefit_0.075": 0.00331,
+     "net_benefit_0.1": 0.00127,
+     "net_benefit_0.2": -0.00174,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.01258,
+       0.00193,
+       517
+      ],
+      [
+       0.01327,
+       0.0058,
+       517
+      ],
+      [
+       0.01395,
+       0.0058,
+       517
+      ],
+      [
+       0.01505,
+       0.00581,
+       516
+      ],
+      [
+       0.01684,
+       0.00775,
+       516
+      ],
+      [
+       0.0192,
+       0.01938,
+       516
+      ],
+      [
+       0.02284,
+       0.02713,
+       516
+      ],
+      [
+       0.02959,
+       0.0562,
+       516
+      ],
+      [
+       0.0439,
+       0.06202,
+       516
+      ],
+      [
+       0.12336,
+       0.0969,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "xgboost",
+    "tier": "tier0_office",
+    "params": {
+     "clf__learning_rate": 0.03,
+     "clf__max_depth": 2,
+     "clf__n_estimators": 200
+    },
+    "raw": {
+     "roc_auc": 0.79781,
+     "roc_auc_ci": [
+      0.76271,
+      0.82649
+     ],
+     "log_loss": 0.1155,
+     "log_loss_ci": [
+      0.10118,
+      0.13018
+     ],
+     "brier": 0.02726,
+     "scaled_brier": 0.02797,
+     "pr_auc": 0.09666,
+     "cal_slope": 1.00378,
+     "cal_intercept": -0.06713,
+     "o_e": 0.9399,
+     "ece": 0.00579,
+     "mean_pred": 0.0307,
+     "max_pred": 0.50569,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00213,
+     "top_decile_observed": 0.10659,
+     "top_decile_predicted": 0.12095,
+     "sens_at_7_5pct": 0.34228,
+     "spec_at_7_5pct": 0.91723,
+     "accuracy_at_0_5_for_reference_only": 0.97133,
+     "net_benefit_0.05": 0.00803,
+     "net_benefit_0.075": 0.00336,
+     "net_benefit_0.1": 0.00099,
+     "net_benefit_0.2": -0.0015,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00548,
+       0.00193,
+       517
+      ],
+      [
+       0.00718,
+       0.00387,
+       517
+      ],
+      [
+       0.0092,
+       0.0058,
+       517
+      ],
+      [
+       0.01105,
+       0.00581,
+       516
+      ],
+      [
+       0.01439,
+       0.01163,
+       516
+      ],
+      [
+       0.01914,
+       0.01357,
+       516
+      ],
+      [
+       0.02615,
+       0.03295,
+       516
+      ],
+      [
+       0.0373,
+       0.0407,
+       516
+      ],
+      [
+       0.05634,
+       0.06589,
+       516
+      ],
+      [
+       0.12095,
+       0.10659,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79631,
+     "roc_auc_ci": [
+      0.76051,
+      0.82526
+     ],
+     "log_loss": 0.12246,
+     "log_loss_ci": [
+      0.10787,
+      0.13842
+     ],
+     "brier": 0.02809,
+     "scaled_brier": -0.00159,
+     "pr_auc": 0.09593,
+     "cal_slope": 0.94584,
+     "cal_intercept": -0.09729,
+     "o_e": 0.91425,
+     "ece": 0.01227,
+     "mean_pred": 0.03157,
+     "max_pred": 0.84125,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00465,
+     "top_decile_observed": 0.10659,
+     "top_decile_predicted": 0.10197,
+     "sens_at_7_5pct": 0.16779,
+     "spec_at_7_5pct": 0.96191,
+     "accuracy_at_0_5_for_reference_only": 0.97037,
+     "net_benefit_0.05": 0.00478,
+     "net_benefit_0.075": 0.00184,
+     "net_benefit_0.1": 0.00052,
+     "net_benefit_0.2": -0.00116,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.019,
+       0.00193,
+       517
+      ],
+      [
+       0.01942,
+       0.00387,
+       517
+      ],
+      [
+       0.01989,
+       0.0058,
+       517
+      ],
+      [
+       0.02041,
+       0.00388,
+       516
+      ],
+      [
+       0.02131,
+       0.00969,
+       516
+      ],
+      [
+       0.02268,
+       0.02326,
+       516
+      ],
+      [
+       0.02486,
+       0.02713,
+       516
+      ],
+      [
+       0.02888,
+       0.03876,
+       516
+      ],
+      [
+       0.0373,
+       0.06783,
+       516
+      ],
+      [
+       0.10197,
+       0.10659,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "lightgbm",
+    "tier": "tier0_office",
+    "params": {
+     "clf__learning_rate": 0.03,
+     "clf__n_estimators": 200,
+     "clf__num_leaves": 4
+    },
+    "raw": {
+     "roc_auc": 0.79959,
+     "roc_auc_ci": [
+      0.76511,
+      0.82798
+     ],
+     "log_loss": 0.11553,
+     "log_loss_ci": [
+      0.1011,
+      0.13014
+     ],
+     "brier": 0.02735,
+     "scaled_brier": 0.02474,
+     "pr_auc": 0.09468,
+     "cal_slope": 0.96789,
+     "cal_intercept": -0.06521,
+     "o_e": 0.94195,
+     "ece": 0.00647,
+     "mean_pred": 0.03064,
+     "max_pred": 0.56519,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00252,
+     "top_decile_observed": 0.10659,
+     "top_decile_predicted": 0.12577,
+     "sens_at_7_5pct": 0.32886,
+     "spec_at_7_5pct": 0.91963,
+     "accuracy_at_0_5_for_reference_only": 0.97075,
+     "net_benefit_0.05": 0.00763,
+     "net_benefit_0.075": 0.00316,
+     "net_benefit_0.1": 0.00133,
+     "net_benefit_0.2": -0.0014,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00534,
+       0.00193,
+       517
+      ],
+      [
+       0.00698,
+       0.00193,
+       517
+      ],
+      [
+       0.00879,
+       0.00387,
+       517
+      ],
+      [
+       0.01081,
+       0.00581,
+       516
+      ],
+      [
+       0.0141,
+       0.01357,
+       516
+      ],
+      [
+       0.01865,
+       0.0155,
+       516
+      ],
+      [
+       0.02581,
+       0.03101,
+       516
+      ],
+      [
+       0.03554,
+       0.04845,
+       516
+      ],
+      [
+       0.05473,
+       0.06008,
+       516
+      ],
+      [
+       0.12577,
+       0.10659,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79842,
+     "roc_auc_ci": [
+      0.76395,
+      0.82736
+     ],
+     "log_loss": 0.11561,
+     "log_loss_ci": [
+      0.10177,
+      0.13
+     ],
+     "brier": 0.02725,
+     "scaled_brier": 0.02807,
+     "pr_auc": 0.09418,
+     "cal_slope": 1.0218,
+     "cal_intercept": -0.08509,
+     "o_e": 0.92439,
+     "ece": 0.00721,
+     "mean_pred": 0.03122,
+     "max_pred": 0.49815,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00194,
+     "top_decile_observed": 0.10271,
+     "top_decile_predicted": 0.12203,
+     "sens_at_7_5pct": 0.32886,
+     "spec_at_7_5pct": 0.91643,
+     "accuracy_at_0_5_for_reference_only": 0.97114,
+     "net_benefit_0.05": 0.00754,
+     "net_benefit_0.075": 0.00291,
+     "net_benefit_0.1": 0.00179,
+     "net_benefit_0.2": -0.00121,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00611,
+       0.00193,
+       517
+      ],
+      [
+       0.00806,
+       0.00193,
+       517
+      ],
+      [
+       0.00987,
+       0.00774,
+       517
+      ],
+      [
+       0.01209,
+       0.00581,
+       516
+      ],
+      [
+       0.01524,
+       0.00775,
+       516
+      ],
+      [
+       0.01977,
+       0.01744,
+       516
+      ],
+      [
+       0.02654,
+       0.02907,
+       516
+      ],
+      [
+       0.03688,
+       0.04845,
+       516
+      ],
+      [
+       0.05574,
+       0.06589,
+       516
+      ],
+      [
+       0.12203,
+       0.10271,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "catboost",
+    "tier": "tier0_office",
+    "params": {
+     "clf__depth": 3,
+     "clf__iterations": 300,
+     "clf__learning_rate": 0.03
+    },
+    "raw": {
+     "roc_auc": 0.8001,
+     "roc_auc_ci": [
+      0.76442,
+      0.82901
+     ],
+     "log_loss": 0.11589,
+     "log_loss_ci": [
+      0.10149,
+      0.13079
+     ],
+     "brier": 0.02742,
+     "scaled_brier": 0.0222,
+     "pr_auc": 0.09404,
+     "cal_slope": 0.99232,
+     "cal_intercept": -0.0603,
+     "o_e": 0.94609,
+     "ece": 0.00892,
+     "mean_pred": 0.0305,
+     "max_pred": 0.8029,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00252,
+     "top_decile_observed": 0.10078,
+     "top_decile_predicted": 0.12008,
+     "sens_at_7_5pct": 0.30201,
+     "spec_at_7_5pct": 0.92361,
+     "accuracy_at_0_5_for_reference_only": 0.97056,
+     "net_benefit_0.05": 0.00783,
+     "net_benefit_0.075": 0.0027,
+     "net_benefit_0.1": 0.00176,
+     "net_benefit_0.2": -0.00126,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00583,
+       0.00387,
+       517
+      ],
+      [
+       0.00807,
+       0.00193,
+       517
+      ],
+      [
+       0.00998,
+       0.00193,
+       517
+      ],
+      [
+       0.01199,
+       0.00581,
+       516
+      ],
+      [
+       0.0148,
+       0.00581,
+       516
+      ],
+      [
+       0.01902,
+       0.02907,
+       516
+      ],
+      [
+       0.02548,
+       0.02326,
+       516
+      ],
+      [
+       0.03579,
+       0.04457,
+       516
+      ],
+      [
+       0.05413,
+       0.07171,
+       516
+      ],
+      [
+       0.12008,
+       0.10078,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79977,
+     "roc_auc_ci": [
+      0.76465,
+      0.82808
+     ],
+     "log_loss": 0.12329,
+     "log_loss_ci": [
+      0.1085,
+      0.13952
+     ],
+     "brier": 0.0282,
+     "scaled_brier": -0.00572,
+     "pr_auc": 0.09399,
+     "cal_slope": 0.93799,
+     "cal_intercept": -0.08234,
+     "o_e": 0.92691,
+     "ece": 0.01497,
+     "mean_pred": 0.03113,
+     "max_pred": 0.8714,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00387,
+     "top_decile_observed": 0.10078,
+     "top_decile_predicted": 0.09339,
+     "sens_at_7_5pct": 0.14094,
+     "spec_at_7_5pct": 0.97148,
+     "accuracy_at_0_5_for_reference_only": 0.96959,
+     "net_benefit_0.05": 0.00449,
+     "net_benefit_0.075": 0.00182,
+     "net_benefit_0.1": 0.00082,
+     "net_benefit_0.2": -0.00092,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.02012,
+       0.00193,
+       517
+      ],
+      [
+       0.02061,
+       0.00193,
+       517
+      ],
+      [
+       0.02105,
+       0.00387,
+       517
+      ],
+      [
+       0.02152,
+       0.00581,
+       516
+      ],
+      [
+       0.02221,
+       0.00581,
+       516
+      ],
+      [
+       0.02331,
+       0.02713,
+       516
+      ],
+      [
+       0.02521,
+       0.02519,
+       516
+      ],
+      [
+       0.02856,
+       0.04264,
+       516
+      ],
+      [
+       0.03542,
+       0.07364,
+       516
+      ],
+      [
+       0.09339,
+       0.10078,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "logreg",
+    "tier": "tier1_labs",
+    "params": {
+     "clf__C": 1
+    },
+    "raw": {
+     "roc_auc": 0.79481,
+     "roc_auc_ci": [
+      0.76385,
+      0.82215
+     ],
+     "log_loss": 0.11532,
+     "log_loss_ci": [
+      0.10082,
+      0.13041
+     ],
+     "brier": 0.02726,
+     "scaled_brier": 0.02773,
+     "pr_auc": 0.092,
+     "cal_slope": 0.94374,
+     "cal_intercept": 0.00215,
+     "o_e": 1.00198,
+     "ece": 0.006,
+     "mean_pred": 0.0288,
+     "max_pred": 0.64003,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00194,
+     "top_decile_observed": 0.10078,
+     "top_decile_predicted": 0.11691,
+     "sens_at_7_5pct": 0.32886,
+     "spec_at_7_5pct": 0.92082,
+     "accuracy_at_0_5_for_reference_only": 0.97095,
+     "net_benefit_0.05": 0.00576,
+     "net_benefit_0.075": 0.00326,
+     "net_benefit_0.1": -0.0003,
+     "net_benefit_0.2": -0.00082,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00246,
+       0.00193,
+       517
+      ],
+      [
+       0.00455,
+       0.00193,
+       517
+      ],
+      [
+       0.00674,
+       0.00193,
+       517
+      ],
+      [
+       0.0095,
+       0.00388,
+       516
+      ],
+      [
+       0.01297,
+       0.0155,
+       516
+      ],
+      [
+       0.01795,
+       0.01938,
+       516
+      ],
+      [
+       0.02541,
+       0.02907,
+       516
+      ],
+      [
+       0.03666,
+       0.04457,
+       516
+      ],
+      [
+       0.05501,
+       0.06977,
+       516
+      ],
+      [
+       0.11691,
+       0.10078,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79482,
+     "roc_auc_ci": [
+      0.76391,
+      0.82207
+     ],
+     "log_loss": 0.11539,
+     "log_loss_ci": [
+      0.10109,
+      0.13037
+     ],
+     "brier": 0.02721,
+     "scaled_brier": 0.02969,
+     "pr_auc": 0.09179,
+     "cal_slope": 1.01581,
+     "cal_intercept": -0.01224,
+     "o_e": 0.9887,
+     "ece": 0.00549,
+     "mean_pred": 0.02919,
+     "max_pred": 0.57742,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00077,
+     "top_decile_observed": 0.10078,
+     "top_decile_predicted": 0.11131,
+     "sens_at_7_5pct": 0.31544,
+     "spec_at_7_5pct": 0.92461,
+     "accuracy_at_0_5_for_reference_only": 0.97095,
+     "net_benefit_0.05": 0.00576,
+     "net_benefit_0.075": 0.00317,
+     "net_benefit_0.1": 6e-05,
+     "net_benefit_0.2": -0.00073,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00336,
+       0.00193,
+       517
+      ],
+      [
+       0.00573,
+       0.00193,
+       517
+      ],
+      [
+       0.0081,
+       0.00193,
+       517
+      ],
+      [
+       0.01098,
+       0.00388,
+       516
+      ],
+      [
+       0.01451,
+       0.0155,
+       516
+      ],
+      [
+       0.01945,
+       0.01938,
+       516
+      ],
+      [
+       0.02669,
+       0.02907,
+       516
+      ],
+      [
+       0.0374,
+       0.04651,
+       516
+      ],
+      [
+       0.05451,
+       0.06783,
+       516
+      ],
+      [
+       0.11131,
+       0.10078,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "spline_logreg",
+    "tier": "tier1_labs",
+    "params": {
+     "clf__C": 0.1
+    },
+    "raw": {
+     "roc_auc": 0.79984,
+     "roc_auc_ci": [
+      0.76821,
+      0.82898
+     ],
+     "log_loss": 0.11822,
+     "log_loss_ci": [
+      0.10363,
+      0.13428
+     ],
+     "brier": 0.0276,
+     "scaled_brier": 0.01573,
+     "pr_auc": 0.09453,
+     "cal_slope": 0.83194,
+     "cal_intercept": -0.08173,
+     "o_e": 0.92871,
+     "ece": 0.00664,
+     "mean_pred": 0.03107,
+     "max_pred": 1.0,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.0031,
+     "top_decile_observed": 0.10853,
+     "top_decile_predicted": 0.1334,
+     "sens_at_7_5pct": 0.36913,
+     "spec_at_7_5pct": 0.91065,
+     "accuracy_at_0_5_for_reference_only": 0.97056,
+     "net_benefit_0.05": 0.00658,
+     "net_benefit_0.075": 0.00362,
+     "net_benefit_0.1": 0.0006,
+     "net_benefit_0.2": -0.00111,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00398,
+       0.00193,
+       517
+      ],
+      [
+       0.00626,
+       0.00193,
+       517
+      ],
+      [
+       0.00818,
+       0.00193,
+       517
+      ],
+      [
+       0.01052,
+       0.00581,
+       516
+      ],
+      [
+       0.01371,
+       0.01163,
+       516
+      ],
+      [
+       0.01827,
+       0.02132,
+       516
+      ],
+      [
+       0.02541,
+       0.03101,
+       516
+      ],
+      [
+       0.03612,
+       0.03876,
+       516
+      ],
+      [
+       0.05503,
+       0.06589,
+       516
+      ],
+      [
+       0.1334,
+       0.10853,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79984,
+     "roc_auc_ci": [
+      0.76891,
+      0.82921
+     ],
+     "log_loss": 0.11591,
+     "log_loss_ci": [
+      0.10167,
+      0.13088
+     ],
+     "brier": 0.02735,
+     "scaled_brier": 0.02482,
+     "pr_auc": 0.09446,
+     "cal_slope": 1.02892,
+     "cal_intercept": -0.08968,
+     "o_e": 0.92055,
+     "ece": 0.00677,
+     "mean_pred": 0.03135,
+     "max_pred": 0.8,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00232,
+     "top_decile_observed": 0.10659,
+     "top_decile_predicted": 0.11971,
+     "sens_at_7_5pct": 0.32886,
+     "spec_at_7_5pct": 0.91823,
+     "accuracy_at_0_5_for_reference_only": 0.97056,
+     "net_benefit_0.05": 0.00692,
+     "net_benefit_0.075": 0.00305,
+     "net_benefit_0.1": 0.00123,
+     "net_benefit_0.2": -0.00102,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00584,
+       0.00193,
+       517
+      ],
+      [
+       0.00843,
+       0.0,
+       517
+      ],
+      [
+       0.01048,
+       0.00387,
+       517
+      ],
+      [
+       0.01294,
+       0.00581,
+       516
+      ],
+      [
+       0.01617,
+       0.01163,
+       516
+      ],
+      [
+       0.02071,
+       0.02713,
+       516
+      ],
+      [
+       0.02763,
+       0.02907,
+       516
+      ],
+      [
+       0.03746,
+       0.03488,
+       516
+      ],
+      [
+       0.05426,
+       0.06783,
+       516
+      ],
+      [
+       0.11971,
+       0.10659,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "random_forest",
+    "tier": "tier1_labs",
+    "params": {
+     "clf__max_features": "sqrt",
+     "clf__min_samples_leaf": 20
+    },
+    "raw": {
+     "roc_auc": 0.7771,
+     "roc_auc_ci": [
+      0.7417,
+      0.80624
+     ],
+     "log_loss": 0.11644,
+     "log_loss_ci": [
+      0.10219,
+      0.1307
+     ],
+     "brier": 0.02715,
+     "scaled_brier": 0.03172,
+     "pr_auc": 0.08646,
+     "cal_slope": 1.04127,
+     "cal_intercept": -0.09286,
+     "o_e": 0.9166,
+     "ece": 0.00334,
+     "mean_pred": 0.03149,
+     "max_pred": 0.21587,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.0,
+     "top_decile_observed": 0.10078,
+     "top_decile_predicted": 0.10761,
+     "sens_at_7_5pct": 0.36242,
+     "spec_at_7_5pct": 0.90128,
+     "accuracy_at_0_5_for_reference_only": 0.97114,
+     "net_benefit_0.05": 0.00594,
+     "net_benefit_0.075": 0.00269,
+     "net_benefit_0.1": 0.00101,
+     "net_benefit_0.2": -0.0001,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00215,
+       0.0,
+       517
+      ],
+      [
+       0.00447,
+       0.0058,
+       517
+      ],
+      [
+       0.00755,
+       0.00387,
+       517
+      ],
+      [
+       0.01193,
+       0.00969,
+       516
+      ],
+      [
+       0.01735,
+       0.01163,
+       516
+      ],
+      [
+       0.02393,
+       0.02326,
+       516
+      ],
+      [
+       0.03278,
+       0.03295,
+       516
+      ],
+      [
+       0.04444,
+       0.04651,
+       516
+      ],
+      [
+       0.06279,
+       0.05426,
+       516
+      ],
+      [
+       0.10761,
+       0.10078,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.77589,
+     "roc_auc_ci": [
+      0.73923,
+      0.80687
+     ],
+     "log_loss": 0.11952,
+     "log_loss_ci": [
+      0.10482,
+      0.13439
+     ],
+     "brier": 0.02752,
+     "scaled_brier": 0.0187,
+     "pr_auc": 0.08808,
+     "cal_slope": 0.96645,
+     "cal_intercept": -0.08122,
+     "o_e": 0.92761,
+     "ece": 0.01017,
+     "mean_pred": 0.03111,
+     "max_pred": 0.5622,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00349,
+     "top_decile_observed": 0.09884,
+     "top_decile_predicted": 0.1195,
+     "sens_at_7_5pct": 0.2953,
+     "spec_at_7_5pct": 0.93478,
+     "accuracy_at_0_5_for_reference_only": 0.97095,
+     "net_benefit_0.05": 0.00574,
+     "net_benefit_0.075": 0.00339,
+     "net_benefit_0.1": 0.00062,
+     "net_benefit_0.2": -0.00116,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.01244,
+       0.00193,
+       517
+      ],
+      [
+       0.0131,
+       0.0058,
+       517
+      ],
+      [
+       0.0141,
+       0.00387,
+       517
+      ],
+      [
+       0.01544,
+       0.01163,
+       516
+      ],
+      [
+       0.01733,
+       0.00775,
+       516
+      ],
+      [
+       0.01989,
+       0.02713,
+       516
+      ],
+      [
+       0.02391,
+       0.03101,
+       516
+      ],
+      [
+       0.03074,
+       0.0407,
+       516
+      ],
+      [
+       0.04477,
+       0.06008,
+       516
+      ],
+      [
+       0.1195,
+       0.09884,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "xgboost",
+    "tier": "tier1_labs",
+    "params": {
+     "clf__learning_rate": 0.03,
+     "clf__max_depth": 2,
+     "clf__n_estimators": 200
+    },
+    "raw": {
+     "roc_auc": 0.79256,
+     "roc_auc_ci": [
+      0.75706,
+      0.82239
+     ],
+     "log_loss": 0.11622,
+     "log_loss_ci": [
+      0.10176,
+      0.13079
+     ],
+     "brier": 0.0273,
+     "scaled_brier": 0.02632,
+     "pr_auc": 0.08862,
+     "cal_slope": 1.00479,
+     "cal_intercept": -0.05267,
+     "o_e": 0.95236,
+     "ece": 0.00702,
+     "mean_pred": 0.0303,
+     "max_pred": 0.43602,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00155,
+     "top_decile_observed": 0.10271,
+     "top_decile_predicted": 0.11761,
+     "sens_at_7_5pct": 0.33557,
+     "spec_at_7_5pct": 0.91763,
+     "accuracy_at_0_5_for_reference_only": 0.97114,
+     "net_benefit_0.05": 0.00745,
+     "net_benefit_0.075": 0.0032,
+     "net_benefit_0.1": 0.00099,
+     "net_benefit_0.2": -0.00063,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00596,
+       0.00193,
+       517
+      ],
+      [
+       0.00778,
+       0.00193,
+       517
+      ],
+      [
+       0.00942,
+       0.00387,
+       517
+      ],
+      [
+       0.01147,
+       0.00969,
+       516
+      ],
+      [
+       0.01454,
+       0.01163,
+       516
+      ],
+      [
+       0.01892,
+       0.01163,
+       516
+      ],
+      [
+       0.02588,
+       0.03682,
+       516
+      ],
+      [
+       0.03719,
+       0.04264,
+       516
+      ],
+      [
+       0.05439,
+       0.06589,
+       516
+      ],
+      [
+       0.11761,
+       0.10271,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79577,
+     "roc_auc_ci": [
+      0.76182,
+      0.82501
+     ],
+     "log_loss": 0.12259,
+     "log_loss_ci": [
+      0.10789,
+      0.13802
+     ],
+     "brier": 0.02802,
+     "scaled_brier": 0.00074,
+     "pr_auc": 0.09089,
+     "cal_slope": 0.98595,
+     "cal_intercept": -0.07949,
+     "o_e": 0.92886,
+     "ece": 0.01377,
+     "mean_pred": 0.03107,
+     "max_pred": 0.73012,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00329,
+     "top_decile_observed": 0.10659,
+     "top_decile_predicted": 0.09566,
+     "sens_at_7_5pct": 0.15436,
+     "spec_at_7_5pct": 0.9641,
+     "accuracy_at_0_5_for_reference_only": 0.97037,
+     "net_benefit_0.05": 0.00524,
+     "net_benefit_0.075": 0.00163,
+     "net_benefit_0.1": 0.00052,
+     "net_benefit_0.2": -0.00126,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.01921,
+       0.00193,
+       517
+      ],
+      [
+       0.01969,
+       0.00193,
+       517
+      ],
+      [
+       0.02017,
+       0.00193,
+       517
+      ],
+      [
+       0.02074,
+       0.01163,
+       516
+      ],
+      [
+       0.02163,
+       0.00969,
+       516
+      ],
+      [
+       0.02298,
+       0.01744,
+       516
+      ],
+      [
+       0.02513,
+       0.03101,
+       516
+      ],
+      [
+       0.02903,
+       0.04845,
+       516
+      ],
+      [
+       0.03652,
+       0.05814,
+       516
+      ],
+      [
+       0.09566,
+       0.10659,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "lightgbm",
+    "tier": "tier1_labs",
+    "params": {
+     "clf__learning_rate": 0.03,
+     "clf__n_estimators": 200,
+     "clf__num_leaves": 4
+    },
+    "raw": {
+     "roc_auc": 0.79225,
+     "roc_auc_ci": [
+      0.75815,
+      0.82041
+     ],
+     "log_loss": 0.11652,
+     "log_loss_ci": [
+      0.10215,
+      0.13132
+     ],
+     "brier": 0.02738,
+     "scaled_brier": 0.02369,
+     "pr_auc": 0.09069,
+     "cal_slope": 0.97229,
+     "cal_intercept": -0.04994,
+     "o_e": 0.95499,
+     "ece": 0.00682,
+     "mean_pred": 0.03022,
+     "max_pred": 0.5629,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00213,
+     "top_decile_observed": 0.10659,
+     "top_decile_predicted": 0.12027,
+     "sens_at_7_5pct": 0.3557,
+     "spec_at_7_5pct": 0.92242,
+     "accuracy_at_0_5_for_reference_only": 0.97075,
+     "net_benefit_0.05": 0.00737,
+     "net_benefit_0.075": 0.00416,
+     "net_benefit_0.1": 0.00022,
+     "net_benefit_0.2": -0.00102,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00592,
+       0.00193,
+       517
+      ],
+      [
+       0.00775,
+       0.0,
+       517
+      ],
+      [
+       0.00935,
+       0.00387,
+       517
+      ],
+      [
+       0.01141,
+       0.01163,
+       516
+      ],
+      [
+       0.01445,
+       0.01163,
+       516
+      ],
+      [
+       0.01879,
+       0.01163,
+       516
+      ],
+      [
+       0.02534,
+       0.04264,
+       516
+      ],
+      [
+       0.03602,
+       0.03682,
+       516
+      ],
+      [
+       0.05303,
+       0.06202,
+       516
+      ],
+      [
+       0.12027,
+       0.10659,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79072,
+     "roc_auc_ci": [
+      0.756,
+      0.8196
+     ],
+     "log_loss": 0.11675,
+     "log_loss_ci": [
+      0.10252,
+      0.13112
+     ],
+     "brier": 0.02735,
+     "scaled_brier": 0.02471,
+     "pr_auc": 0.08972,
+     "cal_slope": 1.0231,
+     "cal_intercept": -0.07953,
+     "o_e": 0.92888,
+     "ece": 0.00556,
+     "mean_pred": 0.03107,
+     "max_pred": 0.5184,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00194,
+     "top_decile_observed": 0.10853,
+     "top_decile_predicted": 0.11744,
+     "sens_at_7_5pct": 0.34228,
+     "spec_at_7_5pct": 0.92321,
+     "accuracy_at_0_5_for_reference_only": 0.97095,
+     "net_benefit_0.05": 0.00684,
+     "net_benefit_0.075": 0.00383,
+     "net_benefit_0.1": 6e-05,
+     "net_benefit_0.2": -0.00068,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00709,
+       0.00193,
+       517
+      ],
+      [
+       0.00891,
+       0.0,
+       517
+      ],
+      [
+       0.01065,
+       0.0058,
+       517
+      ],
+      [
+       0.01284,
+       0.01357,
+       516
+      ],
+      [
+       0.01594,
+       0.00775,
+       516
+      ],
+      [
+       0.02024,
+       0.01744,
+       516
+      ],
+      [
+       0.02681,
+       0.02907,
+       516
+      ],
+      [
+       0.03717,
+       0.04845,
+       516
+      ],
+      [
+       0.05371,
+       0.0562,
+       516
+      ],
+      [
+       0.11744,
+       0.10853,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "catboost",
+    "tier": "tier1_labs",
+    "params": {
+     "clf__depth": 3,
+     "clf__iterations": 300,
+     "clf__learning_rate": 0.03
+    },
+    "raw": {
+     "roc_auc": 0.80022,
+     "roc_auc_ci": [
+      0.76667,
+      0.82898
+     ],
+     "log_loss": 0.11638,
+     "log_loss_ci": [
+      0.10163,
+      0.13168
+     ],
+     "brier": 0.02745,
+     "scaled_brier": 0.02098,
+     "pr_auc": 0.09128,
+     "cal_slope": 1.02579,
+     "cal_intercept": -0.03508,
+     "o_e": 0.96809,
+     "ece": 0.0075,
+     "mean_pred": 0.02981,
+     "max_pred": 0.66955,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00252,
+     "top_decile_observed": 0.10271,
+     "top_decile_predicted": 0.11347,
+     "sens_at_7_5pct": 0.30872,
+     "spec_at_7_5pct": 0.9288,
+     "accuracy_at_0_5_for_reference_only": 0.97056,
+     "net_benefit_0.05": 0.00685,
+     "net_benefit_0.075": 0.0033,
+     "net_benefit_0.1": 0.00101,
+     "net_benefit_0.2": -0.00092,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00712,
+       0.00193,
+       517
+      ],
+      [
+       0.00921,
+       0.00193,
+       517
+      ],
+      [
+       0.01096,
+       0.00387,
+       517
+      ],
+      [
+       0.0127,
+       0.00775,
+       516
+      ],
+      [
+       0.01522,
+       0.00969,
+       516
+      ],
+      [
+       0.01898,
+       0.02326,
+       516
+      ],
+      [
+       0.02471,
+       0.02326,
+       516
+      ],
+      [
+       0.03433,
+       0.04264,
+       516
+      ],
+      [
+       0.05153,
+       0.07171,
+       516
+      ],
+      [
+       0.11347,
+       0.10271,
+       516
+      ]
+     ]
+    },
+    "platt": {
+     "roc_auc": 0.79574,
+     "roc_auc_ci": [
+      0.76126,
+      0.82484
+     ],
+     "log_loss": 0.12419,
+     "log_loss_ci": [
+      0.10915,
+      0.14047
+     ],
+     "brier": 0.02818,
+     "scaled_brier": -0.00488,
+     "pr_auc": 0.08905,
+     "cal_slope": 0.98487,
+     "cal_intercept": -0.09391,
+     "o_e": 0.9161,
+     "ece": 0.01599,
+     "mean_pred": 0.0315,
+     "max_pred": 0.88229,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.00329,
+     "top_decile_observed": 0.10078,
+     "top_decile_predicted": 0.08541,
+     "sens_at_7_5pct": 0.10738,
+     "spec_at_7_5pct": 0.97327,
+     "accuracy_at_0_5_for_reference_only": 0.96979,
+     "net_benefit_0.05": 0.00388,
+     "net_benefit_0.075": 0.00099,
+     "net_benefit_0.1": 0.00043,
+     "net_benefit_0.2": -0.00087,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.02157,
+       0.00193,
+       517
+      ],
+      [
+       0.02208,
+       0.00193,
+       517
+      ],
+      [
+       0.02251,
+       0.0058,
+       517
+      ],
+      [
+       0.023,
+       0.00775,
+       516
+      ],
+      [
+       0.02371,
+       0.00775,
+       516
+      ],
+      [
+       0.02478,
+       0.01938,
+       516
+      ],
+      [
+       0.02656,
+       0.02713,
+       516
+      ],
+      [
+       0.02962,
+       0.04457,
+       516
+      ],
+      [
+       0.03585,
+       0.07171,
+       516
+      ],
+      [
+       0.08541,
+       0.10078,
+       516
+      ]
+     ]
+    }
+   }
+  ],
+  "imbalance_arms": [
+   {
+    "model": "logreg_balanced",
+    "tier": "tier0_office",
+    "raw": {
+     "roc_auc": 0.79274,
+     "roc_auc_ci": [
+      0.76169,
+      0.82056
+     ],
+     "log_loss": 0.52896,
+     "log_loss_ci": [
+      0.51702,
+      0.54266
+     ],
+     "brier": 0.17761,
+     "scaled_brier": -5.33383,
+     "pr_auc": 0.09314,
+     "cal_slope": 0.93407,
+     "cal_intercept": -3.43438,
+     "o_e": 0.07891,
+     "ece": 0.33685,
+     "mean_pred": 0.36571,
+     "max_pred": 0.97725,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.5307,
+     "top_decile_observed": 0.09884,
+     "top_decile_predicted": 0.78487,
+     "sens_at_7_5pct": 1.0,
+     "spec_at_7_5pct": 0.05265,
+     "accuracy_at_0_5_for_reference_only": 0.7178,
+     "net_benefit_0.05": -0.02196,
+     "net_benefit_0.075": -0.04574,
+     "net_benefit_0.1": -0.06891,
+     "net_benefit_0.2": -0.141,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.0749,
+       0.00193,
+       517
+      ],
+      [
+       0.12786,
+       0.00387,
+       517
+      ],
+      [
+       0.17481,
+       0.00193,
+       517
+      ],
+      [
+       0.22842,
+       0.00194,
+       516
+      ],
+      [
+       0.28778,
+       0.01744,
+       516
+      ],
+      [
+       0.35902,
+       0.01357,
+       516
+      ],
+      [
+       0.44297,
+       0.04651,
+       516
+      ],
+      [
+       0.53991,
+       0.03101,
+       516
+      ],
+      [
+       0.63799,
+       0.07171,
+       516
+      ],
+      [
+       0.78487,
+       0.09884,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "lightgbm_balanced",
+    "tier": "tier0_office",
+    "raw": {
+     "roc_auc": 0.74463,
+     "roc_auc_ci": [
+      0.70854,
+      0.777
+     ],
+     "log_loss": 0.27618,
+     "log_loss_ci": [
+      0.26219,
+      0.29147
+     ],
+     "brier": 0.08544,
+     "scaled_brier": -2.04682,
+     "pr_auc": 0.07113,
+     "cal_slope": 0.40821,
+     "cal_intercept": -2.58615,
+     "o_e": 0.17278,
+     "ece": 0.13916,
+     "mean_pred": 0.16703,
+     "max_pred": 0.98406,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.20763,
+     "top_decile_observed": 0.06977,
+     "top_decile_predicted": 0.70137,
+     "sens_at_7_5pct": 0.8255,
+     "spec_at_7_5pct": 0.54846,
+     "accuracy_at_0_5_for_reference_only": 0.87701,
+     "net_benefit_0.05": -0.00197,
+     "net_benefit_0.075": -0.01173,
+     "net_benefit_0.1": -0.02096,
+     "net_benefit_0.2": -0.04983,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00115,
+       0.0,
+       517
+      ],
+      [
+       0.00476,
+       0.00967,
+       517
+      ],
+      [
+       0.01191,
+       0.0058,
+       517
+      ],
+      [
+       0.0253,
+       0.01744,
+       516
+      ],
+      [
+       0.04699,
+       0.01163,
+       516
+      ],
+      [
+       0.08209,
+       0.02326,
+       516
+      ],
+      [
+       0.14593,
+       0.03295,
+       516
+      ],
+      [
+       0.24493,
+       0.03682,
+       516
+      ],
+      [
+       0.40683,
+       0.0814,
+       516
+      ],
+      [
+       0.70137,
+       0.06977,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "logreg_balanced",
+    "tier": "tier1_labs",
+    "raw": {
+     "roc_auc": 0.79347,
+     "roc_auc_ci": [
+      0.76293,
+      0.82228
+     ],
+     "log_loss": 0.51,
+     "log_loss_ci": [
+      0.49798,
+      0.52344
+     ],
+     "brier": 0.17011,
+     "scaled_brier": -5.06632,
+     "pr_auc": 0.09377,
+     "cal_slope": 0.91069,
+     "cal_intercept": -3.3879,
+     "o_e": 0.08154,
+     "ece": 0.32508,
+     "mean_pred": 0.35394,
+     "max_pred": 0.98495,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.51365,
+     "top_decile_observed": 0.10271,
+     "top_decile_predicted": 0.77878,
+     "sens_at_7_5pct": 0.99329,
+     "spec_at_7_5pct": 0.0714,
+     "accuracy_at_0_5_for_reference_only": 0.72981,
+     "net_benefit_0.05": -0.02103,
+     "net_benefit_0.075": -0.04445,
+     "net_benefit_0.1": -0.06656,
+     "net_benefit_0.2": -0.135,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.06437,
+       0.00193,
+       517
+      ],
+      [
+       0.11606,
+       0.00193,
+       517
+      ],
+      [
+       0.16361,
+       0.00193,
+       517
+      ],
+      [
+       0.21596,
+       0.00581,
+       516
+      ],
+      [
+       0.27524,
+       0.01744,
+       516
+      ],
+      [
+       0.34485,
+       0.01938,
+       516
+      ],
+      [
+       0.4296,
+       0.03295,
+       516
+      ],
+      [
+       0.5263,
+       0.03101,
+       516
+      ],
+      [
+       0.62606,
+       0.07364,
+       516
+      ],
+      [
+       0.77878,
+       0.10271,
+       516
+      ]
+     ]
+    }
+   },
+   {
+    "model": "lightgbm_balanced",
+    "tier": "tier1_labs",
+    "raw": {
+     "roc_auc": 0.73181,
+     "roc_auc_ci": [
+      0.69424,
+      0.76663
+     ],
+     "log_loss": 0.2176,
+     "log_loss_ci": [
+      0.20396,
+      0.23138
+     ],
+     "brier": 0.063,
+     "scaled_brier": -1.24683,
+     "pr_auc": 0.0742,
+     "cal_slope": 0.39214,
+     "cal_intercept": -2.07459,
+     "o_e": 0.23442,
+     "ece": 0.09536,
+     "mean_pred": 0.12311,
+     "max_pred": 0.9821,
+     "prevalence": 0.02886,
+     "n": 5163,
+     "events": 149,
+     "share_pred_gt_0_3": 0.14003,
+     "top_decile_observed": 0.08333,
+     "top_decile_predicted": 0.59712,
+     "sens_at_7_5pct": 0.69799,
+     "spec_at_7_5pct": 0.63841,
+     "accuracy_at_0_5_for_reference_only": 0.9173,
+     "net_benefit_0.05": 0.00021,
+     "net_benefit_0.075": -0.00833,
+     "net_benefit_0.1": -0.01537,
+     "net_benefit_0.2": -0.03385,
+     "net_benefit_treat_all_0.05": -0.02225,
+     "net_benefit_treat_all_0.075": -0.04988,
+     "net_benefit_treat_all_0.1": -0.07905,
+     "net_benefit_treat_all_0.2": -0.21393,
+     "reliability": [
+      [
+       0.00081,
+       0.00387,
+       517
+      ],
+      [
+       0.00333,
+       0.0058,
+       517
+      ],
+      [
+       0.00777,
+       0.00774,
+       517
+      ],
+      [
+       0.01547,
+       0.01163,
+       516
+      ],
+      [
+       0.02822,
+       0.01938,
+       516
+      ],
+      [
+       0.04845,
+       0.03101,
+       516
+      ],
+      [
+       0.08577,
+       0.0407,
+       516
+      ],
+      [
+       0.15428,
+       0.03488,
+       516
+      ],
+      [
+       0.29057,
+       0.05039,
+       516
+      ],
+      [
+       0.59712,
+       0.08333,
+       516
+      ]
+     ]
+    }
+   }
+  ],
+  "tier_comparison": {
+   "logreg": {
+    "delta_auc_tier1_minus_tier0": [
+     -0.00544,
+     0.00908
+    ],
+    "delta_log_loss_tier1_minus_tier0": [
+     -0.00107,
+     0.0008
+    ]
+   }
+  },
+  "vs_logreg": {
+   "spline_logreg|tier0_office": {
+    "delta_auc_vs_logreg": [
+     -0.00907,
+     0.02168
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.00158,
+     0.00953
+    ]
+   },
+   "random_forest|tier0_office": {
+    "delta_auc_vs_logreg": [
+     -0.02614,
+     0.01486
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.00223,
+     0.0026
+    ]
+   },
+   "xgboost|tier0_office": {
+    "delta_auc_vs_logreg": [
+     -0.01067,
+     0.02102
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.00189,
+     0.00197
+    ]
+   },
+   "lightgbm|tier0_office": {
+    "delta_auc_vs_logreg": [
+     -0.01081,
+     0.02363
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.00231,
+     0.00223
+    ]
+   },
+   "catboost|tier0_office": {
+    "delta_auc_vs_logreg": [
+     -0.00872,
+     0.02197
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.0017,
+     0.00249
+    ]
+   },
+   "spline_logreg|tier1_labs": {
+    "delta_auc_vs_logreg": [
+     -0.01269,
+     0.0227
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.0016,
+     0.00981
+    ]
+   },
+   "random_forest|tier1_labs": {
+    "delta_auc_vs_logreg": [
+     -0.0413,
+     0.00344
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.00143,
+     0.00378
+    ]
+   },
+   "xgboost|tier1_labs": {
+    "delta_auc_vs_logreg": [
+     -0.02055,
+     0.01495
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.0013,
+     0.0031
+    ]
+   },
+   "lightgbm|tier1_labs": {
+    "delta_auc_vs_logreg": [
+     -0.02169,
+     0.01607
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.00147,
+     0.00364
+    ]
+   },
+   "catboost|tier1_labs": {
+    "delta_auc_vs_logreg": [
+     -0.01188,
+     0.02226
+    ],
+    "delta_log_loss_vs_logreg": [
+     -0.00123,
+     0.0032
+    ]
+   }
+  },
+  "subgroups": {
+   "logreg|tier1_labs": {
+    "sex=male": {
+     "n": 2510,
+     "events": 83,
+     "roc_auc": 0.77,
+     "roc_auc_ci": [
+      0.728,
+      0.816
+     ],
+     "o_e": 0.895
+    },
+    "sex=female": {
+     "n": 2653,
+     "events": 66,
+     "roc_auc": 0.821,
+     "roc_auc_ci": [
+      0.781,
+      0.862
+     ],
+     "o_e": 1.18
+    },
+    "age_band=60-79": {
+     "n": 2149,
+     "events": 114,
+     "roc_auc": 0.691,
+     "roc_auc_ci": [
+      0.647,
+      0.736
+     ],
+     "o_e": 1.004
+    },
+    "age_band=40-59": {
+     "n": 3014,
+     "events": 35,
+     "roc_auc": 0.798,
+     "roc_auc_ci": [
+      0.727,
+      0.864
+     ],
+     "o_e": 0.994
+    },
+    "race_ethnicity=Non-Hispanic White": {
+     "n": 2510,
+     "events": 83,
+     "roc_auc": 0.803,
+     "roc_auc_ci": [
+      0.765,
+      0.835
+     ],
+     "o_e": 1.154
+    },
+    "race_ethnicity=Other/Multiracial": {
+     "n": 199,
+     "events": 2,
+     "note": "fewer than 5 events: not estimated"
+    },
+    "race_ethnicity=Non-Hispanic Black": {
+     "n": 1143,
+     "events": 40,
+     "roc_auc": 0.774,
+     "roc_auc_ci": [
+      0.703,
+      0.834
+     ],
+     "o_e": 1.038
+    },
+    "race_ethnicity=Mexican American": {
+     "n": 894,
+     "events": 15,
+     "roc_auc": 0.775,
+     "roc_auc_ci": [
+      0.649,
+      0.885
+     ],
+     "o_e": 0.665
+    },
+    "race_ethnicity=Other Hispanic": {
+     "n": 417,
+     "events": 9,
+     "roc_auc": 0.751,
+     "roc_auc_ci": [
+      0.596,
+      0.898
+     ],
+     "o_e": 0.786
+    }
+   }
+  },
+  "complete_case": [
+   {
+    "tier": "tier0_office",
+    "raw": {
+     "roc_auc": 0.80293,
+     "roc_auc_ci": [
+      0.77042,
+      0.83906
+     ],
+     "log_loss": 0.10992,
+     "log_loss_ci": [
+      0.09504,
+      0.12473
+     ],
+     "brier": 0.02587,
+     "scaled_brier": 0.03699,
+     "pr_auc": 0.10153,
+     "cal_slope": 0.98384,
+     "cal_intercept": -0.01315,
+     "o_e": 0.98792,
+     "ece": 0.00659,
+     "mean_pred": 0.02796,
+     "max_pred": 0.41565,
+     "prevalence": 0.02762,
+     "n": 4670,
+     "events": 129,
+     "share_pred_gt_0_3": 0.00107,
+     "top_decile_observed": 0.10278,
+     "top_decile_predicted": 0.1155,
+     "sens_at_7_5pct": 0.34884,
+     "spec_at_7_5pct": 0.91852,
+     "accuracy_at_0_5_for_reference_only": 0.97238,
+     "net_benefit_0.05": 0.00743,
+     "net_benefit_0.075": 0.00321,
+     "net_benefit_0.1": 0.002,
+     "net_benefit_0.2": -0.00037,
+     "net_benefit_treat_all_0.05": -0.02355,
+     "net_benefit_treat_all_0.075": -0.05122,
+     "net_benefit_treat_all_0.1": -0.08042,
+     "net_benefit_treat_all_0.2": -0.21547,
+     "reliability": [
+      [
+       0.00229,
+       0.00214,
+       467
+      ],
+      [
+       0.00407,
+       0.00642,
+       467
+      ],
+      [
+       0.00599,
+       0.0,
+       467
+      ],
+      [
+       0.00856,
+       0.00214,
+       467
+      ],
+      [
+       0.01178,
+       0.01071,
+       467
+      ],
+      [
+       0.01656,
+       0.01927,
+       467
+      ],
+      [
+       0.02427,
+       0.03426,
+       467
+      ],
+      [
+       0.0361,
+       0.02784,
+       467
+      ],
+      [
+       0.05448,
+       0.07066,
+       467
+      ],
+      [
+       0.1155,
+       0.10278,
+       467
+      ]
+     ]
+    }
+   },
+   {
+    "tier": "tier1_labs",
+    "raw": {
+     "roc_auc": 0.80068,
+     "roc_auc_ci": [
+      0.768,
+      0.83524
+     ],
+     "log_loss": 0.11022,
+     "log_loss_ci": [
+      0.0954,
+      0.1251
+     ],
+     "brier": 0.02594,
+     "scaled_brier": 0.03431,
+     "pr_auc": 0.09628,
+     "cal_slope": 0.9647,
+     "cal_intercept": 0.01399,
+     "o_e": 1.01303,
+     "ece": 0.00357,
+     "mean_pred": 0.02727,
+     "max_pred": 0.42592,
+     "prevalence": 0.02762,
+     "n": 4670,
+     "events": 129,
+     "share_pred_gt_0_3": 0.00171,
+     "top_decile_observed": 0.10493,
+     "top_decile_predicted": 0.11307,
+     "sens_at_7_5pct": 0.35659,
+     "spec_at_7_5pct": 0.9227,
+     "accuracy_at_0_5_for_reference_only": 0.97238,
+     "net_benefit_0.05": 0.00601,
+     "net_benefit_0.075": 0.00376,
+     "net_benefit_0.1": 0.00171,
+     "net_benefit_0.2": -0.00075,
+     "net_benefit_treat_all_0.05": -0.02355,
+     "net_benefit_treat_all_0.075": -0.05122,
+     "net_benefit_treat_all_0.1": -0.08042,
+     "net_benefit_treat_all_0.2": -0.21547,
+     "reliability": [
+      [
+       0.00198,
+       0.00214,
+       467
+      ],
+      [
+       0.00373,
+       0.00214,
+       467
+      ],
+      [
+       0.00563,
+       0.00214,
+       467
+      ],
+      [
+       0.00811,
+       0.00857,
+       467
+      ],
+      [
+       0.01142,
+       0.00857,
+       467
+      ],
+      [
+       0.01619,
+       0.02141,
+       467
+      ],
+      [
+       0.02374,
+       0.02784,
+       467
+      ],
+      [
+       0.03529,
+       0.04069,
+       467
+      ],
+      [
+       0.05351,
+       0.05782,
+       467
+      ],
+      [
+       0.11307,
+       0.10493,
+       467
+      ]
+     ]
+    }
+   }
+  ],
+  "sample_size": {
+   "riley_criterion1_shrinkage_0.9": {
+    "tier0_office": {
+     "params": 13,
+     "r2_cs": 0.0357,
+     "n_required": 3209,
+     "n_available": 6774,
+     "events_per_param": 17.1
+    },
+    "tier1_labs": {
+     "params": 18,
+     "r2_cs": 0.0363,
+     "n_required": 4368,
+     "n_available": 6774,
+     "events_per_param": 12.3
+    }
+   },
+   "note": "Approximate: R2_cs estimated from the development CV log loss of logistic regression; parameters = columns after imputation indicators. Tree ensembles have far more effective parameters."
+  }
+ },
+ "r2": {
+  "source": "https://github.com/MohammedJihad/CardioLens/blob/main/research/cardiolens2/results/r2_results.json",
+  "protocol": "https://github.com/MohammedJihad/CardioLens/blob/main/research/cardiolens2/PROTOCOL_R2.md",
+  "report": "https://github.com/MohammedJihad/CardioLens/blob/main/research/cardiolens2/REPORT_R2_AR.md",
+  "primary_model": "logreg__tier0_office__all.joblib",
+  "cohorts": {
+   "nhanes3": {
+    "label": "primary: NHANES III 1988-1994, 120 months",
+    "n": 7500,
+    "events": 392,
+    "observed_rate": 0.05227,
+    "models": {
+     "logreg__tier0_office__all": {
+      "roc_auc": 0.80786,
+      "roc_auc_ci": [
+       0.79023,
+       0.82614
+      ],
+      "log_loss": 0.18173,
+      "log_loss_ci": [
+       0.16681,
+       0.19643
+      ],
+      "brier": 0.04731,
+      "scaled_brier": 0.05357,
+      "pr_auc": 0.16638,
+      "cal_slope": 1.07595,
+      "cal_intercept": 0.62321,
+      "o_e": 1.75831,
+      "ece": 0.02365,
+      "mean_pred": 0.02973,
+      "max_pred": 0.34528,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0008,
+      "top_decile_observed": 0.19333,
+      "top_decile_predicted": 0.1144,
+      "sens_at_7_5pct": 0.35204,
+      "spec_at_7_5pct": 0.92262,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02016,
+      "net_benefit_0.075": 0.01245,
+      "net_benefit_0.1": 0.00633,
+      "net_benefit_0.2": 0.00037,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       0.98658,
+       1.18163
+      ],
+      "o_e_ci": [
+       1.58903,
+       1.9117
+      ],
+      "reliability": [
+       [
+        0.0025,
+        0.0,
+        750
+       ],
+       [
+        0.00438,
+        0.00133,
+        750
+       ],
+       [
+        0.00663,
+        0.00667,
+        750
+       ],
+       [
+        0.00961,
+        0.016,
+        750
+       ],
+       [
+        0.01382,
+        0.02,
+        750
+       ],
+       [
+        0.02,
+        0.036,
+        750
+       ],
+       [
+        0.02786,
+        0.064,
+        750
+       ],
+       [
+        0.03974,
+        0.07733,
+        750
+       ],
+       [
+        0.05833,
+        0.108,
+        750
+       ],
+       [
+        0.1144,
+        0.19333,
+        750
+       ]
+      ]
+     },
+     "spline_logreg__tier0_office__all": {
+      "roc_auc": 0.81589,
+      "roc_auc_ci": [
+       0.79603,
+       0.8343
+      ],
+      "log_loss": 0.17954,
+      "log_loss_ci": [
+       0.16468,
+       0.19406
+      ],
+      "brier": 0.04688,
+      "scaled_brier": 0.062,
+      "pr_auc": 0.18419,
+      "cal_slope": 1.0946,
+      "cal_intercept": 0.58449,
+      "o_e": 1.6888,
+      "ece": 0.02285,
+      "mean_pred": 0.03095,
+      "max_pred": 0.6339,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.00187,
+      "top_decile_observed": 0.19867,
+      "top_decile_predicted": 0.12573,
+      "sens_at_7_5pct": 0.3699,
+      "spec_at_7_5pct": 0.9177,
+      "accuracy_at_0_5_for_reference_only": 0.9476,
+      "net_benefit_0.05": 0.02139,
+      "net_benefit_0.075": 0.01301,
+      "net_benefit_0.1": 0.00947,
+      "net_benefit_0.2": 0.00097,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.00248,
+       1.19894
+      ],
+      "o_e_ci": [
+       1.53053,
+       1.84163
+      ],
+      "reliability": [
+       [
+        0.00412,
+        0.0,
+        750
+       ],
+       [
+        0.00605,
+        0.00267,
+        750
+       ],
+       [
+        0.00816,
+        0.008,
+        750
+       ],
+       [
+        0.0108,
+        0.01467,
+        750
+       ],
+       [
+        0.01451,
+        0.01733,
+        750
+       ],
+       [
+        0.01914,
+        0.02933,
+        750
+       ],
+       [
+        0.02615,
+        0.064,
+        750
+       ],
+       [
+        0.03745,
+        0.064,
+        750
+       ],
+       [
+        0.05738,
+        0.124,
+        750
+       ],
+       [
+        0.12573,
+        0.19867,
+        750
+       ]
+      ]
+     },
+     "random_forest__tier0_office__all": {
+      "roc_auc": 0.80517,
+      "roc_auc_ci": [
+       0.78699,
+       0.82539
+      ],
+      "log_loss": 0.18126,
+      "log_loss_ci": [
+       0.1661,
+       0.19614
+      ],
+      "brier": 0.04719,
+      "scaled_brier": 0.05597,
+      "pr_auc": 0.17857,
+      "cal_slope": 1.19122,
+      "cal_intercept": 0.59524,
+      "o_e": 1.72526,
+      "ece": 0.02263,
+      "mean_pred": 0.0303,
+      "max_pred": 0.21765,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0,
+      "top_decile_observed": 0.19333,
+      "top_decile_predicted": 0.10746,
+      "sens_at_7_5pct": 0.375,
+      "spec_at_7_5pct": 0.9139,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02157,
+      "net_benefit_0.075": 0.01298,
+      "net_benefit_0.1": 0.00761,
+      "net_benefit_0.2": -3e-05,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.08091,
+       1.32348
+      ],
+      "o_e_ci": [
+       1.55947,
+       1.87751
+      ],
+      "reliability": [
+       [
+        0.0035,
+        0.00267,
+        750
+       ],
+       [
+        0.00536,
+        0.004,
+        750
+       ],
+       [
+        0.00759,
+        0.00667,
+        750
+       ],
+       [
+        0.01083,
+        0.01067,
+        750
+       ],
+       [
+        0.01511,
+        0.02667,
+        750
+       ],
+       [
+        0.02157,
+        0.03733,
+        750
+       ],
+       [
+        0.02965,
+        0.04667,
+        750
+       ],
+       [
+        0.04123,
+        0.08267,
+        750
+       ],
+       [
+        0.06066,
+        0.112,
+        750
+       ],
+       [
+        0.10746,
+        0.19333,
+        750
+       ]
+      ]
+     },
+     "xgboost__tier0_office__all": {
+      "roc_auc": 0.81303,
+      "roc_auc_ci": [
+       0.79495,
+       0.83172
+      ],
+      "log_loss": 0.18025,
+      "log_loss_ci": [
+       0.16487,
+       0.19471
+      ],
+      "brier": 0.04698,
+      "scaled_brier": 0.06007,
+      "pr_auc": 0.18247,
+      "cal_slope": 1.14869,
+      "cal_intercept": 0.59628,
+      "o_e": 1.71712,
+      "ece": 0.02389,
+      "mean_pred": 0.03044,
+      "max_pred": 0.46526,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0004,
+      "top_decile_observed": 0.20133,
+      "top_decile_predicted": 0.11682,
+      "sens_at_7_5pct": 0.37755,
+      "spec_at_7_5pct": 0.91826,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02211,
+      "net_benefit_0.075": 0.01345,
+      "net_benefit_0.1": 0.00799,
+      "net_benefit_0.2": 0.00077,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.05356,
+       1.26072
+      ],
+      "o_e_ci": [
+       1.55576,
+       1.87511
+      ],
+      "reliability": [
+       [
+        0.00506,
+        0.00133,
+        750
+       ],
+       [
+        0.00643,
+        0.00133,
+        750
+       ],
+       [
+        0.00817,
+        0.00667,
+        750
+       ],
+       [
+        0.01056,
+        0.01067,
+        750
+       ],
+       [
+        0.014,
+        0.02667,
+        750
+       ],
+       [
+        0.01909,
+        0.032,
+        750
+       ],
+       [
+        0.02726,
+        0.06,
+        750
+       ],
+       [
+        0.03908,
+        0.06667,
+        750
+       ],
+       [
+        0.05791,
+        0.116,
+        750
+       ],
+       [
+        0.11682,
+        0.20133,
+        750
+       ]
+      ]
+     },
+     "lightgbm__tier0_office__all": {
+      "roc_auc": 0.81427,
+      "roc_auc_ci": [
+       0.79689,
+       0.83283
+      ],
+      "log_loss": 0.18044,
+      "log_loss_ci": [
+       0.16486,
+       0.19488
+      ],
+      "brier": 0.04708,
+      "scaled_brier": 0.05819,
+      "pr_auc": 0.17723,
+      "cal_slope": 1.13545,
+      "cal_intercept": 0.6028,
+      "o_e": 1.72621,
+      "ece": 0.02395,
+      "mean_pred": 0.03028,
+      "max_pred": 0.41421,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0008,
+      "top_decile_observed": 0.19733,
+      "top_decile_predicted": 0.11693,
+      "sens_at_7_5pct": 0.375,
+      "spec_at_7_5pct": 0.91671,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02204,
+      "net_benefit_0.075": 0.0132,
+      "net_benefit_0.1": 0.00773,
+      "net_benefit_0.2": 0.00023,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.0406,
+       1.24387
+      ],
+      "o_e_ci": [
+       1.56387,
+       1.88345
+      ],
+      "reliability": [
+       [
+        0.00475,
+        0.0,
+        750
+       ],
+       [
+        0.00631,
+        0.00267,
+        750
+       ],
+       [
+        0.00807,
+        0.00667,
+        750
+       ],
+       [
+        0.01036,
+        0.01067,
+        750
+       ],
+       [
+        0.01392,
+        0.02667,
+        750
+       ],
+       [
+        0.01886,
+        0.028,
+        750
+       ],
+       [
+        0.02686,
+        0.06,
+        750
+       ],
+       [
+        0.03874,
+        0.072,
+        750
+       ],
+       [
+        0.05797,
+        0.11867,
+        750
+       ],
+       [
+        0.11693,
+        0.19733,
+        750
+       ]
+      ]
+     },
+     "catboost__tier0_office__all": {
+      "roc_auc": 0.81657,
+      "roc_auc_ci": [
+       0.79844,
+       0.83566
+      ],
+      "log_loss": 0.18037,
+      "log_loss_ci": [
+       0.1654,
+       0.19505
+      ],
+      "brier": 0.04699,
+      "scaled_brier": 0.05981,
+      "pr_auc": 0.18526,
+      "cal_slope": 1.12605,
+      "cal_intercept": 0.62006,
+      "o_e": 1.74891,
+      "ece": 0.02463,
+      "mean_pred": 0.02989,
+      "max_pred": 0.52448,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.00107,
+      "top_decile_observed": 0.20133,
+      "top_decile_predicted": 0.11926,
+      "sens_at_7_5pct": 0.35459,
+      "spec_at_7_5pct": 0.92403,
+      "accuracy_at_0_5_for_reference_only": 0.94747,
+      "net_benefit_0.05": 0.02164,
+      "net_benefit_0.075": 0.0127,
+      "net_benefit_0.1": 0.00865,
+      "net_benefit_0.2": 0.00057,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.02973,
+       1.23249
+      ],
+      "o_e_ci": [
+       1.58525,
+       1.90653
+      ],
+      "reliability": [
+       [
+        0.00459,
+        0.0,
+        750
+       ],
+       [
+        0.00641,
+        0.004,
+        750
+       ],
+       [
+        0.00823,
+        0.004,
+        750
+       ],
+       [
+        0.01089,
+        0.016,
+        750
+       ],
+       [
+        0.01398,
+        0.02,
+        750
+       ],
+       [
+        0.0187,
+        0.02533,
+        750
+       ],
+       [
+        0.0256,
+        0.06133,
+        750
+       ],
+       [
+        0.03607,
+        0.07333,
+        750
+       ],
+       [
+        0.05513,
+        0.11733,
+        750
+       ],
+       [
+        0.11926,
+        0.20133,
+        750
+       ]
+      ]
+     },
+     "logreg__tier1_labs__all": {
+      "roc_auc": 0.80366,
+      "roc_auc_ci": [
+       0.78512,
+       0.82225
+      ],
+      "log_loss": 0.18151,
+      "log_loss_ci": [
+       0.16667,
+       0.19626
+      ],
+      "brier": 0.04722,
+      "scaled_brier": 0.05523,
+      "pr_auc": 0.16483,
+      "cal_slope": 1.02244,
+      "cal_intercept": 0.57994,
+      "o_e": 1.68488,
+      "ece": 0.02173,
+      "mean_pred": 0.03102,
+      "max_pred": 0.51359,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0016,
+      "top_decile_observed": 0.18267,
+      "top_decile_predicted": 0.12248,
+      "sens_at_7_5pct": 0.35969,
+      "spec_at_7_5pct": 0.91179,
+      "accuracy_at_0_5_for_reference_only": 0.9476,
+      "net_benefit_0.05": 0.02096,
+      "net_benefit_0.075": 0.01202,
+      "net_benefit_0.1": 0.00707,
+      "net_benefit_0.2": 0.00063,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       0.9316,
+       1.12145
+      ],
+      "o_e_ci": [
+       1.52379,
+       1.83106
+      ],
+      "reliability": [
+       [
+        0.00225,
+        0.0,
+        750
+       ],
+       [
+        0.00418,
+        0.004,
+        750
+       ],
+       [
+        0.00651,
+        0.00667,
+        750
+       ],
+       [
+        0.0096,
+        0.01333,
+        750
+       ],
+       [
+        0.01407,
+        0.02533,
+        750
+       ],
+       [
+        0.02043,
+        0.02933,
+        750
+       ],
+       [
+        0.02881,
+        0.05733,
+        750
+       ],
+       [
+        0.04115,
+        0.084,
+        750
+       ],
+       [
+        0.06073,
+        0.12,
+        750
+       ],
+       [
+        0.12248,
+        0.18267,
+        750
+       ]
+      ]
+     },
+     "spline_logreg__tier1_labs__all": {
+      "roc_auc": 0.8105,
+      "roc_auc_ci": [
+       0.78983,
+       0.82936
+      ],
+      "log_loss": 0.17861,
+      "log_loss_ci": [
+       0.16357,
+       0.19305
+      ],
+      "brier": 0.04662,
+      "scaled_brier": 0.06723,
+      "pr_auc": 0.18603,
+      "cal_slope": 1.03926,
+      "cal_intercept": 0.51265,
+      "o_e": 1.57672,
+      "ece": 0.02059,
+      "mean_pred": 0.03315,
+      "max_pred": 0.71185,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0028,
+      "top_decile_observed": 0.19867,
+      "top_decile_predicted": 0.13837,
+      "sens_at_7_5pct": 0.40051,
+      "spec_at_7_5pct": 0.9049,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02267,
+      "net_benefit_0.075": 0.01363,
+      "net_benefit_0.1": 0.01041,
+      "net_benefit_0.2": 0.00143,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       0.94552,
+       1.13744
+      ],
+      "o_e_ci": [
+       1.42828,
+       1.71422
+      ],
+      "reliability": [
+       [
+        0.00378,
+        0.004,
+        750
+       ],
+       [
+        0.00585,
+        0.00133,
+        750
+       ],
+       [
+        0.00818,
+        0.00533,
+        750
+       ],
+       [
+        0.01105,
+        0.01733,
+        750
+       ],
+       [
+        0.01487,
+        0.016,
+        750
+       ],
+       [
+        0.01987,
+        0.04133,
+        750
+       ],
+       [
+        0.02778,
+        0.056,
+        750
+       ],
+       [
+        0.03992,
+        0.06,
+        750
+       ],
+       [
+        0.06179,
+        0.12267,
+        750
+       ],
+       [
+        0.13837,
+        0.19867,
+        750
+       ]
+      ]
+     },
+     "random_forest__tier1_labs__all": {
+      "roc_auc": 0.79957,
+      "roc_auc_ci": [
+       0.77808,
+       0.8203
+      ],
+      "log_loss": 0.18053,
+      "log_loss_ci": [
+       0.16574,
+       0.19533
+      ],
+      "brier": 0.04701,
+      "scaled_brier": 0.05952,
+      "pr_auc": 0.17971,
+      "cal_slope": 1.19312,
+      "cal_intercept": 0.51475,
+      "o_e": 1.60301,
+      "ece": 0.01966,
+      "mean_pred": 0.03261,
+      "max_pred": 0.19987,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0,
+      "top_decile_observed": 0.19733,
+      "top_decile_predicted": 0.11052,
+      "sens_at_7_5pct": 0.41071,
+      "spec_at_7_5pct": 0.90391,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02349,
+      "net_benefit_0.075": 0.01408,
+      "net_benefit_0.1": 0.0088,
+      "net_benefit_0.2": 0.0,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.06117,
+       1.34579
+      ],
+      "o_e_ci": [
+       1.44788,
+       1.74322
+      ],
+      "reliability": [
+       [
+        0.00187,
+        0.00267,
+        750
+       ],
+       [
+        0.00452,
+        0.00533,
+        750
+       ],
+       [
+        0.00808,
+        0.012,
+        750
+       ],
+       [
+        0.0126,
+        0.01733,
+        750
+       ],
+       [
+        0.0185,
+        0.02133,
+        750
+       ],
+       [
+        0.02545,
+        0.036,
+        750
+       ],
+       [
+        0.03402,
+        0.048,
+        750
+       ],
+       [
+        0.04548,
+        0.068,
+        750
+       ],
+       [
+        0.06503,
+        0.11467,
+        750
+       ],
+       [
+        0.11052,
+        0.19733,
+        750
+       ]
+      ]
+     },
+     "xgboost__tier1_labs__all": {
+      "roc_auc": 0.81275,
+      "roc_auc_ci": [
+       0.79355,
+       0.83171
+      ],
+      "log_loss": 0.17927,
+      "log_loss_ci": [
+       0.16436,
+       0.19366
+      ],
+      "brier": 0.04683,
+      "scaled_brier": 0.06318,
+      "pr_auc": 0.18466,
+      "cal_slope": 1.17623,
+      "cal_intercept": 0.54794,
+      "o_e": 1.64406,
+      "ece": 0.0225,
+      "mean_pred": 0.03179,
+      "max_pred": 0.41699,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0004,
+      "top_decile_observed": 0.20267,
+      "top_decile_predicted": 0.11957,
+      "sens_at_7_5pct": 0.39031,
+      "spec_at_7_5pct": 0.91334,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.0231,
+      "net_benefit_0.075": 0.01374,
+      "net_benefit_0.1": 0.00807,
+      "net_benefit_0.2": 0.001,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.07708,
+       1.28724
+      ],
+      "o_e_ci": [
+       1.48682,
+       1.79192
+      ],
+      "reliability": [
+       [
+        0.0056,
+        0.00133,
+        750
+       ],
+       [
+        0.00717,
+        0.00133,
+        750
+       ],
+       [
+        0.009,
+        0.00933,
+        750
+       ],
+       [
+        0.01151,
+        0.01467,
+        750
+       ],
+       [
+        0.01494,
+        0.02267,
+        750
+       ],
+       [
+        0.02027,
+        0.028,
+        750
+       ],
+       [
+        0.02878,
+        0.06,
+        750
+       ],
+       [
+        0.04076,
+        0.064,
+        750
+       ],
+       [
+        0.06032,
+        0.11867,
+        750
+       ],
+       [
+        0.11957,
+        0.20267,
+        750
+       ]
+      ]
+     },
+     "lightgbm__tier1_labs__all": {
+      "roc_auc": 0.81262,
+      "roc_auc_ci": [
+       0.79377,
+       0.83186
+      ],
+      "log_loss": 0.17913,
+      "log_loss_ci": [
+       0.16397,
+       0.19378
+      ],
+      "brier": 0.04684,
+      "scaled_brier": 0.06288,
+      "pr_auc": 0.1811,
+      "cal_slope": 1.1427,
+      "cal_intercept": 0.5342,
+      "o_e": 1.62064,
+      "ece": 0.02194,
+      "mean_pred": 0.03225,
+      "max_pred": 0.49125,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.00093,
+      "top_decile_observed": 0.20933,
+      "top_decile_predicted": 0.1235,
+      "sens_at_7_5pct": 0.42347,
+      "spec_at_7_5pct": 0.90715,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02293,
+      "net_benefit_0.075": 0.015,
+      "net_benefit_0.1": 0.00879,
+      "net_benefit_0.2": 0.00027,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.04668,
+       1.24983
+      ],
+      "o_e_ci": [
+       1.46562,
+       1.76403
+      ],
+      "reliability": [
+       [
+        0.0054,
+        0.00133,
+        750
+       ],
+       [
+        0.00688,
+        0.00133,
+        750
+       ],
+       [
+        0.00886,
+        0.00933,
+        750
+       ],
+       [
+        0.01146,
+        0.01733,
+        750
+       ],
+       [
+        0.01489,
+        0.02267,
+        750
+       ],
+       [
+        0.02027,
+        0.024,
+        750
+       ],
+       [
+        0.02852,
+        0.056,
+        750
+       ],
+       [
+        0.04085,
+        0.06933,
+        750
+       ],
+       [
+        0.06187,
+        0.112,
+        750
+       ],
+       [
+        0.1235,
+        0.20933,
+        750
+       ]
+      ]
+     },
+     "catboost__tier1_labs__all": {
+      "roc_auc": 0.81569,
+      "roc_auc_ci": [
+       0.79761,
+       0.8346
+      ],
+      "log_loss": 0.17967,
+      "log_loss_ci": [
+       0.16478,
+       0.19431
+      ],
+      "brier": 0.04683,
+      "scaled_brier": 0.06318,
+      "pr_auc": 0.18875,
+      "cal_slope": 1.16494,
+      "cal_intercept": 0.57062,
+      "o_e": 1.67447,
+      "ece": 0.02409,
+      "mean_pred": 0.03121,
+      "max_pred": 0.59587,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.00147,
+      "top_decile_observed": 0.20667,
+      "top_decile_predicted": 0.1214,
+      "sens_at_7_5pct": 0.3852,
+      "spec_at_7_5pct": 0.92164,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02133,
+      "net_benefit_0.075": 0.01411,
+      "net_benefit_0.1": 0.00907,
+      "net_benefit_0.2": 0.00133,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       1.06744,
+       1.27407
+      ],
+      "o_e_ci": [
+       1.51734,
+       1.82235
+      ],
+      "reliability": [
+       [
+        0.00577,
+        0.0,
+        750
+       ],
+       [
+        0.00778,
+        0.004,
+        750
+       ],
+       [
+        0.00963,
+        0.004,
+        750
+       ],
+       [
+        0.01229,
+        0.016,
+        750
+       ],
+       [
+        0.01528,
+        0.02,
+        750
+       ],
+       [
+        0.01975,
+        0.03067,
+        750
+       ],
+       [
+        0.02665,
+        0.06267,
+        750
+       ],
+       [
+        0.03696,
+        0.064,
+        750
+       ],
+       [
+        0.05663,
+        0.11467,
+        750
+       ],
+       [
+        0.1214,
+        0.20667,
+        750
+       ]
+      ]
+     },
+     "logreg__tier0_office__devonly": {
+      "roc_auc": 0.80326,
+      "roc_auc_ci": [
+       0.78478,
+       0.82172
+      ],
+      "log_loss": 0.18261,
+      "log_loss_ci": [
+       0.16787,
+       0.1974
+      ],
+      "brier": 0.04733,
+      "scaled_brier": 0.05302,
+      "pr_auc": 0.16603,
+      "cal_slope": 1.03849,
+      "cal_intercept": 0.61951,
+      "o_e": 1.74849,
+      "ece": 0.02331,
+      "mean_pred": 0.02989,
+      "max_pred": 0.44659,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.00187,
+      "top_decile_observed": 0.18533,
+      "top_decile_predicted": 0.11798,
+      "sens_at_7_5pct": 0.33418,
+      "spec_at_7_5pct": 0.92009,
+      "accuracy_at_0_5_for_reference_only": 0.94773,
+      "net_benefit_0.05": 0.02042,
+      "net_benefit_0.075": 0.01133,
+      "net_benefit_0.1": 0.00636,
+      "net_benefit_0.2": 0.0003,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       0.95223,
+       1.13789
+      ],
+      "o_e_ci": [
+       1.58258,
+       1.9075
+      ],
+      "reliability": [
+       [
+        0.00257,
+        0.0,
+        750
+       ],
+       [
+        0.00461,
+        0.00267,
+        750
+       ],
+       [
+        0.00685,
+        0.00667,
+        750
+       ],
+       [
+        0.00976,
+        0.01867,
+        750
+       ],
+       [
+        0.01392,
+        0.016,
+        750
+       ],
+       [
+        0.01952,
+        0.03333,
+        750
+       ],
+       [
+        0.02742,
+        0.06133,
+        750
+       ],
+       [
+        0.03902,
+        0.084,
+        750
+       ],
+       [
+        0.05727,
+        0.11467,
+        750
+       ],
+       [
+        0.11798,
+        0.18533,
+        750
+       ]
+      ]
+     },
+     "logreg__tier1_labs__devonly": {
+      "roc_auc": 0.79726,
+      "roc_auc_ci": [
+       0.77823,
+       0.81569
+      ],
+      "log_loss": 0.18304,
+      "log_loss_ci": [
+       0.16841,
+       0.1977
+      ],
+      "brier": 0.04731,
+      "scaled_brier": 0.05359,
+      "pr_auc": 0.16477,
+      "cal_slope": 0.97868,
+      "cal_intercept": 0.58759,
+      "o_e": 1.69267,
+      "ece": 0.02217,
+      "mean_pred": 0.03088,
+      "max_pred": 0.5654,
+      "prevalence": 0.05227,
+      "n": 7500,
+      "events": 392,
+      "share_pred_gt_0_3": 0.0024,
+      "top_decile_observed": 0.18133,
+      "top_decile_predicted": 0.12518,
+      "sens_at_7_5pct": 0.34694,
+      "spec_at_7_5pct": 0.9132,
+      "accuracy_at_0_5_for_reference_only": 0.9476,
+      "net_benefit_0.05": 0.01969,
+      "net_benefit_0.075": 0.01146,
+      "net_benefit_0.1": 0.00679,
+      "net_benefit_0.2": 0.00073,
+      "net_benefit_treat_all_0.05": 0.00239,
+      "net_benefit_treat_all_0.075": -0.02458,
+      "net_benefit_treat_all_0.1": -0.05304,
+      "net_benefit_treat_all_0.2": -0.18467,
+      "cal_slope_ci": [
+       0.89141,
+       1.07011
+      ],
+      "o_e_ci": [
+       1.53207,
+       1.84422
+      ],
+      "reliability": [
+       [
+        0.00225,
+        0.0,
+        750
+       ],
+       [
+        0.00435,
+        0.004,
+        750
+       ],
+       [
+        0.00664,
+        0.00533,
+        750
+       ],
+       [
+        0.00963,
+        0.016,
+        750
+       ],
+       [
+        0.01395,
+        0.02267,
+        750
+       ],
+       [
+        0.01983,
+        0.04,
+        750
+       ],
+       [
+        0.02808,
+        0.06,
+        750
+       ],
+       [
+        0.03989,
+        0.08933,
+        750
+       ],
+       [
+        0.05899,
+        0.104,
+        750
+       ],
+       [
+        0.12518,
+        0.18133,
+        750
+       ]
+      ]
+     }
+    },
+    "paired_vs_logreg": {
+     "spline_logreg__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       0.00131,
+       0.01425
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00368,
+       -0.00068
+      ]
+     },
+     "random_forest__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       -0.01293,
+       0.00712
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00264,
+       0.00174
+      ]
+     },
+     "xgboost__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       -0.00236,
+       0.01312
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00339,
+       0.00032
+      ]
+     },
+     "lightgbm__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       -0.00131,
+       0.01483
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00323,
+       0.00064
+      ]
+     },
+     "catboost__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       0.00197,
+       0.01604
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00331,
+       0.00044
+      ]
+     },
+     "spline_logreg__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       -0.00349,
+       0.01648
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00524,
+       -0.00054
+      ]
+     },
+     "random_forest__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       -0.01623,
+       0.00827
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00353,
+       0.00157
+      ]
+     },
+     "xgboost__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       0.00048,
+       0.01804
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00433,
+       -0.00027
+      ]
+     },
+     "lightgbm__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       -4e-05,
+       0.01902
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00461,
+       -0.00026
+      ]
+     },
+     "catboost__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       0.00371,
+       0.02078
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00403,
+       0.0003
+      ]
+     }
+    },
+    "logreg_tier1_minus_tier0": {
+     "delta_auc": [
+      -0.00865,
+      0.0002
+     ],
+     "delta_log_loss": [
+      -0.00135,
+      0.00095
+     ]
+    },
+    "subgroups_primary": {
+     "sex=female": {
+      "n": 3991,
+      "events": 188,
+      "roc_auc": 0.83484,
+      "roc_auc_ci": [
+       0.80787,
+       0.85765
+      ],
+      "o_e_raw": 2.01783,
+      "o_e_recalibrated": 1.13436
+     },
+     "sex=male": {
+      "n": 3509,
+      "events": 204,
+      "roc_auc": 0.78031,
+      "roc_auc_ci": [
+       0.75102,
+       0.80812
+      ],
+      "o_e_raw": 1.57199,
+      "o_e_recalibrated": 0.90153
+     },
+     "age_band=40-59": {
+      "n": 4205,
+      "events": 66,
+      "roc_auc": 0.80311,
+      "roc_auc_ci": [
+       0.75557,
+       0.85034
+      ],
+      "o_e_raw": 1.44938,
+      "o_e_recalibrated": 0.79166
+     },
+     "age_band=60-79": {
+      "n": 3295,
+      "events": 326,
+      "roc_auc": 0.68713,
+      "roc_auc_ci": [
+       0.66126,
+       0.71505
+      ],
+      "o_e_raw": 1.8376,
+      "o_e_recalibrated": 1.05623
+     },
+     "race_ethnicity=Mexican American": {
+      "n": 1815,
+      "events": 73,
+      "roc_auc": 0.79811,
+      "roc_auc_ci": [
+       0.75035,
+       0.84248
+      ],
+      "o_e_raw": 1.50197,
+      "o_e_recalibrated": 0.85304
+     },
+     "race_ethnicity=Non-Hispanic Black": {
+      "n": 1978,
+      "events": 133,
+      "roc_auc": 0.7848,
+      "roc_auc_ci": [
+       0.75458,
+       0.81731
+      ],
+      "o_e_raw": 2.14929,
+      "o_e_recalibrated": 1.22867
+     },
+     "race_ethnicity=Non-Hispanic White": {
+      "n": 3399,
+      "events": 179,
+      "roc_auc": 0.82954,
+      "roc_auc_ci": [
+       0.80781,
+       0.85357
+      ],
+      "o_e_raw": 1.68542,
+      "o_e_recalibrated": 0.95732
+     },
+     "race_ethnicity=Other": {
+      "n": 308,
+      "events": 7,
+      "roc_auc": 0.74276,
+      "roc_auc_ci": [
+       0.55374,
+       0.89223
+      ],
+      "o_e_raw": 1.11951,
+      "o_e_recalibrated": 0.62441
+     }
+    },
+    "survey_weighted_primary": {
+     "n_with_weight": 7500,
+     "weighted_roc_auc": 0.84584,
+     "weighted_observed_rate": 0.03872,
+     "weighted_mean_pred": 0.0232,
+     "weighted_o_e": 1.66881
+    },
+    "gates": {
+     "G1_auc_ci_lower": {
+      "value": 0.79023,
+      "pass": true
+     },
+     "G2a_raw": {
+      "o_e": 1.75831,
+      "slope": 1.07595,
+      "pass": false
+     },
+     "G2b_after_era_recalibration": {
+      "slope_crossfitted": 1.07598,
+      "pass": true
+     },
+     "G3_fairness": {
+      "groups_outside_0_67_1_5_with_20plus_events": {},
+      "requires_visible_warning": false
+     },
+     "verdict": "ADOPTED for ranking/relative risk (G1 + G2b); absolute risk only labelled as anchored to US 1999-2008 research data, with era drift shown"
+    },
+    "recalibration_in_the_large": {
+     "logreg__tier0_office__all": {
+      "era_drift_odds_ratio": 1.8649,
+      "full_sample_shift_logit": 0.62321,
+      "half_sample_shifts": [
+       0.62019,
+       0.62626
+      ],
+      "metrics": {
+       "roc_auc": 0.8078,
+       "roc_auc_ci": [
+        0.79019,
+        0.82608
+       ],
+       "log_loss": 0.17411,
+       "log_loss_ci": [
+        0.16188,
+        0.18625
+       ],
+       "brier": 0.04628,
+       "scaled_brier": 0.07418,
+       "pr_auc": 0.16636,
+       "cal_slope": 1.07598,
+       "cal_intercept": -4e-05,
+       "o_e": 0.99997,
+       "ece": 0.00526,
+       "mean_pred": 0.05227,
+       "max_pred": 0.4966,
+       "prevalence": 0.05227,
+       "n": 7500,
+       "events": 392,
+       "share_pred_gt_0_3": 0.0064,
+       "top_decile_observed": 0.192,
+       "top_decile_predicted": 0.19189,
+       "sens_at_7_5pct": 0.65306,
+       "spec_at_7_5pct": 0.78686,
+       "accuracy_at_0_5_for_reference_only": 0.94773,
+       "net_benefit_0.05": 0.02553,
+       "net_benefit_0.075": 0.01775,
+       "net_benefit_0.1": 0.01139,
+       "net_benefit_0.2": 0.0008,
+       "net_benefit_treat_all_0.05": 0.00239,
+       "net_benefit_treat_all_0.075": -0.02458,
+       "net_benefit_treat_all_0.1": -0.05304,
+       "net_benefit_treat_all_0.2": -0.18467,
+       "cal_slope_ci": [
+        0.98633,
+        1.18159
+       ],
+       "o_e_ci": [
+        0.90513,
+        1.08665
+       ],
+       "reliability": [
+        [
+         0.00464,
+         0.0,
+         750
+        ],
+        [
+         0.00814,
+         0.00133,
+         750
+        ],
+        [
+         0.01229,
+         0.00667,
+         750
+        ],
+        [
+         0.01778,
+         0.016,
+         750
+        ],
+        [
+         0.02547,
+         0.02,
+         750
+        ],
+        [
+         0.03666,
+         0.03467,
+         750
+        ],
+        [
+         0.05072,
+         0.06667,
+         750
+        ],
+        [
+         0.07163,
+         0.07467,
+         750
+        ],
+        [
+         0.10348,
+         0.11067,
+         750
+        ],
+        [
+         0.19189,
+         0.192,
+         750
+        ]
+       ]
+      }
+     },
+     "logreg__tier1_labs__all": {
+      "era_drift_odds_ratio": 1.78593,
+      "full_sample_shift_logit": 0.57994,
+      "half_sample_shifts": [
+       0.57297,
+       0.587
+      ],
+      "metrics": {
+       "roc_auc": 0.80357,
+       "roc_auc_ci": [
+        0.78503,
+        0.82218
+       ],
+       "log_loss": 0.17487,
+       "log_loss_ci": [
+        0.16256,
+        0.18717
+       ],
+       "brier": 0.04641,
+       "scaled_brier": 0.07148,
+       "pr_auc": 0.16544,
+       "cal_slope": 1.0224,
+       "cal_intercept": -0.00013,
+       "o_e": 0.99988,
+       "ece": 0.00685,
+       "mean_pred": 0.05227,
+       "max_pred": 0.65188,
+       "prevalence": 0.05227,
+       "n": 7500,
+       "events": 392,
+       "share_pred_gt_0_3": 0.00813,
+       "top_decile_observed": 0.184,
+       "top_decile_predicted": 0.19699,
+       "sens_at_7_5pct": 0.63776,
+       "spec_at_7_5pct": 0.78742,
+       "accuracy_at_0_5_for_reference_only": 0.9476,
+       "net_benefit_0.05": 0.02513,
+       "net_benefit_0.075": 0.017,
+       "net_benefit_0.1": 0.01079,
+       "net_benefit_0.2": 0.00097,
+       "net_benefit_treat_all_0.05": 0.00239,
+       "net_benefit_treat_all_0.075": -0.02458,
+       "net_benefit_treat_all_0.1": -0.05304,
+       "net_benefit_treat_all_0.2": -0.18467,
+       "cal_slope_ci": [
+        0.93134,
+        1.12112
+       ],
+       "o_e_ci": [
+        0.9055,
+        1.08714
+       ],
+       "reliability": [
+        [
+         0.00402,
+         0.0,
+         750
+        ],
+        [
+         0.00745,
+         0.00267,
+         750
+        ],
+        [
+         0.01157,
+         0.008,
+         750
+        ],
+        [
+         0.01702,
+         0.01333,
+         750
+        ],
+        [
+         0.02485,
+         0.02533,
+         750
+        ],
+        [
+         0.03591,
+         0.03067,
+         750
+        ],
+        [
+         0.05032,
+         0.056,
+         750
+        ],
+        [
+         0.07118,
+         0.08533,
+         750
+        ],
+        [
+         0.10344,
+         0.11733,
+         750
+        ],
+        [
+         0.19699,
+         0.184,
+         750
+        ]
+       ]
+      }
+     }
+    },
+    "complete_case_primary": {
+     "roc_auc": 0.81316,
+     "roc_auc_ci": [
+      0.79543,
+      0.8311
+     ],
+     "log_loss": 0.17836,
+     "log_loss_ci": [
+      0.16327,
+      0.1936
+     ],
+     "brier": 0.04655,
+     "scaled_brier": 0.05566,
+     "pr_auc": 0.16936,
+     "cal_slope": 1.10228,
+     "cal_intercept": 0.60644,
+     "o_e": 1.73226,
+     "ece": 0.02287,
+     "mean_pred": 0.02975,
+     "max_pred": 0.34528,
+     "prevalence": 0.05153,
+     "n": 7142,
+     "events": 368,
+     "share_pred_gt_0_3": 0.00084,
+     "top_decile_observed": 0.19608,
+     "top_decile_predicted": 0.11452,
+     "sens_at_7_5pct": 0.36141,
+     "spec_at_7_5pct": 0.92294,
+     "accuracy_at_0_5_for_reference_only": 0.94847,
+     "net_benefit_0.05": 0.02032,
+     "net_benefit_0.075": 0.0127,
+     "net_benefit_0.1": 0.00616,
+     "net_benefit_0.2": 0.00042,
+     "net_benefit_treat_all_0.05": 0.00161,
+     "net_benefit_treat_all_0.075": -0.02538,
+     "net_benefit_treat_all_0.1": -0.05386,
+     "net_benefit_treat_all_0.2": -0.18559,
+     "cal_slope_ci": [
+      1.00958,
+      1.20768
+     ],
+     "o_e_ci": [
+      1.56535,
+      1.90238
+     ],
+     "reliability": [
+      [
+       0.00248,
+       0.0,
+       715
+      ],
+      [
+       0.00437,
+       0.0014,
+       715
+      ],
+      [
+       0.00661,
+       0.007,
+       714
+      ],
+      [
+       0.00958,
+       0.01261,
+       714
+      ],
+      [
+       0.01381,
+       0.01821,
+       714
+      ],
+      [
+       0.02001,
+       0.03641,
+       714
+      ],
+      [
+       0.02798,
+       0.06022,
+       714
+      ],
+      [
+       0.03984,
+       0.07703,
+       714
+      ],
+      [
+       0.05833,
+       0.10644,
+       714
+      ],
+      [
+       0.11452,
+       0.19608,
+       714
+      ]
+     ]
+    }
+   },
+   "nhanes_2009_2010": {
+    "label": "secondary: NHANES 2009-2010, 108 months",
+    "n": 3125,
+    "events": 61,
+    "observed_rate": 0.01952,
+    "models": {
+     "logreg__tier0_office__all": {
+      "roc_auc": 0.79847,
+      "roc_auc_ci": [
+       0.74614,
+       0.85014
+      ],
+      "log_loss": 0.0858,
+      "log_loss_ci": [
+       0.07126,
+       0.10118
+      ],
+      "brier": 0.01867,
+      "scaled_brier": 0.03124,
+      "pr_auc": 0.09409,
+      "cal_slope": 1.01856,
+      "cal_intercept": -0.43079,
+      "o_e": 0.66899,
+      "ece": 0.00978,
+      "mean_pred": 0.02918,
+      "max_pred": 0.44058,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00224,
+      "top_decile_observed": 0.08013,
+      "top_decile_predicted": 0.11737,
+      "sens_at_7_5pct": 0.40984,
+      "spec_at_7_5pct": 0.91221,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00244,
+      "net_benefit_0.075": 0.00102,
+      "net_benefit_0.1": 0.00025,
+      "net_benefit_0.2": 8e-05,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.79767,
+       1.28527
+      ],
+      "o_e_ci": [
+       0.50739,
+       0.84504
+      ],
+      "reliability": [
+       [
+        0.00257,
+        0.00319,
+        313
+       ],
+       [
+        0.00445,
+        0.0,
+        313
+       ],
+       [
+        0.0066,
+        0.00319,
+        313
+       ],
+       [
+        0.00935,
+        0.00639,
+        313
+       ],
+       [
+        0.01289,
+        0.00958,
+        313
+       ],
+       [
+        0.01812,
+        0.00962,
+        312
+       ],
+       [
+        0.02573,
+        0.01282,
+        312
+       ],
+       [
+        0.0374,
+        0.02885,
+        312
+       ],
+       [
+        0.05764,
+        0.04167,
+        312
+       ],
+       [
+        0.11737,
+        0.08013,
+        312
+       ]
+      ]
+     },
+     "spline_logreg__tier0_office__all": {
+      "roc_auc": 0.81477,
+      "roc_auc_ci": [
+       0.7659,
+       0.86209
+      ],
+      "log_loss": 0.08506,
+      "log_loss_ci": [
+       0.07049,
+       0.10016
+      ],
+      "brier": 0.01866,
+      "scaled_brier": 0.03193,
+      "pr_auc": 0.09816,
+      "cal_slope": 1.07125,
+      "cal_intercept": -0.45323,
+      "o_e": 0.65604,
+      "ece": 0.01137,
+      "mean_pred": 0.02975,
+      "max_pred": 0.52878,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00224,
+      "top_decile_observed": 0.09295,
+      "top_decile_predicted": 0.1233,
+      "sens_at_7_5pct": 0.45902,
+      "spec_at_7_5pct": 0.91057,
+      "accuracy_at_0_5_for_reference_only": 0.98016,
+      "net_benefit_0.05": 0.0034,
+      "net_benefit_0.075": 0.00185,
+      "net_benefit_0.1": 0.00082,
+      "net_benefit_0.2": -0.00048,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.8657,
+       1.31872
+      ],
+      "o_e_ci": [
+       0.4982,
+       0.82801
+      ],
+      "reliability": [
+       [
+        0.00423,
+        0.00319,
+        313
+       ],
+       [
+        0.00615,
+        0.0,
+        313
+       ],
+       [
+        0.00826,
+        0.0,
+        313
+       ],
+       [
+        0.01033,
+        0.0,
+        313
+       ],
+       [
+        0.01351,
+        0.01917,
+        313
+       ],
+       [
+        0.01779,
+        0.01282,
+        312
+       ],
+       [
+        0.02393,
+        0.01282,
+        312
+       ],
+       [
+        0.03487,
+        0.01923,
+        312
+       ],
+       [
+        0.05551,
+        0.03526,
+        312
+       ],
+       [
+        0.1233,
+        0.09295,
+        312
+       ]
+      ]
+     },
+     "random_forest__tier0_office__all": {
+      "roc_auc": 0.7878,
+      "roc_auc_ci": [
+       0.73129,
+       0.83969
+      ],
+      "log_loss": 0.0874,
+      "log_loss_ci": [
+       0.07274,
+       0.10331
+      ],
+      "brier": 0.01877,
+      "scaled_brier": 0.0262,
+      "pr_auc": 0.08864,
+      "cal_slope": 1.06401,
+      "cal_intercept": -0.4531,
+      "o_e": 0.6516,
+      "ece": 0.01044,
+      "mean_pred": 0.02996,
+      "max_pred": 0.21409,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.0,
+      "top_decile_observed": 0.07372,
+      "top_decile_predicted": 0.10962,
+      "sens_at_7_5pct": 0.44262,
+      "spec_at_7_5pct": 0.89687,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00222,
+      "net_benefit_0.075": 0.00044,
+      "net_benefit_0.1": -0.00181,
+      "net_benefit_0.2": 8e-05,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.79593,
+       1.37051
+      ],
+      "o_e_ci": [
+       0.49452,
+       0.82522
+      ],
+      "reliability": [
+       [
+        0.00357,
+        0.00319,
+        313
+       ],
+       [
+        0.00538,
+        0.0,
+        313
+       ],
+       [
+        0.00732,
+        0.00639,
+        313
+       ],
+       [
+        0.01019,
+        0.00319,
+        313
+       ],
+       [
+        0.01404,
+        0.01278,
+        313
+       ],
+       [
+        0.01958,
+        0.00641,
+        312
+       ],
+       [
+        0.02767,
+        0.01923,
+        312
+       ],
+       [
+        0.04014,
+        0.02564,
+        312
+       ],
+       [
+        0.06241,
+        0.04487,
+        312
+       ],
+       [
+        0.10962,
+        0.07372,
+        312
+       ]
+      ]
+     },
+     "xgboost__tier0_office__all": {
+      "roc_auc": 0.80447,
+      "roc_auc_ci": [
+       0.75119,
+       0.85563
+      ],
+      "log_loss": 0.08527,
+      "log_loss_ci": [
+       0.0703,
+       0.10102
+      ],
+      "brier": 0.01849,
+      "scaled_brier": 0.04046,
+      "pr_auc": 0.1154,
+      "cal_slope": 1.11091,
+      "cal_intercept": -0.43901,
+      "o_e": 0.66273,
+      "ece": 0.01113,
+      "mean_pred": 0.02945,
+      "max_pred": 0.38342,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.0016,
+      "top_decile_observed": 0.09295,
+      "top_decile_predicted": 0.11647,
+      "sens_at_7_5pct": 0.47541,
+      "spec_at_7_5pct": 0.91221,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00318,
+      "net_benefit_0.075": 0.0023,
+      "net_benefit_0.1": -0.00028,
+      "net_benefit_0.2": 0.00096,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.87076,
+       1.37137
+      ],
+      "o_e_ci": [
+       0.50258,
+       0.83802
+      ],
+      "reliability": [
+       [
+        0.00509,
+        0.00319,
+        313
+       ],
+       [
+        0.00641,
+        0.0,
+        313
+       ],
+       [
+        0.0081,
+        0.0,
+        313
+       ],
+       [
+        0.01027,
+        0.00639,
+        313
+       ],
+       [
+        0.01318,
+        0.01917,
+        313
+       ],
+       [
+        0.01757,
+        0.00321,
+        312
+       ],
+       [
+        0.02455,
+        0.01923,
+        312
+       ],
+       [
+        0.03682,
+        0.01923,
+        312
+       ],
+       [
+        0.0564,
+        0.03205,
+        312
+       ],
+       [
+        0.11647,
+        0.09295,
+        312
+       ]
+      ]
+     },
+     "lightgbm__tier0_office__all": {
+      "roc_auc": 0.80711,
+      "roc_auc_ci": [
+       0.75479,
+       0.856
+      ],
+      "log_loss": 0.08594,
+      "log_loss_ci": [
+       0.07141,
+       0.10154
+      ],
+      "brier": 0.01877,
+      "scaled_brier": 0.02613,
+      "pr_auc": 0.08928,
+      "cal_slope": 1.05073,
+      "cal_intercept": -0.45719,
+      "o_e": 0.6529,
+      "ece": 0.01118,
+      "mean_pred": 0.0299,
+      "max_pred": 0.49145,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00224,
+      "top_decile_observed": 0.09295,
+      "top_decile_predicted": 0.12121,
+      "sens_at_7_5pct": 0.44262,
+      "spec_at_7_5pct": 0.91025,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00317,
+      "net_benefit_0.075": 0.0015,
+      "net_benefit_0.1": -0.00064,
+      "net_benefit_0.2": 0.00016,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.83276,
+       1.28826
+      ],
+      "o_e_ci": [
+       0.49768,
+       0.82575
+      ],
+      "reliability": [
+       [
+        0.00483,
+        0.00319,
+        313
+       ],
+       [
+        0.00633,
+        0.0,
+        313
+       ],
+       [
+        0.00814,
+        0.0,
+        313
+       ],
+       [
+        0.01015,
+        0.00319,
+        313
+       ],
+       [
+        0.01312,
+        0.01597,
+        313
+       ],
+       [
+        0.0175,
+        0.00321,
+        312
+       ],
+       [
+        0.0245,
+        0.02564,
+        312
+       ],
+       [
+        0.03674,
+        0.01923,
+        312
+       ],
+       [
+        0.0568,
+        0.03205,
+        312
+       ],
+       [
+        0.12121,
+        0.09295,
+        312
+       ]
+      ]
+     },
+     "catboost__tier0_office__all": {
+      "roc_auc": 0.80849,
+      "roc_auc_ci": [
+       0.75633,
+       0.85669
+      ],
+      "log_loss": 0.08563,
+      "log_loss_ci": [
+       0.0707,
+       0.10086
+      ],
+      "brier": 0.01872,
+      "scaled_brier": 0.02869,
+      "pr_auc": 0.09967,
+      "cal_slope": 1.0332,
+      "cal_intercept": -0.4557,
+      "o_e": 0.65576,
+      "ece": 0.01076,
+      "mean_pred": 0.02977,
+      "max_pred": 0.64679,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00256,
+      "top_decile_observed": 0.08654,
+      "top_decile_predicted": 0.12372,
+      "sens_at_7_5pct": 0.42623,
+      "spec_at_7_5pct": 0.91221,
+      "accuracy_at_0_5_for_reference_only": 0.97984,
+      "net_benefit_0.05": 0.00312,
+      "net_benefit_0.075": 0.00134,
+      "net_benefit_0.1": 0.00032,
+      "net_benefit_0.2": -0.00016,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.82553,
+       1.27632
+      ],
+      "o_e_ci": [
+       0.49872,
+       0.8331
+      ],
+      "reliability": [
+       [
+        0.00464,
+        0.00319,
+        313
+       ],
+       [
+        0.00643,
+        0.0,
+        313
+       ],
+       [
+        0.00829,
+        0.0,
+        313
+       ],
+       [
+        0.01056,
+        0.0,
+        313
+       ],
+       [
+        0.01342,
+        0.01597,
+        313
+       ],
+       [
+        0.01756,
+        0.01603,
+        312
+       ],
+       [
+        0.02382,
+        0.01603,
+        312
+       ],
+       [
+        0.03481,
+        0.01923,
+        312
+       ],
+       [
+        0.05476,
+        0.03846,
+        312
+       ],
+       [
+        0.12372,
+        0.08654,
+        312
+       ]
+      ]
+     },
+     "logreg__tier1_labs__all": {
+      "roc_auc": 0.79671,
+      "roc_auc_ci": [
+       0.74347,
+       0.84899
+      ],
+      "log_loss": 0.08597,
+      "log_loss_ci": [
+       0.07071,
+       0.10127
+      ],
+      "brier": 0.01871,
+      "scaled_brier": 0.02943,
+      "pr_auc": 0.0907,
+      "cal_slope": 0.98938,
+      "cal_intercept": -0.42917,
+      "o_e": 0.67067,
+      "ece": 0.01002,
+      "mean_pred": 0.02911,
+      "max_pred": 0.45386,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00288,
+      "top_decile_observed": 0.08333,
+      "top_decile_predicted": 0.11916,
+      "sens_at_7_5pct": 0.39344,
+      "spec_at_7_5pct": 0.91482,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00379,
+      "net_benefit_0.075": 0.00091,
+      "net_benefit_0.1": -0.00028,
+      "net_benefit_0.2": 0.0,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.77265,
+       1.24612
+      ],
+      "o_e_ci": [
+       0.50809,
+       0.84823
+      ],
+      "reliability": [
+       [
+        0.00231,
+        0.00319,
+        313
+       ],
+       [
+        0.00425,
+        0.0,
+        313
+       ],
+       [
+        0.0064,
+        0.00639,
+        313
+       ],
+       [
+        0.00924,
+        0.0,
+        313
+       ],
+       [
+        0.01262,
+        0.00958,
+        313
+       ],
+       [
+        0.01793,
+        0.01923,
+        312
+       ],
+       [
+        0.02545,
+        0.00962,
+        312
+       ],
+       [
+        0.0368,
+        0.01923,
+        312
+       ],
+       [
+        0.05726,
+        0.04487,
+        312
+       ],
+       [
+        0.11916,
+        0.08333,
+        312
+       ]
+      ]
+     },
+     "spline_logreg__tier1_labs__all": {
+      "roc_auc": 0.81949,
+      "roc_auc_ci": [
+       0.77311,
+       0.86644
+      ],
+      "log_loss": 0.08461,
+      "log_loss_ci": [
+       0.07027,
+       0.09977
+      ],
+      "brier": 0.01867,
+      "scaled_brier": 0.03106,
+      "pr_auc": 0.09534,
+      "cal_slope": 1.0714,
+      "cal_intercept": -0.43045,
+      "o_e": 0.66998,
+      "ece": 0.00962,
+      "mean_pred": 0.02914,
+      "max_pred": 0.51567,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.0016,
+      "top_decile_observed": 0.09615,
+      "top_decile_predicted": 0.12199,
+      "sens_at_7_5pct": 0.44262,
+      "spec_at_7_5pct": 0.91449,
+      "accuracy_at_0_5_for_reference_only": 0.98016,
+      "net_benefit_0.05": 0.00312,
+      "net_benefit_0.075": 0.00184,
+      "net_benefit_0.1": 0.00124,
+      "net_benefit_0.2": -0.0008,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.86911,
+       1.31651
+      ],
+      "o_e_ci": [
+       0.51137,
+       0.84582
+      ],
+      "reliability": [
+       [
+        0.00372,
+        0.0,
+        313
+       ],
+       [
+        0.00573,
+        0.00319,
+        313
+       ],
+       [
+        0.00771,
+        0.0,
+        313
+       ],
+       [
+        0.00998,
+        0.0,
+        313
+       ],
+       [
+        0.01328,
+        0.01278,
+        313
+       ],
+       [
+        0.01728,
+        0.01282,
+        312
+       ],
+       [
+        0.023,
+        0.01603,
+        312
+       ],
+       [
+        0.03409,
+        0.01923,
+        312
+       ],
+       [
+        0.05491,
+        0.03526,
+        312
+       ],
+       [
+        0.12199,
+        0.09615,
+        312
+       ]
+      ]
+     },
+     "random_forest__tier1_labs__all": {
+      "roc_auc": 0.79548,
+      "roc_auc_ci": [
+       0.73945,
+       0.84444
+      ],
+      "log_loss": 0.08691,
+      "log_loss_ci": [
+       0.0725,
+       0.10206
+      ],
+      "brier": 0.01873,
+      "scaled_brier": 0.02791,
+      "pr_auc": 0.08544,
+      "cal_slope": 1.11506,
+      "cal_intercept": -0.46637,
+      "o_e": 0.64318,
+      "ece": 0.0111,
+      "mean_pred": 0.03035,
+      "max_pred": 0.2174,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.0,
+      "top_decile_observed": 0.08333,
+      "top_decile_predicted": 0.10849,
+      "sens_at_7_5pct": 0.45902,
+      "spec_at_7_5pct": 0.89817,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00168,
+      "net_benefit_0.075": 0.00086,
+      "net_benefit_0.1": -0.00071,
+      "net_benefit_0.2": -8e-05,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.81865,
+       1.47839
+      ],
+      "o_e_ci": [
+       0.49021,
+       0.81316
+      ],
+      "reliability": [
+       [
+        0.00183,
+        0.00319,
+        313
+       ],
+       [
+        0.00428,
+        0.0,
+        313
+       ],
+       [
+        0.00697,
+        0.00319,
+        313
+       ],
+       [
+        0.01078,
+        0.00639,
+        313
+       ],
+       [
+        0.01577,
+        0.01278,
+        313
+       ],
+       [
+        0.02202,
+        0.00641,
+        312
+       ],
+       [
+        0.02982,
+        0.01923,
+        312
+       ],
+       [
+        0.04197,
+        0.02885,
+        312
+       ],
+       [
+        0.0619,
+        0.03205,
+        312
+       ],
+       [
+        0.10849,
+        0.08333,
+        312
+       ]
+      ]
+     },
+     "xgboost__tier1_labs__all": {
+      "roc_auc": 0.80335,
+      "roc_auc_ci": [
+       0.74931,
+       0.85407
+      ],
+      "log_loss": 0.08548,
+      "log_loss_ci": [
+       0.07045,
+       0.10122
+      ],
+      "brier": 0.01849,
+      "scaled_brier": 0.04051,
+      "pr_auc": 0.10794,
+      "cal_slope": 1.16016,
+      "cal_intercept": -0.43101,
+      "o_e": 0.66637,
+      "ece": 0.01017,
+      "mean_pred": 0.02929,
+      "max_pred": 0.41421,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00064,
+      "top_decile_observed": 0.09615,
+      "top_decile_predicted": 0.1112,
+      "sens_at_7_5pct": 0.45902,
+      "spec_at_7_5pct": 0.91743,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00269,
+      "net_benefit_0.075": 0.0024,
+      "net_benefit_0.1": 0.00025,
+      "net_benefit_0.2": -8e-05,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.91652,
+       1.43385
+      ],
+      "o_e_ci": [
+       0.50698,
+       0.84264
+      ],
+      "reliability": [
+       [
+        0.0056,
+        0.00319,
+        313
+       ],
+       [
+        0.00712,
+        0.0,
+        313
+       ],
+       [
+        0.00886,
+        0.0,
+        313
+       ],
+       [
+        0.01104,
+        0.00958,
+        313
+       ],
+       [
+        0.01397,
+        0.01597,
+        313
+       ],
+       [
+        0.01834,
+        0.00962,
+        312
+       ],
+       [
+        0.02491,
+        0.00962,
+        312
+       ],
+       [
+        0.0367,
+        0.03205,
+        312
+       ],
+       [
+        0.05551,
+        0.01923,
+        312
+       ],
+       [
+        0.1112,
+        0.09615,
+        312
+       ]
+      ]
+     },
+     "lightgbm__tier1_labs__all": {
+      "roc_auc": 0.81059,
+      "roc_auc_ci": [
+       0.75982,
+       0.86086
+      ],
+      "log_loss": 0.08556,
+      "log_loss_ci": [
+       0.07082,
+       0.10115
+      ],
+      "brier": 0.0187,
+      "scaled_brier": 0.02983,
+      "pr_auc": 0.0883,
+      "cal_slope": 1.11198,
+      "cal_intercept": -0.44877,
+      "o_e": 0.65659,
+      "ece": 0.01044,
+      "mean_pred": 0.02973,
+      "max_pred": 0.41427,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00096,
+      "top_decile_observed": 0.09615,
+      "top_decile_predicted": 0.1171,
+      "sens_at_7_5pct": 0.47541,
+      "spec_at_7_5pct": 0.91319,
+      "accuracy_at_0_5_for_reference_only": 0.98048,
+      "net_benefit_0.05": 0.00271,
+      "net_benefit_0.075": 0.00238,
+      "net_benefit_0.1": -4e-05,
+      "net_benefit_0.2": -0.0004,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.88786,
+       1.36634
+      ],
+      "o_e_ci": [
+       0.50053,
+       0.83036
+      ],
+      "reliability": [
+       [
+        0.00539,
+        0.00319,
+        313
+       ],
+       [
+        0.00678,
+        0.0,
+        313
+       ],
+       [
+        0.00848,
+        0.0,
+        313
+       ],
+       [
+        0.01067,
+        0.00958,
+        313
+       ],
+       [
+        0.01349,
+        0.00958,
+        313
+       ],
+       [
+        0.01776,
+        0.0,
+        312
+       ],
+       [
+        0.02448,
+        0.02564,
+        312
+       ],
+       [
+        0.03693,
+        0.02885,
+        312
+       ],
+       [
+        0.05654,
+        0.02244,
+        312
+       ],
+       [
+        0.1171,
+        0.09615,
+        312
+       ]
+      ]
+     },
+     "catboost__tier1_labs__all": {
+      "roc_auc": 0.81247,
+      "roc_auc_ci": [
+       0.76122,
+       0.86137
+      ],
+      "log_loss": 0.08507,
+      "log_loss_ci": [
+       0.07014,
+       0.10062
+      ],
+      "brier": 0.01852,
+      "scaled_brier": 0.03907,
+      "pr_auc": 0.10099,
+      "cal_slope": 1.15485,
+      "cal_intercept": -0.42509,
+      "o_e": 0.67094,
+      "ece": 0.0099,
+      "mean_pred": 0.02909,
+      "max_pred": 0.50164,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00128,
+      "top_decile_observed": 0.09295,
+      "top_decile_predicted": 0.11344,
+      "sens_at_7_5pct": 0.45902,
+      "spec_at_7_5pct": 0.92232,
+      "accuracy_at_0_5_for_reference_only": 0.98016,
+      "net_benefit_0.05": 0.00288,
+      "net_benefit_0.075": 0.00278,
+      "net_benefit_0.1": 0.00107,
+      "net_benefit_0.2": 0.0,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.92672,
+       1.41669
+      ],
+      "o_e_ci": [
+       0.50936,
+       0.85014
+      ],
+      "reliability": [
+       [
+        0.00572,
+        0.00319,
+        313
+       ],
+       [
+        0.00768,
+        0.0,
+        313
+       ],
+       [
+        0.0094,
+        0.0,
+        313
+       ],
+       [
+        0.01152,
+        0.00639,
+        313
+       ],
+       [
+        0.01436,
+        0.01597,
+        313
+       ],
+       [
+        0.01807,
+        0.00641,
+        312
+       ],
+       [
+        0.02367,
+        0.01603,
+        312
+       ],
+       [
+        0.03409,
+        0.01923,
+        312
+       ],
+       [
+        0.05329,
+        0.03526,
+        312
+       ],
+       [
+        0.11344,
+        0.09295,
+        312
+       ]
+      ]
+     },
+     "logreg__tier0_office__devonly": {
+      "roc_auc": 0.79907,
+      "roc_auc_ci": [
+       0.74505,
+       0.8516
+      ],
+      "log_loss": 0.08612,
+      "log_loss_ci": [
+       0.07131,
+       0.10162
+      ],
+      "brier": 0.01881,
+      "scaled_brier": 0.02397,
+      "pr_auc": 0.08877,
+      "cal_slope": 0.98364,
+      "cal_intercept": -0.4413,
+      "o_e": 0.66399,
+      "ece": 0.00999,
+      "mean_pred": 0.0294,
+      "max_pred": 0.54516,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00288,
+      "top_decile_observed": 0.08333,
+      "top_decile_predicted": 0.12161,
+      "sens_at_7_5pct": 0.40984,
+      "spec_at_7_5pct": 0.91384,
+      "accuracy_at_0_5_for_reference_only": 0.98016,
+      "net_benefit_0.05": 0.00342,
+      "net_benefit_0.075": 0.00115,
+      "net_benefit_0.1": -0.00028,
+      "net_benefit_0.2": 0.00016,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.77044,
+       1.2407
+      ],
+      "o_e_ci": [
+       0.50376,
+       0.83934
+      ],
+      "reliability": [
+       [
+        0.00263,
+        0.00319,
+        313
+       ],
+       [
+        0.00463,
+        0.0,
+        313
+       ],
+       [
+        0.00676,
+        0.00319,
+        313
+       ],
+       [
+        0.00947,
+        0.00639,
+        313
+       ],
+       [
+        0.01297,
+        0.00958,
+        313
+       ],
+       [
+        0.01805,
+        0.01603,
+        312
+       ],
+       [
+        0.02545,
+        0.00641,
+        312
+       ],
+       [
+        0.03647,
+        0.03205,
+        312
+       ],
+       [
+        0.05628,
+        0.03526,
+        312
+       ],
+       [
+        0.12161,
+        0.08333,
+        312
+       ]
+      ]
+     },
+     "logreg__tier1_labs__devonly": {
+      "roc_auc": 0.79662,
+      "roc_auc_ci": [
+       0.74194,
+       0.85013
+      ],
+      "log_loss": 0.08605,
+      "log_loss_ci": [
+       0.07075,
+       0.10155
+      ],
+      "brier": 0.01879,
+      "scaled_brier": 0.02512,
+      "pr_auc": 0.09098,
+      "cal_slope": 0.96144,
+      "cal_intercept": -0.41679,
+      "o_e": 0.67965,
+      "ece": 0.00938,
+      "mean_pred": 0.02872,
+      "max_pred": 0.5096,
+      "prevalence": 0.01952,
+      "n": 3125,
+      "events": 61,
+      "share_pred_gt_0_3": 0.00288,
+      "top_decile_observed": 0.08013,
+      "top_decile_predicted": 0.12051,
+      "sens_at_7_5pct": 0.36066,
+      "spec_at_7_5pct": 0.92037,
+      "accuracy_at_0_5_for_reference_only": 0.98016,
+      "net_benefit_0.05": 0.00387,
+      "net_benefit_0.075": 0.00071,
+      "net_benefit_0.1": 0.00064,
+      "net_benefit_0.2": 0.0004,
+      "net_benefit_treat_all_0.05": -0.03208,
+      "net_benefit_treat_all_0.075": -0.05998,
+      "net_benefit_treat_all_0.1": -0.08942,
+      "net_benefit_treat_all_0.2": -0.2256,
+      "cal_slope_ci": [
+       0.74791,
+       1.20768
+      ],
+      "o_e_ci": [
+       0.51495,
+       0.85986
+      ],
+      "reliability": [
+       [
+        0.0023,
+        0.00319,
+        313
+       ],
+       [
+        0.00431,
+        0.00319,
+        313
+       ],
+       [
+        0.00652,
+        0.0,
+        313
+       ],
+       [
+        0.00922,
+        0.00639,
+        313
+       ],
+       [
+        0.01259,
+        0.00958,
+        313
+       ],
+       [
+        0.01748,
+        0.01603,
+        312
+       ],
+       [
+        0.02451,
+        0.01282,
+        312
+       ],
+       [
+        0.03532,
+        0.01282,
+        312
+       ],
+       [
+        0.05479,
+        0.05128,
+        312
+       ],
+       [
+        0.12051,
+        0.08013,
+        312
+       ]
+      ]
+     }
+    },
+    "paired_vs_logreg": {
+     "spline_logreg__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       0.00111,
+       0.03323
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00266,
+       0.0012
+      ]
+     },
+     "random_forest__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       -0.0392,
+       0.01802
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00087,
+       0.00415
+      ]
+     },
+     "xgboost__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       -0.01315,
+       0.02356
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00255,
+       0.00139
+      ]
+     },
+     "lightgbm__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       -0.01462,
+       0.031
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00218,
+       0.00232
+      ]
+     },
+     "catboost__tier0_office__all": {
+      "delta_auc_vs_logreg": [
+       -0.00579,
+       0.02644
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00223,
+       0.00165
+      ]
+     },
+     "spline_logreg__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       0.00462,
+       0.04416
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00366,
+       0.00087
+      ]
+     },
+     "random_forest__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       -0.03201,
+       0.03157
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00232,
+       0.00369
+      ]
+     },
+     "xgboost__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       -0.01256,
+       0.02498
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00282,
+       0.00166
+      ]
+     },
+     "lightgbm__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       -0.01195,
+       0.04245
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00324,
+       0.00223
+      ]
+     },
+     "catboost__tier1_labs__all": {
+      "delta_auc_vs_logreg": [
+       0.00142,
+       0.03106
+      ],
+      "delta_log_loss_vs_logreg": [
+       -0.00275,
+       0.00091
+      ]
+     }
+    },
+    "logreg_tier1_minus_tier0": {
+     "delta_auc": [
+      -0.0082,
+      0.00569
+     ],
+     "delta_log_loss": [
+      -0.00081,
+      0.00107
+     ]
+    },
+    "supporting_check": {
+     "auc_ci_lower_ge_0_70": true,
+     "slope_in_0_8_1_2": true,
+     "note": "10-year model vs 9-year outcome: O/E < 1 expected by construction"
+    }
+   }
+  }
+ },
+ "study_b": {
+  "source": "https://github.com/MohammedJihad/CardioLens/blob/main/research/cardiolens2/results/study_b_results.json",
+  "sites": {
+   "Cleveland": {
+    "n": 302,
+    "prevalence": 0.457
+   },
+   "Hungarian": {
+    "n": 294,
+    "prevalence": 0.361
+   },
+   "VA Long Beach": {
+    "n": 200,
+    "prevalence": 0.745
+   },
+   "Switzerland": {
+    "n": 123,
+    "prevalence": 0.935
+   }
+  },
+  "summary": [
+   {
+    "tier": "exercise_11",
+    "model": "catboost",
+    "mean_auc": 0.799,
+    "mean_log_loss": 0.511,
+    "mean_brier": 0.168,
+    "mean_cal_slope": 0.896,
+    "worst_site_auc": 0.723
+   },
+   {
+    "tier": "exercise_11",
+    "model": "lightgbm",
+    "mean_auc": 0.805,
+    "mean_log_loss": 0.512,
+    "mean_brier": 0.168,
+    "mean_cal_slope": 0.93,
+    "worst_site_auc": 0.725
+   },
+   {
+    "tier": "exercise_11",
+    "model": "logreg",
+    "mean_auc": 0.805,
+    "mean_log_loss": 0.518,
+    "mean_brier": 0.169,
+    "mean_cal_slope": 0.976,
+    "worst_site_auc": 0.714
+   },
+   {
+    "tier": "exercise_11",
+    "model": "random_forest",
+    "mean_auc": 0.798,
+    "mean_log_loss": 0.533,
+    "mean_brier": 0.178,
+    "mean_cal_slope": 1.142,
+    "worst_site_auc": 0.724
+   },
+   {
+    "tier": "exercise_11",
+    "model": "xgboost",
+    "mean_auc": 0.808,
+    "mean_log_loss": 0.507,
+    "mean_brier": 0.167,
+    "mean_cal_slope": 0.99,
+    "worst_site_auc": 0.731
+   },
+   {
+    "tier": "full_13",
+    "model": "catboost",
+    "mean_auc": 0.794,
+    "mean_log_loss": 0.52,
+    "mean_brier": 0.171,
+    "mean_cal_slope": 0.86,
+    "worst_site_auc": 0.708
+   },
+   {
+    "tier": "full_13",
+    "model": "lightgbm",
+    "mean_auc": 0.794,
+    "mean_log_loss": 0.533,
+    "mean_brier": 0.177,
+    "mean_cal_slope": 0.897,
+    "worst_site_auc": 0.712
+   },
+   {
+    "tier": "full_13",
+    "model": "logreg",
+    "mean_auc": 0.802,
+    "mean_log_loss": 0.507,
+    "mean_brier": 0.166,
+    "mean_cal_slope": 0.952,
+    "worst_site_auc": 0.717
+   },
+   {
+    "tier": "full_13",
+    "model": "random_forest",
+    "mean_auc": 0.796,
+    "mean_log_loss": 0.534,
+    "mean_brier": 0.179,
+    "mean_cal_slope": 1.17,
+    "worst_site_auc": 0.713
+   },
+   {
+    "tier": "full_13",
+    "model": "xgboost",
+    "mean_auc": 0.804,
+    "mean_log_loss": 0.525,
+    "mean_brier": 0.174,
+    "mean_cal_slope": 0.989,
+    "worst_site_auc": 0.722
+   },
+   {
+    "tier": "pretest_7",
+    "model": "catboost",
+    "mean_auc": 0.776,
+    "mean_log_loss": 0.497,
+    "mean_brier": 0.161,
+    "mean_cal_slope": 0.905,
+    "worst_site_auc": 0.688
+   },
+   {
+    "tier": "pretest_7",
+    "model": "lightgbm",
+    "mean_auc": 0.78,
+    "mean_log_loss": 0.497,
+    "mean_brier": 0.161,
+    "mean_cal_slope": 0.942,
+    "worst_site_auc": 0.688
+   },
+   {
+    "tier": "pretest_7",
+    "model": "logreg",
+    "mean_auc": 0.774,
+    "mean_log_loss": 0.494,
+    "mean_brier": 0.159,
+    "mean_cal_slope": 0.876,
+    "worst_site_auc": 0.679
+   },
+   {
+    "tier": "pretest_7",
+    "model": "random_forest",
+    "mean_auc": 0.78,
+    "mean_log_loss": 0.515,
+    "mean_brier": 0.167,
+    "mean_cal_slope": 1.033,
+    "worst_site_auc": 0.689
+   },
+   {
+    "tier": "pretest_7",
+    "model": "xgboost",
+    "mean_auc": 0.777,
+    "mean_log_loss": 0.501,
+    "mean_brier": 0.163,
+    "mean_cal_slope": 0.963,
+    "worst_site_auc": 0.683
+   }
+  ],
+  "loso": [
+   {
+    "log_loss": 0.52489,
+    "roc_auc": 0.81345,
+    "brier": 0.17395,
+    "cal_slope": 1.04905,
+    "o_e": 0.97868,
+    "model": "logreg",
+    "tier": "pretest_7",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.467,
+    "roc_auc_ci": [
+     0.763,
+     0.866
+    ]
+   },
+   {
+    "log_loss": 0.49188,
+    "roc_auc": 0.83415,
+    "brier": 0.15942,
+    "cal_slope": 0.94054,
+    "o_e": 0.84402,
+    "model": "logreg",
+    "tier": "pretest_7",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.427,
+    "roc_auc_ci": [
+     0.785,
+     0.881
+    ]
+   },
+   {
+    "log_loss": 0.54964,
+    "roc_auc": 0.67891,
+    "brier": 0.17658,
+    "cal_slope": 0.52947,
+    "o_e": 1.00766,
+    "model": "logreg",
+    "tier": "pretest_7",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.739,
+    "roc_auc_ci": [
+     0.579,
+     0.767
+    ]
+   },
+   {
+    "log_loss": 0.40764,
+    "roc_auc": 0.77065,
+    "brier": 0.12457,
+    "cal_slope": 0.98622,
+    "o_e": 1.32737,
+    "model": "logreg",
+    "tier": "pretest_7",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.704,
+    "roc_auc_ci": [
+     0.512,
+     0.95
+    ]
+   },
+   {
+    "log_loss": 0.5428,
+    "roc_auc": 0.82494,
+    "brier": 0.18237,
+    "cal_slope": 1.33825,
+    "o_e": 0.84202,
+    "model": "random_forest",
+    "tier": "pretest_7",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.543,
+    "roc_auc_ci": [
+     0.781,
+     0.868
+    ]
+   },
+   {
+    "log_loss": 0.51249,
+    "roc_auc": 0.83029,
+    "brier": 0.16789,
+    "cal_slope": 1.05822,
+    "o_e": 0.80399,
+    "model": "random_forest",
+    "tier": "pretest_7",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.448,
+    "roc_auc_ci": [
+     0.787,
+     0.876
+    ]
+   },
+   {
+    "log_loss": 0.56507,
+    "roc_auc": 0.68924,
+    "brier": 0.1864,
+    "cal_slope": 0.56173,
+    "o_e": 1.12368,
+    "model": "random_forest",
+    "tier": "pretest_7",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.663,
+    "roc_auc_ci": [
+     0.584,
+     0.775
+    ]
+   },
+   {
+    "log_loss": 0.43971,
+    "roc_auc": 0.77391,
+    "brier": 0.13314,
+    "cal_slope": 1.17413,
+    "o_e": 1.39772,
+    "model": "random_forest",
+    "tier": "pretest_7",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.669,
+    "roc_auc_ci": [
+     0.496,
+     0.974
+    ]
+   },
+   {
+    "log_loss": 0.51681,
+    "roc_auc": 0.83077,
+    "brier": 0.17252,
+    "cal_slope": 1.23866,
+    "o_e": 0.88828,
+    "model": "xgboost",
+    "tier": "pretest_7",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.514,
+    "roc_auc_ci": [
+     0.786,
+     0.874
+    ]
+   },
+   {
+    "log_loss": 0.50179,
+    "roc_auc": 0.8265,
+    "brier": 0.16512,
+    "cal_slope": 0.94112,
+    "o_e": 0.83857,
+    "model": "xgboost",
+    "tier": "pretest_7",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.43,
+    "roc_auc_ci": [
+     0.782,
+     0.874
+    ]
+   },
+   {
+    "log_loss": 0.54743,
+    "roc_auc": 0.68325,
+    "brier": 0.17861,
+    "cal_slope": 0.58982,
+    "o_e": 1.0736,
+    "model": "xgboost",
+    "tier": "pretest_7",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.694,
+    "roc_auc_ci": [
+     0.586,
+     0.769
+    ]
+   },
+   {
+    "log_loss": 0.43993,
+    "roc_auc": 0.76793,
+    "brier": 0.13555,
+    "cal_slope": 1.08225,
+    "o_e": 1.38473,
+    "model": "xgboost",
+    "tier": "pretest_7",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.675,
+    "roc_auc_ci": [
+     0.518,
+     0.964
+    ]
+   },
+   {
+    "log_loss": 0.51665,
+    "roc_auc": 0.82728,
+    "brier": 0.17207,
+    "cal_slope": 1.14681,
+    "o_e": 0.89494,
+    "model": "lightgbm",
+    "tier": "pretest_7",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.511,
+    "roc_auc_ci": [
+     0.782,
+     0.873
+    ]
+   },
+   {
+    "log_loss": 0.49607,
+    "roc_auc": 0.83252,
+    "brier": 0.16146,
+    "cal_slope": 0.96088,
+    "o_e": 0.84556,
+    "model": "lightgbm",
+    "tier": "pretest_7",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.426,
+    "roc_auc_ci": [
+     0.789,
+     0.878
+    ]
+   },
+   {
+    "log_loss": 0.54685,
+    "roc_auc": 0.68772,
+    "brier": 0.17765,
+    "cal_slope": 0.57495,
+    "o_e": 1.06579,
+    "model": "lightgbm",
+    "tier": "pretest_7",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.699,
+    "roc_auc_ci": [
+     0.589,
+     0.774
+    ]
+   },
+   {
+    "log_loss": 0.42816,
+    "roc_auc": 0.77065,
+    "brier": 0.1313,
+    "cal_slope": 1.08359,
+    "o_e": 1.36727,
+    "model": "lightgbm",
+    "tier": "pretest_7",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.684,
+    "roc_auc_ci": [
+     0.5,
+     0.967
+    ]
+   },
+   {
+    "log_loss": 0.51176,
+    "roc_auc": 0.82949,
+    "brier": 0.1713,
+    "cal_slope": 1.14426,
+    "o_e": 0.90665,
+    "model": "catboost",
+    "tier": "pretest_7",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.504,
+    "roc_auc_ci": [
+     0.782,
+     0.875
+    ]
+   },
+   {
+    "log_loss": 0.51278,
+    "roc_auc": 0.8191,
+    "brier": 0.17,
+    "cal_slope": 0.78862,
+    "o_e": 0.85636,
+    "model": "catboost",
+    "tier": "pretest_7",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.421,
+    "roc_auc_ci": [
+     0.775,
+     0.865
+    ]
+   },
+   {
+    "log_loss": 0.53755,
+    "roc_auc": 0.68825,
+    "brier": 0.17478,
+    "cal_slope": 0.59862,
+    "o_e": 1.04219,
+    "model": "catboost",
+    "tier": "pretest_7",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.715,
+    "roc_auc_ci": [
+     0.591,
+     0.773
+    ]
+   },
+   {
+    "log_loss": 0.42473,
+    "roc_auc": 0.76739,
+    "brier": 0.1281,
+    "cal_slope": 1.08995,
+    "o_e": 1.36775,
+    "model": "catboost",
+    "tier": "pretest_7",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.684,
+    "roc_auc_ci": [
+     0.531,
+     0.96
+    ]
+   },
+   {
+    "log_loss": 0.45049,
+    "roc_auc": 0.87124,
+    "brier": 0.14472,
+    "cal_slope": 1.24307,
+    "o_e": 0.97604,
+    "model": "logreg",
+    "tier": "exercise_11",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.468,
+    "roc_auc_ci": [
+     0.83,
+     0.908
+    ]
+   },
+   {
+    "log_loss": 0.47321,
+    "roc_auc": 0.88152,
+    "brier": 0.1531,
+    "cal_slope": 1.33279,
+    "o_e": 0.72248,
+    "model": "logreg",
+    "tier": "exercise_11",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.499,
+    "roc_auc_ci": [
+     0.838,
+     0.919
+    ]
+   },
+   {
+    "log_loss": 0.54907,
+    "roc_auc": 0.71444,
+    "brier": 0.17393,
+    "cal_slope": 0.55189,
+    "o_e": 0.93613,
+    "model": "logreg",
+    "tier": "exercise_11",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.796,
+    "roc_auc_ci": [
+     0.621,
+     0.794
+    ]
+   },
+   {
+    "log_loss": 0.59937,
+    "roc_auc": 0.75217,
+    "brier": 0.20512,
+    "cal_slope": 0.7765,
+    "o_e": 1.53628,
+    "model": "logreg",
+    "tier": "exercise_11",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.609,
+    "roc_auc_ci": [
+     0.555,
+     0.957
+    ]
+   },
+   {
+    "log_loss": 0.50616,
+    "roc_auc": 0.85202,
+    "brier": 0.16944,
+    "cal_slope": 1.46434,
+    "o_e": 0.84543,
+    "model": "random_forest",
+    "tier": "exercise_11",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.541,
+    "roc_auc_ci": [
+     0.808,
+     0.891
+    ]
+   },
+   {
+    "log_loss": 0.55632,
+    "roc_auc": 0.85337,
+    "brier": 0.18738,
+    "cal_slope": 1.30629,
+    "o_e": 0.65464,
+    "model": "random_forest",
+    "tier": "exercise_11",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.551,
+    "roc_auc_ci": [
+     0.807,
+     0.894
+    ]
+   },
+   {
+    "log_loss": 0.55121,
+    "roc_auc": 0.72391,
+    "brier": 0.18374,
+    "cal_slope": 0.63787,
+    "o_e": 1.15313,
+    "model": "random_forest",
+    "tier": "exercise_11",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.646,
+    "roc_auc_ci": [
+     0.637,
+     0.806
+    ]
+   },
+   {
+    "log_loss": 0.51684,
+    "roc_auc": 0.76196,
+    "brier": 0.17139,
+    "cal_slope": 1.15942,
+    "o_e": 1.50256,
+    "model": "random_forest",
+    "tier": "exercise_11",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.622,
+    "roc_auc_ci": [
+     0.54,
+     0.984
+    ]
+   },
+   {
+    "log_loss": 0.4687,
+    "roc_auc": 0.86959,
+    "brier": 0.15308,
+    "cal_slope": 1.24872,
+    "o_e": 0.88527,
+    "model": "xgboost",
+    "tier": "exercise_11",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.516,
+    "roc_auc_ci": [
+     0.831,
+     0.906
+    ]
+   },
+   {
+    "log_loss": 0.49215,
+    "roc_auc": 0.86792,
+    "brier": 0.16024,
+    "cal_slope": 1.11844,
+    "o_e": 0.7269,
+    "model": "xgboost",
+    "tier": "exercise_11",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.496,
+    "roc_auc_ci": [
+     0.826,
+     0.909
+    ]
+   },
+   {
+    "log_loss": 0.5406,
+    "roc_auc": 0.73062,
+    "brier": 0.17748,
+    "cal_slope": 0.58155,
+    "o_e": 1.09238,
+    "model": "xgboost",
+    "tier": "exercise_11",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.682,
+    "roc_auc_ci": [
+     0.64,
+     0.81
+    ]
+   },
+   {
+    "log_loss": 0.52816,
+    "roc_auc": 0.76413,
+    "brier": 0.17804,
+    "cal_slope": 1.01202,
+    "o_e": 1.4923,
+    "model": "xgboost",
+    "tier": "exercise_11",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.627,
+    "roc_auc_ci": [
+     0.55,
+     0.975
+    ]
+   },
+   {
+    "log_loss": 0.46714,
+    "roc_auc": 0.86687,
+    "brier": 0.15306,
+    "cal_slope": 1.13885,
+    "o_e": 0.88883,
+    "model": "lightgbm",
+    "tier": "exercise_11",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.514,
+    "roc_auc_ci": [
+     0.829,
+     0.904
+    ]
+   },
+   {
+    "log_loss": 0.49258,
+    "roc_auc": 0.86863,
+    "brier": 0.16009,
+    "cal_slope": 1.10187,
+    "o_e": 0.72537,
+    "model": "lightgbm",
+    "tier": "exercise_11",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.497,
+    "roc_auc_ci": [
+     0.829,
+     0.91
+    ]
+   },
+   {
+    "log_loss": 0.55252,
+    "roc_auc": 0.72549,
+    "brier": 0.18004,
+    "cal_slope": 0.53955,
+    "o_e": 1.09367,
+    "model": "lightgbm",
+    "tier": "exercise_11",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.681,
+    "roc_auc_ci": [
+     0.634,
+     0.808
+    ]
+   },
+   {
+    "log_loss": 0.53476,
+    "roc_auc": 0.76087,
+    "brier": 0.17905,
+    "cal_slope": 0.94143,
+    "o_e": 1.49489,
+    "model": "lightgbm",
+    "tier": "exercise_11",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.625,
+    "roc_auc_ci": [
+     0.554,
+     0.981
+    ]
+   },
+   {
+    "log_loss": 0.45646,
+    "roc_auc": 0.87337,
+    "brier": 0.14803,
+    "cal_slope": 1.12762,
+    "o_e": 0.90537,
+    "model": "catboost",
+    "tier": "exercise_11",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.505,
+    "roc_auc_ci": [
+     0.834,
+     0.908
+    ]
+   },
+   {
+    "log_loss": 0.50224,
+    "roc_auc": 0.85518,
+    "brier": 0.16548,
+    "cal_slope": 1.01661,
+    "o_e": 0.73516,
+    "model": "catboost",
+    "tier": "exercise_11",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.49,
+    "roc_auc_ci": [
+     0.811,
+     0.896
+    ]
+   },
+   {
+    "log_loss": 0.5454,
+    "roc_auc": 0.72325,
+    "brier": 0.17716,
+    "cal_slope": 0.53866,
+    "o_e": 1.06531,
+    "model": "catboost",
+    "tier": "exercise_11",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.699,
+    "roc_auc_ci": [
+     0.636,
+     0.805
+    ]
+   },
+   {
+    "log_loss": 0.54134,
+    "roc_auc": 0.74348,
+    "brier": 0.18254,
+    "cal_slope": 0.90126,
+    "o_e": 1.49948,
+    "model": "catboost",
+    "tier": "exercise_11",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.624,
+    "roc_auc_ci": [
+     0.529,
+     0.966
+    ]
+   },
+   {
+    "log_loss": 0.47594,
+    "roc_auc": 0.85498,
+    "brier": 0.15504,
+    "cal_slope": 1.17509,
+    "o_e": 0.91877,
+    "model": "logreg",
+    "tier": "full_13",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.497,
+    "roc_auc_ci": [
+     0.811,
+     0.893
+    ]
+   },
+   {
+    "log_loss": 0.44418,
+    "roc_auc": 0.87791,
+    "brier": 0.14076,
+    "cal_slope": 1.35266,
+    "o_e": 0.80215,
+    "model": "logreg",
+    "tier": "full_13",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.449,
+    "roc_auc_ci": [
+     0.835,
+     0.917
+    ]
+   },
+   {
+    "log_loss": 0.55162,
+    "roc_auc": 0.71707,
+    "brier": 0.18093,
+    "cal_slope": 0.59322,
+    "o_e": 1.11511,
+    "model": "logreg",
+    "tier": "full_13",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.668,
+    "roc_auc_ci": [
+     0.626,
+     0.8
+    ]
+   },
+   {
+    "log_loss": 0.55726,
+    "roc_auc": 0.75652,
+    "brier": 0.18925,
+    "cal_slope": 0.68511,
+    "o_e": 1.45451,
+    "model": "logreg",
+    "tier": "full_13",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.643,
+    "roc_auc_ci": [
+     0.548,
+     0.958
+    ]
+   },
+   {
+    "log_loss": 0.50861,
+    "roc_auc": 0.84716,
+    "brier": 0.17059,
+    "cal_slope": 1.44766,
+    "o_e": 0.84667,
+    "model": "random_forest",
+    "tier": "full_13",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.54,
+    "roc_auc_ci": [
+     0.802,
+     0.887
+    ]
+   },
+   {
+    "log_loss": 0.54062,
+    "roc_auc": 0.85598,
+    "brier": 0.18061,
+    "cal_slope": 1.40419,
+    "o_e": 0.67195,
+    "model": "random_forest",
+    "tier": "full_13",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.537,
+    "roc_auc_ci": [
+     0.81,
+     0.897
+    ]
+   },
+   {
+    "log_loss": 0.57336,
+    "roc_auc": 0.71259,
+    "brier": 0.19326,
+    "cal_slope": 0.63441,
+    "o_e": 1.20661,
+    "model": "random_forest",
+    "tier": "full_13",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.617,
+    "roc_auc_ci": [
+     0.622,
+     0.799
+    ]
+   },
+   {
+    "log_loss": 0.51448,
+    "roc_auc": 0.76739,
+    "brier": 0.17066,
+    "cal_slope": 1.19463,
+    "o_e": 1.50166,
+    "model": "random_forest",
+    "tier": "full_13",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.623,
+    "roc_auc_ci": [
+     0.557,
+     0.985
+    ]
+   },
+   {
+    "log_loss": 0.49314,
+    "roc_auc": 0.85799,
+    "brier": 0.1631,
+    "cal_slope": 1.24116,
+    "o_e": 0.84865,
+    "model": "xgboost",
+    "tier": "full_13",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.538,
+    "roc_auc_ci": [
+     0.818,
+     0.896
+    ]
+   },
+   {
+    "log_loss": 0.46939,
+    "roc_auc": 0.86813,
+    "brier": 0.15105,
+    "cal_slope": 1.21896,
+    "o_e": 0.77008,
+    "model": "xgboost",
+    "tier": "full_13",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.468,
+    "roc_auc_ci": [
+     0.825,
+     0.91
+    ]
+   },
+   {
+    "log_loss": 0.60132,
+    "roc_auc": 0.72233,
+    "brier": 0.20079,
+    "cal_slope": 0.52885,
+    "o_e": 1.21376,
+    "model": "xgboost",
+    "tier": "full_13",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.614,
+    "roc_auc_ci": [
+     0.631,
+     0.803
+    ]
+   },
+   {
+    "log_loss": 0.53702,
+    "roc_auc": 0.76685,
+    "brier": 0.18206,
+    "cal_slope": 0.96802,
+    "o_e": 1.49883,
+    "model": "xgboost",
+    "tier": "full_13",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.624,
+    "roc_auc_ci": [
+     0.566,
+     0.969
+    ]
+   },
+   {
+    "log_loss": 0.50442,
+    "roc_auc": 0.84915,
+    "brier": 0.1685,
+    "cal_slope": 1.09575,
+    "o_e": 0.83673,
+    "model": "lightgbm",
+    "tier": "full_13",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.546,
+    "roc_auc_ci": [
+     0.806,
+     0.889
+    ]
+   },
+   {
+    "log_loss": 0.46686,
+    "roc_auc": 0.86572,
+    "brier": 0.14886,
+    "cal_slope": 1.13802,
+    "o_e": 0.79074,
+    "model": "lightgbm",
+    "tier": "full_13",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.456,
+    "roc_auc_ci": [
+     0.822,
+     0.909
+    ]
+   },
+   {
+    "log_loss": 0.609,
+    "roc_auc": 0.71154,
+    "brier": 0.20244,
+    "cal_slope": 0.49654,
+    "o_e": 1.20528,
+    "model": "lightgbm",
+    "tier": "full_13",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.618,
+    "roc_auc_ci": [
+     0.617,
+     0.796
+    ]
+   },
+   {
+    "log_loss": 0.55295,
+    "roc_auc": 0.74837,
+    "brier": 0.18813,
+    "cal_slope": 0.85906,
+    "o_e": 1.50289,
+    "model": "lightgbm",
+    "tier": "full_13",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.622,
+    "roc_auc_ci": [
+     0.539,
+     0.959
+    ]
+   },
+   {
+    "log_loss": 0.44348,
+    "roc_auc": 0.878,
+    "brier": 0.14196,
+    "cal_slope": 1.15365,
+    "o_e": 0.94862,
+    "model": "catboost",
+    "tier": "full_13",
+    "held_out_site": "Cleveland",
+    "n": 302,
+    "prevalence": 0.457,
+    "mean_pred": 0.482,
+    "roc_auc_ci": [
+     0.835,
+     0.913
+    ]
+   },
+   {
+    "log_loss": 0.47582,
+    "roc_auc": 0.85217,
+    "brier": 0.15529,
+    "cal_slope": 1.01974,
+    "o_e": 0.80704,
+    "model": "catboost",
+    "tier": "full_13",
+    "held_out_site": "Hungarian",
+    "n": 294,
+    "prevalence": 0.361,
+    "mean_pred": 0.447,
+    "roc_auc_ci": [
+     0.808,
+     0.894
+    ]
+   },
+   {
+    "log_loss": 0.60885,
+    "roc_auc": 0.70799,
+    "brier": 0.20059,
+    "cal_slope": 0.45406,
+    "o_e": 1.16503,
+    "model": "catboost",
+    "tier": "full_13",
+    "held_out_site": "VA Long Beach",
+    "n": 200,
+    "prevalence": 0.745,
+    "mean_pred": 0.639,
+    "roc_auc_ci": [
+     0.609,
+     0.791
+    ]
+   },
+   {
+    "log_loss": 0.553,
+    "roc_auc": 0.73804,
+    "brier": 0.18769,
+    "cal_slope": 0.81344,
+    "o_e": 1.49743,
+    "model": "catboost",
+    "tier": "full_13",
+    "held_out_site": "Switzerland",
+    "n": 123,
+    "prevalence": 0.935,
+    "mean_pred": 0.624,
+    "roc_auc_ci": [
+     0.529,
+     0.958
+    ]
+   }
+  ]
+ },
+ "labels": {
+  "logreg": "Logistic regression",
+  "spline_logreg": "Spline logistic regression",
+  "random_forest": "Random forest",
+  "xgboost": "XGBoost",
+  "lightgbm": "LightGBM",
+  "catboost": "CatBoost",
+  "logreg_balanced": "Logistic regression (balanced weights)",
+  "lightgbm_balanced": "LightGBM (balanced weights)"
+ }
+}
