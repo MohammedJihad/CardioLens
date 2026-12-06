@@ -3,7 +3,37 @@
 This guide takes the repository from your machine to a **live, public demo** that
 anyone can try — without changing any of the frozen science.
 
-CardioLens has two deployable pieces:
+## CardioLens 2.0 at a glance (December 2026)
+
+| Piece | What it is | Where it goes | Cost |
+|---|---|---|---|
+| **Website (2.0 + legacy pages)** | Next.js, every route statically pre-rendered; the 2.0 model runs in the visitor's browser | **Vercel** project `cardiolens`, Git-connected, Root Directory `frontend` | Free (Hobby) |
+| **Legacy 1.x API** | FastAPI service used only by `/legacy/try` | **Render** (`render.yaml`) | Free tier |
+
+Why this architecture:
+- **Performance and cost.** 2.0 needs no server: pages are static HTML/JS on
+  Vercel's CDN, and the logistic regression runs client-side from exported
+  coefficients (~23 kB).
+- **Stability.** If the free Render API is asleep, only the legacy demo waits;
+  every 2.0 page is unaffected.
+- **Security and privacy.** No backend receives 2.0 inputs, and there is no
+  database or analytics. Security headers are set in `frontend/next.config.mjs`
+  and in the API middleware.
+- **Maintenance.** Pushing to `main` deploys production automatically, and pull
+  requests get preview deployments. CI (`.github/workflows/ci.yml`) runs the
+  Python and website gates on every PR.
+
+Release checklist:
+1. `cd frontend && npm run verify` passes.
+2. `python quality/verify_frozen.py` and `pytest` pass.
+3. Merge to `main`; Vercel builds `frontend/`.
+4. Smoke-test `/`, `/explorer`, `/lab/*`, `/legacy/try` and one old URL (for
+   example `/try`), which should redirect to `/legacy/try`.
+
+Old 1.x URLs (`/try`, `/results`, `/external`, `/thresholds`, `/transparency`,
+`/evidence`) permanently redirect to `/legacy/...`.
+
+The sections below describe the original 1.x setup (still valid for the API).
 
 | Piece | What it is | Where it goes | Cost |
 |---|---|---|---|

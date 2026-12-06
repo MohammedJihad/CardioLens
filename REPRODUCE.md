@@ -51,14 +51,17 @@ uvicorn api.main:app --reload            # http://127.0.0.1:8000/docs
 python quality/load_test.py --out quality/load_test_results.json
 ```
 
-## 4. Frontend
+## 4. Frontend (CardioLens 2.0 website)
 
 ```
 cd frontend
 npm ci
-npm test
-npm run build
+npm run verify        # typecheck + lint + unit/parity tests + production build + built-site tests
+npm run dev           # http://localhost:3000
 ```
+`npm run verify` includes the browser-engine parity test (403 cases against
+scikit-learn), the banned-wording scan of every built page, an internal-link
+check and consistency checks between `src/data/v2/` and the research result files.
 
 ## 5. CardioLens 2.0 research (independent of the frozen model)
 
@@ -74,6 +77,31 @@ python make_figures.py                               # figures from the saved re
 ```
 Results land in `research/cardiolens2/results/`. Compare
 `data/download_manifest.json` hashes to confirm identical inputs.
+
+### 5b. R2 — pre-registered external validation (NHANES III, NHANES 2009–2010)
+
+Protocol: `research/cardiolens2/PROTOCOL_R2.md` (hash in `PROTOCOL_R2.sha256`,
+computed on LF-normalised bytes of `PROTOCOL_R2.frozen.md`).
+
+```
+cd research/cardiolens2/experiments
+python r2_freeze_models.py                 # refit on 1999-2008 with Study A params, hash every model
+cd ../data
+python download_r2.py                      # NHANES III + 2009-10 + 2019 mortality files, SHA-256 manifest
+python build_cohort_r2.py                  # cohorts + flow
+cd ../experiments
+python r2_evaluate.py                      # refuses to run if protocol or any model hash differs
+python r2_figures.py
+```
+
+### 5c. Website snapshot
+
+```
+python research/cardiolens2/export_site_data.py   # results -> frontend/src/data/v2/*.json (+ parity fixtures)
+```
+This is the only path from research results to the website. It needs the
+processed cohorts (`data/processed/*.csv.gz`, rebuilt by the scripts above) for
+the aggregated histograms and percentiles; no record-level data is exported.
 
 ## 6. Earlier audit experiments
 
