@@ -1,6 +1,6 @@
 # CardioLens 2.0 — a research lens on cardiovascular risk models
 
-**Live site:** https://cardiolens-psi.vercel.app · **Code:** https://github.com/MohammedJihad/CardioLens
+**Live site:** https://mohammedjihad.github.io/CardioLens/ · **Code:** https://github.com/MohammedJihad/CardioLens
 
 CardioLens is an open, pre-registered machine-learning research platform built on
 public US survey data (NHANES, CDC/NCHS) and the UCI Heart Disease data. It pairs
@@ -111,9 +111,10 @@ src/ models/ reports/ data/  CardioLens 1.x — frozen
 
 - **Static first.** Every 2.0 page is pre-rendered at build time, with 103–124 kB
   of JavaScript on first load. The 2.0 model needs no server.
-- **Hosting.** The site is on Vercel (free tier). The 1.x FastAPI demo runs
-  separately on Render (free tier); if it is asleep, the rest of the site is
-  unaffected.
+- **Hosting.** The live site is a static export on **GitHub Pages**, deployed by
+  `.github/workflows/pages.yml` after the full verify gate. The same code also
+  builds on Vercel, with server-side redirects and headers. The 1.x FastAPI demo
+  runs separately on Render (free tier); if it is asleep, only `/legacy/try` waits.
 
 ## Run and reproduce
 

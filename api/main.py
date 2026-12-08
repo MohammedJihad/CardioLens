@@ -58,15 +58,17 @@ app = FastAPI(
     version="0.5.0",
 )
 
-# CORS — allow only the single front-end origin (no wildcard in committed code).
-# Override in deployment with the FRONTEND_ORIGIN env var.
+# CORS — allow only the configured front-end origin(s) (no wildcard in committed code).
+# Override in deployment with the FRONTEND_ORIGIN env var; several origins may be
+# given comma-separated (e.g. the Vercel and GitHub Pages hosts of the same site).
 FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:3000")
+FRONTEND_ORIGINS = [o.strip().rstrip("/") for o in FRONTEND_ORIGIN.split(",") if o.strip()]
 # Added first so it sits INSIDE CORS: a 429/413 still carries CORS headers and the
 # browser can show the real reason instead of a generic network error.
 app.add_middleware(ProtectionMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[FRONTEND_ORIGIN],
+    allow_origins=FRONTEND_ORIGINS,
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],

@@ -23,6 +23,27 @@ Why this architecture:
   requests get preview deployments. CI (`.github/workflows/ci.yml`) runs the
   Python and website gates on every PR.
 
+### Current hosting: GitHub Pages (December 2026)
+
+The Vercel account behind `cardiolens-psi.vercel.app` was blocked, returning
+`402 DEPLOYMENT_DISABLED` for every deployment. Unblocking it is an owner-only
+billing/account action, so the live site moved to **GitHub Pages**, which is free
+for public repositories.
+
+- **Workflow.** `.github/workflows/pages.yml` runs on every push to `main`. It
+  runs `npm run verify`, builds a static export (`STATIC_EXPORT=1`,
+  `BASE_PATH=/CardioLens`) and deploys `frontend/out`.
+- **URL.** https://mohammedjihad.github.io/CardioLens/
+- **What a static host cannot do.** Server redirects and response headers don't
+  apply, so old 1.x URLs show the 404 page, which links to `/legacy`. Everything
+  else is identical.
+- **Legacy demo (CORS).** For `/legacy/try` to reach the API from Pages, set the
+  API env var `FRONTEND_ORIGIN` on Render to a comma-separated list
+  (`https://mohammedjihad.github.io,https://cardiolens-psi.vercel.app`). The API
+  accepts several origins since 2.0.
+- **Switching back to Vercel.** Once the account is restored, no code change is
+  needed: the Vercel project still builds `frontend/` with redirects and headers.
+
 Release checklist:
 1. `cd frontend && npm run verify` passes.
 2. `python quality/verify_frozen.py` and `pytest` pass.

@@ -32,7 +32,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cardiolens-psi.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://cardiolens-psi.vercel.app"),
   title: {
     default: "CardioLens 2.0 — a research lens on cardiovascular risk models",
     template: "%s · CardioLens 2.0",
