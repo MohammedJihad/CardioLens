@@ -6,3 +6,8 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .env*.local
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/

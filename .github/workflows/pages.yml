@@ -32,6 +32,8 @@ jobs:
       - run: npm ci
       - name: Verify (typecheck, lint, parity, build, built-site checks)
         run: npm run verify
+      - name: Browser tests (desktop, mobile, accessibility)
+        run: npm run test:e2e
       - name: Static export
         env:
           STATIC_EXPORT: "1"

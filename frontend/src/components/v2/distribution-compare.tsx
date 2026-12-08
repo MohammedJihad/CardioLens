@@ -29,6 +29,7 @@ export function DistributionCompare({ sets }: { sets: HistSet[] }) {
             series={sets.map((s) => ({ label: s.label, color: s.color, counts: s.hist[v].counts }))} />
           <Legend items={sets.map((s) => ({ label: s.label, color: s.color }))} />
         </div>
+        <div className="grid content-start gap-s3">
         <dl className="grid content-start gap-s3">
           {sets.map((s) => (
             <div key={s.key} className="flex items-baseline justify-between border-b border-border pb-s2">
@@ -38,8 +39,9 @@ export function DistributionCompare({ sets }: { sets: HistSet[] }) {
               </dd>
             </div>
           ))}
-          <p className="text-2xs leading-relaxed text-muted">Histograms are aggregated counts exported from the processed cohorts; values outside the plotted range are folded into the end bins. No record-level data is published.</p>
         </dl>
+          <p className="text-2xs leading-relaxed text-muted">Histograms are aggregated counts exported from the processed cohorts; values outside the plotted range are folded into the end bins. No record-level data is published.</p>
+        </div>
       </div>
     </div>
   );

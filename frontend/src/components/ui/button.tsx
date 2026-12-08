@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * Min target 44px (quality floor). Focus ring inherited from globals.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-s2 rounded-sm font-body text-sm font-semibold " +
+  "inline-flex items-center justify-center gap-s2 rounded-sm font-body text-sm font-semibold no-underline " +
     "min-h-[44px] px-s5 transition-colors duration-fast ease-standard " +
     "focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 " +
     "active:translate-y-px select-none",

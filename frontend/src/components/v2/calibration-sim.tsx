@@ -102,8 +102,8 @@ function Metric({ label, a, b, d, note, lowerBetter }: { label: string; a: numbe
   return (
     <div>
       <dt className="kicker">{label}</dt>
-      <dd className="num mt-s1 font-mono text-lg text-ink">
-        {b.toFixed(d)}
+      <dd data-testid={`metric-${label}`} className="num mt-s1 font-mono text-lg text-ink">
+        <span data-testid="value">{b.toFixed(d)}</span>
         {!same ? <span className={cn("ml-s2 text-xs", worse ? "text-drift" : "text-muted")}>{diff > 0 ? "+" : "−"}{Math.abs(diff).toFixed(d)}</span> : null}
       </dd>
       {note ? <dd className="text-2xs text-muted">{note}</dd> : null}

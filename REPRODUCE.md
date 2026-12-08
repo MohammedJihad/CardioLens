@@ -59,6 +59,11 @@ npm ci
 npm run verify        # typecheck + lint + unit/parity tests + production build + built-site tests
 npm run dev           # http://localhost:3000
 ```
+`npm run test:e2e` then runs the Playwright browser suite against the production
+build, using the installed Google Chrome: 96 tests covering every page, the labs,
+the explorer against the engine, the legacy demo with a mocked API, axe WCAG 2.2 AA
+in light and dark, and mobile layout. CI runs both.
+
 `npm run verify` includes the browser-engine parity test (403 cases against
 scikit-learn), the banned-wording scan of every built page, an internal-link
 check and consistency checks between `src/data/v2/` and the research result files.

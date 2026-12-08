@@ -31,3 +31,9 @@ export const pct = (x: number | undefined | null, d = 1) => (x == null || Number
 export const ci = (c?: [number, number] | null, d = 3) => (c ? `${c[0].toFixed(d)}–${c[1].toFixed(d)}` : "—");
 export const int = (x: number | undefined | null) => (x == null ? "—" : x.toLocaleString("en-US"));
 
+
+/** Model score as shown in the explorer: 1 decimal below 10%, whole percent above. */
+export function fmtScore(p: number) {
+  if (p < 0.001) return "<0.1%";
+  return `${(p * 100).toFixed(p < 0.1 ? 1 : 0)}%`;
+}

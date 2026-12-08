@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader, Hanken_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeScript } from "@/components/chrome/theme-script";
 import { DisclaimerBanner } from "@/components/chrome/disclaimer-banner";
@@ -7,28 +7,35 @@ import { Navigation } from "@/components/chrome/navigation";
 import { Footer } from "@/components/chrome/footer";
 import { SITE } from "@/lib/site";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Fonts are self-hosted (latin subset, SIL OFL 1.1 — licences in ./fonts) so builds
+// never depend on fetching Google Fonts at build time.
+const newsreader = localFont({
+  src: "./fonts/newsreader-latin-wght-normal.woff2",
+  weight: "200 800",
+  style: "normal",
   display: "swap",
   variable: "--font-newsreader",
-  // Newsreader has no Next.js fallback-metric entry; disable the auto override
-  // to avoid a build warning. Our token fallback stack (Georgia, Times) applies.
-  adjustFontFallback: false,
+  fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const hanken = localFont({
+  src: "./fonts/hanken-grotesk-latin-wght-normal.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
   variable: "--font-hanken",
+  fallback: ["system-ui", "-apple-system", "Segoe UI", "sans-serif"],
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/ibm-plex-mono-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-plex-mono",
+  fallback: ["ui-monospace", "SF Mono", "Cascadia Code", "monospace"],
 });
 
 export const metadata: Metadata = {
