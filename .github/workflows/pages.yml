@@ -1,0 +1,58 @@
+name: Deploy site to GitHub Pages
+
+# Static export of the website (every route is pre-rendered; the 2.0 model runs
+# in the browser). Runs on pushes to main after the same verify gate as CI.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Verify (typecheck, lint, parity, build, built-site checks)
+        run: npm run verify
+      - name: Static export
+        env:
+          STATIC_EXPORT: "1"
+          BASE_PATH: /CardioLens
+          NEXT_PUBLIC_SITE_URL: https://mohammedjihad.github.io/CardioLens
+          # Public URL of the legacy 1.x API (not a secret); only /legacy/try uses it.
+          NEXT_PUBLIC_API_BASE_URL: https://cardiolens-api-uhpi.onrender.com
+        run: |
+          rm -rf .next out
+          npx next build
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

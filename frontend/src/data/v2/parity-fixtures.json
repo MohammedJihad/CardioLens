@@ -1,0 +1,6454 @@
+{
+ "generator": "research/cardiolens2/export_site_data.py",
+ "tolerance": 1e-09,
+ "cases": [
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 156.6,
+    "bmi": 46.0,
+    "total_chol": 352.0,
+    "hdl": null,
+    "hba1c": 4.6,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.16540394898086155,
+   "expected_tier1_labs": 0.2991977864939909
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 139.7,
+    "bmi": 44.5,
+    "total_chol": 325.0,
+    "hdl": 73.0,
+    "hba1c": 11.3,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.07463210997575669,
+   "expected_tier1_labs": 0.1279657747168493
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 132.0,
+    "bmi": 42.9,
+    "total_chol": 136.0,
+    "hdl": 104.0,
+    "hba1c": 10.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.013737859232260625,
+   "expected_tier1_labs": 0.01345413739189824
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 123.5,
+    "bmi": 36.3,
+    "total_chol": null,
+    "hdl": 81.0,
+    "hba1c": 4.9,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.05198279456554455,
+   "expected_tier1_labs": 0.06918232154730575
+  },
+  {
+   "input": {
+    "age": 47.0,
+    "sbp": 191.2,
+    "bmi": 21.4,
+    "total_chol": 349.0,
+    "hdl": 97.0,
+    "hba1c": 11.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.05763044060786246,
+   "expected_tier1_labs": 0.08900907443671087
+  },
+  {
+   "input": {
+    "age": 72.0,
+    "sbp": 191.7,
+    "bmi": 49.0,
+    "total_chol": 123.0,
+    "hdl": 61.0,
+    "hba1c": 9.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.2809182849584384,
+   "expected_tier1_labs": 0.24942210715839272
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": 212.6,
+    "bmi": 35.8,
+    "total_chol": 166.0,
+    "hdl": 99.0,
+    "hba1c": 11.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.05591472105899189,
+   "expected_tier1_labs": 0.059891713715946836
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 215.5,
+    "bmi": 43.7,
+    "total_chol": 152.0,
+    "hdl": null,
+    "hba1c": 8.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.01584984434304798,
+   "expected_tier1_labs": 0.023931326993580852
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 85.8,
+    "bmi": 35.1,
+    "total_chol": 216.0,
+    "hdl": null,
+    "hba1c": 8.1,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.011304518726833145,
+   "expected_tier1_labs": 0.02150494319089475
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": null,
+    "bmi": 27.9,
+    "total_chol": 356.0,
+    "hdl": 81.0,
+    "hba1c": 10.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.019693356459354962,
+   "expected_tier1_labs": 0.030998112180381097
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": null,
+    "bmi": 48.8,
+    "total_chol": 123.0,
+    "hdl": 59.0,
+    "hba1c": 8.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04144723998745244,
+   "expected_tier1_labs": 0.03497776750654425
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 210.2,
+    "bmi": 40.5,
+    "total_chol": 185.0,
+    "hdl": 43.0,
+    "hba1c": 5.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.3579291774444391,
+   "expected_tier1_labs": 0.30588949569727025
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": 165.5,
+    "bmi": 41.9,
+    "total_chol": 158.0,
+    "hdl": 99.0,
+    "hba1c": 6.0,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.08201942411126008,
+   "expected_tier1_labs": 0.06394678286307026
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 96.8,
+    "bmi": 48.1,
+    "total_chol": 235.0,
+    "hdl": 77.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03485236966701042,
+   "expected_tier1_labs": 0.016337423144150542
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 177.3,
+    "bmi": 34.3,
+    "total_chol": 252.0,
+    "hdl": 41.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.030329590308814536,
+   "expected_tier1_labs": 0.014859998057537247
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 127.1,
+    "bmi": 45.9,
+    "total_chol": 170.0,
+    "hdl": 107.0,
+    "hba1c": 11.5,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.038720437789662256,
+   "expected_tier1_labs": 0.0394416318762202
+  },
+  {
+   "input": {
+    "age": 60.0,
+    "sbp": 92.9,
+    "bmi": null,
+    "total_chol": 235.0,
+    "hdl": 63.0,
+    "hba1c": 4.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0475306590148662,
+   "expected_tier1_labs": 0.042916440325328147
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 101.1,
+    "bmi": 46.7,
+    "total_chol": 292.0,
+    "hdl": 109.0,
+    "hba1c": 5.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.12857436976196446,
+   "expected_tier1_labs": 0.12940930565584635
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 215.9,
+    "bmi": 17.0,
+    "total_chol": 185.0,
+    "hdl": 108.0,
+    "hba1c": 6.3,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.06266315625437478,
+   "expected_tier1_labs": 0.04670296549849881
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 180.7,
+    "bmi": 19.2,
+    "total_chol": 324.0,
+    "hdl": 87.0,
+    "hba1c": 6.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03350436183505932,
+   "expected_tier1_labs": 0.04227208871184694
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 118.6,
+    "bmi": 21.0,
+    "total_chol": null,
+    "hdl": 87.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.05510122683633184,
+   "expected_tier1_labs": 0.039203213401768904
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 131.9,
+    "bmi": 34.4,
+    "total_chol": 217.0,
+    "hdl": 87.0,
+    "hba1c": 11.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0053840660892933686,
+   "expected_tier1_labs": 0.007020773025878523
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 91.9,
+    "bmi": 32.1,
+    "total_chol": 250.0,
+    "hdl": 73.0,
+    "hba1c": 10.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.028262409470100502,
+   "expected_tier1_labs": 0.03756175892034677
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": 169.0,
+    "bmi": 32.1,
+    "total_chol": 212.0,
+    "hdl": 90.0,
+    "hba1c": 5.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.061274993570782595,
+   "expected_tier1_labs": 0.050647549375111914
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 183.1,
+    "bmi": 42.2,
+    "total_chol": 348.0,
+    "hdl": 77.0,
+    "hba1c": 6.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.21668254428033887,
+   "expected_tier1_labs": 0.271597640213405
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 163.6,
+    "bmi": 18.2,
+    "total_chol": null,
+    "hdl": 42.0,
+    "hba1c": 6.6,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.00873392905131885,
+   "expected_tier1_labs": 0.01514280983572038
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 207.7,
+    "bmi": 46.0,
+    "total_chol": 164.0,
+    "hdl": 104.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.06342743695504216,
+   "expected_tier1_labs": 0.021595553826283347
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 210.3,
+    "bmi": 30.6,
+    "total_chol": 334.0,
+    "hdl": 31.0,
+    "hba1c": 10.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.25526525496466673,
+   "expected_tier1_labs": 0.38728479095383944
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": 104.1,
+    "bmi": 44.7,
+    "total_chol": 282.0,
+    "hdl": 25.0,
+    "hba1c": 8.5,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.020263688146663645,
+   "expected_tier1_labs": 0.02671033977690348
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": 145.3,
+    "bmi": 35.7,
+    "total_chol": 315.0,
+    "hdl": 56.0,
+    "hba1c": 7.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.06697187853763087,
+   "expected_tier1_labs": 0.08583968087857381
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 173.4,
+    "bmi": 51.8,
+    "total_chol": 294.0,
+    "hdl": null,
+    "hba1c": 11.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.21678693228261017,
+   "expected_tier1_labs": 0.41670358855223083
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 207.2,
+    "bmi": 16.9,
+    "total_chol": 238.0,
+    "hdl": 104.0,
+    "hba1c": 10.9,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.15073906900649087,
+   "expected_tier1_labs": 0.17425004500904165
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 141.1,
+    "bmi": 18.6,
+    "total_chol": 185.0,
+    "hdl": 96.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.036243221585199624,
+   "expected_tier1_labs": 0.014109792759327071
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 144.1,
+    "bmi": null,
+    "total_chol": 112.0,
+    "hdl": 85.0,
+    "hba1c": 10.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.07186520606698643,
+   "expected_tier1_labs": 0.060501537200389546
+  },
+  {
+   "input": {
+    "age": 60.0,
+    "sbp": null,
+    "bmi": 24.8,
+    "total_chol": 312.0,
+    "hdl": 69.0,
+    "hba1c": 11.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.06393963294496065,
+   "expected_tier1_labs": 0.0967301846015484
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": null,
+    "bmi": 45.9,
+    "total_chol": 252.0,
+    "hdl": 28.0,
+    "hba1c": 8.3,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.009273921462155497,
+   "expected_tier1_labs": 0.011616349464053464
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 165.9,
+    "bmi": null,
+    "total_chol": 237.0,
+    "hdl": 32.0,
+    "hba1c": 6.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.020252242498470463,
+   "expected_tier1_labs": 0.022271193410349933
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 116.6,
+    "bmi": 33.8,
+    "total_chol": 191.0,
+    "hdl": 47.0,
+    "hba1c": 4.6,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0192729603488385,
+   "expected_tier1_labs": 0.01646095693796692
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": 130.2,
+    "bmi": 35.0,
+    "total_chol": 325.0,
+    "hdl": 43.0,
+    "hba1c": 7.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.015608817893486872,
+   "expected_tier1_labs": 0.02312815697306149
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 196.7,
+    "bmi": 40.7,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 5.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.29417600665082927,
+   "expected_tier1_labs": 0.5204426488295019
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": 202.2,
+    "bmi": 36.6,
+    "total_chol": 319.0,
+    "hdl": 106.0,
+    "hba1c": 10.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.020738759999995054,
+   "expected_tier1_labs": 0.029369456005719642
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 96.1,
+    "bmi": 46.9,
+    "total_chol": 257.0,
+    "hdl": 30.0,
+    "hba1c": 6.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.016286277928570222,
+   "expected_tier1_labs": 0.018827993463087393
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 108.2,
+    "bmi": 38.5,
+    "total_chol": 229.0,
+    "hdl": 97.0,
+    "hba1c": 5.3,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.06987591479542314,
+   "expected_tier1_labs": 0.06457348701491926
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 159.2,
+    "bmi": 43.3,
+    "total_chol": 334.0,
+    "hdl": 84.0,
+    "hba1c": 5.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.09879238214143746,
+   "expected_tier1_labs": 0.11402866685871058
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 108.5,
+    "bmi": 38.5,
+    "total_chol": 330.0,
+    "hdl": 53.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.18541969041611614,
+   "expected_tier1_labs": 0.12656378360963935
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 91.1,
+    "bmi": 51.3,
+    "total_chol": 185.0,
+    "hdl": null,
+    "hba1c": 10.4,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.01491917234562411,
+   "expected_tier1_labs": 0.029911151717936922
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 138.4,
+    "bmi": 39.7,
+    "total_chol": 345.0,
+    "hdl": 94.0,
+    "hba1c": 7.0,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.1012526441308085,
+   "expected_tier1_labs": 0.1270130940665288
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 204.9,
+    "bmi": 37.1,
+    "total_chol": 151.0,
+    "hdl": 105.0,
+    "hba1c": 7.2,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.02661287568980748,
+   "expected_tier1_labs": 0.020948527538422704
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": 107.3,
+    "bmi": 16.0,
+    "total_chol": 238.0,
+    "hdl": null,
+    "hba1c": 11.6,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.038973631871007226,
+   "expected_tier1_labs": 0.09017420100747364
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 188.9,
+    "bmi": 42.8,
+    "total_chol": 127.0,
+    "hdl": 44.0,
+    "hba1c": 7.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.3980427615576021,
+   "expected_tier1_labs": 0.3344099188635035
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 188.1,
+    "bmi": 22.5,
+    "total_chol": 194.0,
+    "hdl": 63.0,
+    "hba1c": 7.9,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04329178467232108,
+   "expected_tier1_labs": 0.04068928158845399
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": null,
+    "bmi": 20.8,
+    "total_chol": 309.0,
+    "hdl": 81.0,
+    "hba1c": 8.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.035803707519700544,
+   "expected_tier1_labs": 0.04366637947393026
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 150.4,
+    "bmi": 41.0,
+    "total_chol": 300.0,
+    "hdl": 53.0,
+    "hba1c": 10.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0810956782597985,
+   "expected_tier1_labs": 0.1273126609660891
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 86.5,
+    "bmi": 44.1,
+    "total_chol": 199.0,
+    "hdl": 49.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.02138059320426719,
+   "expected_tier1_labs": 0.008866082442364982
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": 216.8,
+    "bmi": 38.8,
+    "total_chol": 230.0,
+    "hdl": 77.0,
+    "hba1c": 4.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.33988071903382616,
+   "expected_tier1_labs": 0.305561650146865
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 138.2,
+    "bmi": 20.5,
+    "total_chol": 322.0,
+    "hdl": 100.0,
+    "hba1c": 8.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.015316465540560908,
+   "expected_tier1_labs": 0.02171626133832838
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 211.9,
+    "bmi": 25.8,
+    "total_chol": 179.0,
+    "hdl": 105.0,
+    "hba1c": 7.2,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.1296313270003514,
+   "expected_tier1_labs": 0.11193668027514309
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 196.1,
+    "bmi": 24.6,
+    "total_chol": null,
+    "hdl": 46.0,
+    "hba1c": 9.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.10701306262758317,
+   "expected_tier1_labs": 0.18276764858252434
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 196.9,
+    "bmi": 33.1,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 6.6,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.025943353812451154,
+   "expected_tier1_labs": 0.06756908802584907
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 119.0,
+    "bmi": 43.7,
+    "total_chol": 202.0,
+    "hdl": 25.0,
+    "hba1c": 11.8,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.1964963735598216,
+   "expected_tier1_labs": 0.24913242064679728
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 197.3,
+    "bmi": 54.8,
+    "total_chol": 323.0,
+    "hdl": 35.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.18370722876604872,
+   "expected_tier1_labs": 0.11582328008231374
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 139.4,
+    "bmi": 16.2,
+    "total_chol": 290.0,
+    "hdl": 102.0,
+    "hba1c": 5.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.07408705113522769,
+   "expected_tier1_labs": 0.0816136318190588
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": null,
+    "bmi": 20.4,
+    "total_chol": 326.0,
+    "hdl": null,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.015120129020314815,
+   "expected_tier1_labs": 0.014458757769162693
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 143.5,
+    "bmi": 16.9,
+    "total_chol": 229.0,
+    "hdl": 32.0,
+    "hba1c": 11.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.012794620603270154,
+   "expected_tier1_labs": 0.01676551072304215
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 175.5,
+    "bmi": 37.0,
+    "total_chol": 222.0,
+    "hdl": 109.0,
+    "hba1c": 11.5,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0870770338492647,
+   "expected_tier1_labs": 0.09985876915053463
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 194.0,
+    "bmi": 30.7,
+    "total_chol": null,
+    "hdl": 45.0,
+    "hba1c": 7.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.21021585620893798,
+   "expected_tier1_labs": 0.32672362931031534
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": 87.9,
+    "bmi": 47.8,
+    "total_chol": 264.0,
+    "hdl": null,
+    "hba1c": 11.6,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.02803928524285618,
+   "expected_tier1_labs": 0.06812689240842218
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 180.0,
+    "bmi": 26.6,
+    "total_chol": 134.0,
+    "hdl": 43.0,
+    "hba1c": 4.9,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.01893496393743029,
+   "expected_tier1_labs": 0.01282603328992187
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 206.7,
+    "bmi": 53.0,
+    "total_chol": null,
+    "hdl": 63.0,
+    "hba1c": 11.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04856806936325951,
+   "expected_tier1_labs": 0.09848599975801414
+  },
+  {
+   "input": {
+    "age": 60.0,
+    "sbp": 135.6,
+    "bmi": 35.0,
+    "total_chol": 296.0,
+    "hdl": 63.0,
+    "hba1c": 7.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.03341864907555682,
+   "expected_tier1_labs": 0.045883493061494834
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 94.5,
+    "bmi": 51.0,
+    "total_chol": 344.0,
+    "hdl": 48.0,
+    "hba1c": 7.1,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.13898016817666414,
+   "expected_tier1_labs": 0.20187276021312042
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 218.5,
+    "bmi": 50.1,
+    "total_chol": null,
+    "hdl": 31.0,
+    "hba1c": 10.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.13553209641574757,
+   "expected_tier1_labs": 0.2499490769797679
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 153.0,
+    "hdl": 42.0,
+    "hba1c": 10.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0878141695976519,
+   "expected_tier1_labs": 0.08940327494886453
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 98.2,
+    "bmi": 43.1,
+    "total_chol": 356.0,
+    "hdl": 70.0,
+    "hba1c": 11.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0056734098185715455,
+   "expected_tier1_labs": 0.010163259977511366
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 154.3,
+    "bmi": null,
+    "total_chol": 259.0,
+    "hdl": 102.0,
+    "hba1c": 11.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.12236971867763939,
+   "expected_tier1_labs": 0.16489519081888981
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 142.6,
+    "bmi": null,
+    "total_chol": 315.0,
+    "hdl": 89.0,
+    "hba1c": 8.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.1482699490326516,
+   "expected_tier1_labs": 0.20422187184572607
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 130.2,
+    "bmi": 27.6,
+    "total_chol": 124.0,
+    "hdl": 41.0,
+    "hba1c": 9.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0047542917423569805,
+   "expected_tier1_labs": 0.004562435281022842
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 181.5,
+    "bmi": 40.7,
+    "total_chol": 323.0,
+    "hdl": 38.0,
+    "hba1c": 8.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.010482790201768465,
+   "expected_tier1_labs": 0.016247769554142907
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": 107.3,
+    "bmi": 34.8,
+    "total_chol": 121.0,
+    "hdl": 49.0,
+    "hba1c": 8.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.02378311159213163,
+   "expected_tier1_labs": 0.02002762446116188
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 129.6,
+    "bmi": 42.9,
+    "total_chol": 204.0,
+    "hdl": 46.0,
+    "hba1c": 4.2,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.08793406697332462,
+   "expected_tier1_labs": 0.07784691981635232
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 85.4,
+    "bmi": 39.9,
+    "total_chol": 140.0,
+    "hdl": 43.0,
+    "hba1c": 7.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.029787097976391404,
+   "expected_tier1_labs": 0.02800452480511146
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 185.5,
+    "bmi": 53.2,
+    "total_chol": 187.0,
+    "hdl": null,
+    "hba1c": 7.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.02350486474320426,
+   "expected_tier1_labs": 0.03624055735868971
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 94.5,
+    "bmi": 50.0,
+    "total_chol": null,
+    "hdl": 97.0,
+    "hba1c": 5.0,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.002252254230151172,
+   "expected_tier1_labs": 0.0032053663220506312
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 183.4,
+    "bmi": 23.7,
+    "total_chol": 190.0,
+    "hdl": null,
+    "hba1c": 8.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.12486105028682658,
+   "expected_tier1_labs": 0.20392914977588578
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 125.9,
+    "bmi": 42.9,
+    "total_chol": 142.0,
+    "hdl": 93.0,
+    "hba1c": 8.0,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.01643436364075791,
+   "expected_tier1_labs": 0.013047835963647754
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": null,
+    "bmi": 48.2,
+    "total_chol": 344.0,
+    "hdl": 46.0,
+    "hba1c": 5.8,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.012529858233829712,
+   "expected_tier1_labs": 0.015129409126134504
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 164.0,
+    "bmi": 36.9,
+    "total_chol": 209.0,
+    "hdl": 38.0,
+    "hba1c": 8.2,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.035793963597598254,
+   "expected_tier1_labs": 0.03920459592124265
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 161.9,
+    "bmi": 36.9,
+    "total_chol": null,
+    "hdl": 22.0,
+    "hba1c": 7.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.06103722467193187,
+   "expected_tier1_labs": 0.10154392517787036
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 87.2,
+    "bmi": 41.6,
+    "total_chol": 143.0,
+    "hdl": 46.0,
+    "hba1c": 10.4,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.16687478744669876,
+   "expected_tier1_labs": 0.17337755122307164
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": 93.9,
+    "bmi": 37.6,
+    "total_chol": 301.0,
+    "hdl": null,
+    "hba1c": 9.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0076316109416485235,
+   "expected_tier1_labs": 0.020755068242044126
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 208.1,
+    "bmi": 39.9,
+    "total_chol": null,
+    "hdl": 60.0,
+    "hba1c": 5.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.042001203758085366,
+   "expected_tier1_labs": 0.055671763942486345
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 206.3,
+    "bmi": 47.3,
+    "total_chol": 112.0,
+    "hdl": 82.0,
+    "hba1c": 4.6,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.36369026582762565,
+   "expected_tier1_labs": 0.24004772427287704
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 210.7,
+    "bmi": 34.1,
+    "total_chol": 271.0,
+    "hdl": 55.0,
+    "hba1c": 9.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.2800182988241452,
+   "expected_tier1_labs": 0.33315355304595756
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 192.9,
+    "bmi": 54.3,
+    "total_chol": 114.0,
+    "hdl": 64.0,
+    "hba1c": 7.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04144286675122329,
+   "expected_tier1_labs": 0.03155133528323459
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": null,
+    "bmi": 45.3,
+    "total_chol": 144.0,
+    "hdl": 68.0,
+    "hba1c": 8.9,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.11342381183500241,
+   "expected_tier1_labs": 0.10305275116052726
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 198.0,
+    "bmi": 41.7,
+    "total_chol": 284.0,
+    "hdl": 83.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.2976054229368383,
+   "expected_tier1_labs": 0.16227824528573517
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 176.4,
+    "bmi": 31.2,
+    "total_chol": 308.0,
+    "hdl": 47.0,
+    "hba1c": 8.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.2090846090167207,
+   "expected_tier1_labs": 0.274343033163912
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 158.7,
+    "bmi": 16.6,
+    "total_chol": 155.0,
+    "hdl": 50.0,
+    "hba1c": 6.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.01916429852949735,
+   "expected_tier1_labs": 0.01557980071660693
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": null,
+    "bmi": 19.0,
+    "total_chol": 325.0,
+    "hdl": 26.0,
+    "hba1c": 5.5,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.014566581832329293,
+   "expected_tier1_labs": 0.01846461495633976
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 190.4,
+    "bmi": 46.3,
+    "total_chol": 191.0,
+    "hdl": 63.0,
+    "hba1c": 6.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.3446260425404037,
+   "expected_tier1_labs": 0.29592709346185975
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 165.3,
+    "bmi": 39.3,
+    "total_chol": null,
+    "hdl": 26.0,
+    "hba1c": 6.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.10757367080087547,
+   "expected_tier1_labs": 0.17693594335488858
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 117.6,
+    "bmi": 48.1,
+    "total_chol": 320.0,
+    "hdl": null,
+    "hba1c": 10.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04901347683226283,
+   "expected_tier1_labs": 0.1366040742733484
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 156.9,
+    "bmi": 54.4,
+    "total_chol": 177.0,
+    "hdl": 35.0,
+    "hba1c": 10.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.09533651398874782,
+   "expected_tier1_labs": 0.10393004667409445
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": 139.7,
+    "bmi": 47.3,
+    "total_chol": 176.0,
+    "hdl": null,
+    "hba1c": 6.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.11772549173147341,
+   "expected_tier1_labs": 0.1620352608111516
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 150.5,
+    "bmi": 18.5,
+    "total_chol": 325.0,
+    "hdl": 87.0,
+    "hba1c": 7.3,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.007220258841774115,
+   "expected_tier1_labs": 0.008845348901455627
+  },
+  {
+   "input": {
+    "age": 45.0,
+    "sbp": 205.4,
+    "bmi": 44.6,
+    "total_chol": 172.0,
+    "hdl": 25.0,
+    "hba1c": 10.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.019334226972384568,
+   "expected_tier1_labs": 0.022961138081956958
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 118.2,
+    "bmi": 22.2,
+    "total_chol": 215.0,
+    "hdl": 30.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.07693566802603169,
+   "expected_tier1_labs": 0.03501934476262774
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": 208.0,
+    "bmi": 32.4,
+    "total_chol": null,
+    "hdl": 98.0,
+    "hba1c": 9.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.3168081223507036,
+   "expected_tier1_labs": 0.4610309210371472
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 191.9,
+    "bmi": 22.9,
+    "total_chol": 192.0,
+    "hdl": 20.0,
+    "hba1c": 8.0,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.13172962201945543,
+   "expected_tier1_labs": 0.14214437317208367
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 85.3,
+    "bmi": 36.4,
+    "total_chol": 289.0,
+    "hdl": 79.0,
+    "hba1c": 9.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.08963360963864149,
+   "expected_tier1_labs": 0.13014882831509522
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 198.4,
+    "bmi": 51.9,
+    "total_chol": 196.0,
+    "hdl": 104.0,
+    "hba1c": 6.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.06903562749482024,
+   "expected_tier1_labs": 0.05072487544577111
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": null,
+    "bmi": 54.9,
+    "total_chol": 277.0,
+    "hdl": 33.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.02743780059750801,
+   "expected_tier1_labs": 0.012677251609784052
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 180.8,
+    "bmi": 55.0,
+    "total_chol": 286.0,
+    "hdl": 46.0,
+    "hba1c": 7.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.20453053949153885,
+   "expected_tier1_labs": 0.2514589126996986
+  },
+  {
+   "input": {
+    "age": 45.0,
+    "sbp": 101.5,
+    "bmi": 39.8,
+    "total_chol": 226.0,
+    "hdl": 61.0,
+    "hba1c": 7.8,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0029311522030192653,
+   "expected_tier1_labs": 0.0033735120978434945
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 88.2,
+    "bmi": 53.2,
+    "total_chol": 334.0,
+    "hdl": 77.0,
+    "hba1c": 9.2,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04114046854275666,
+   "expected_tier1_labs": 0.05970513958400202
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": null,
+    "bmi": 19.5,
+    "total_chol": 180.0,
+    "hdl": 56.0,
+    "hba1c": 9.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0047050833412007375,
+   "expected_tier1_labs": 0.005070390405213047
+  },
+  {
+   "input": {
+    "age": 53.0,
+    "sbp": 117.1,
+    "bmi": 39.1,
+    "total_chol": 293.0,
+    "hdl": 62.0,
+    "hba1c": 5.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.009987276372748035,
+   "expected_tier1_labs": 0.011989777726714449
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": 216.4,
+    "bmi": 16.0,
+    "total_chol": null,
+    "hdl": 87.0,
+    "hba1c": 5.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.043069522001808636,
+   "expected_tier1_labs": 0.056665928204524575
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 163.8,
+    "bmi": 48.2,
+    "total_chol": 177.0,
+    "hdl": 38.0,
+    "hba1c": 9.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.16221032400912463,
+   "expected_tier1_labs": 0.16716853561337808
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 124.5,
+    "bmi": 36.3,
+    "total_chol": 279.0,
+    "hdl": null,
+    "hba1c": 10.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.019089401931907495,
+   "expected_tier1_labs": 0.04348189084012964
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 181.0,
+    "bmi": null,
+    "total_chol": 290.0,
+    "hdl": 88.0,
+    "hba1c": 6.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.044699909329398574,
+   "expected_tier1_labs": 0.04729746017451475
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 131.2,
+    "bmi": null,
+    "total_chol": 206.0,
+    "hdl": 74.0,
+    "hba1c": 11.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.2444591330083843,
+   "expected_tier1_labs": 0.30644066754111654
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 160.6,
+    "bmi": 47.3,
+    "total_chol": null,
+    "hdl": 76.0,
+    "hba1c": 5.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.08013344681175756,
+   "expected_tier1_labs": 0.11091439307739505
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 165.6,
+    "bmi": 42.4,
+    "total_chol": 290.0,
+    "hdl": 45.0,
+    "hba1c": 8.9,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.051163149881807785,
+   "expected_tier1_labs": 0.07213966957171102
+  },
+  {
+   "input": {
+    "age": 45.0,
+    "sbp": 133.7,
+    "bmi": 51.0,
+    "total_chol": 312.0,
+    "hdl": 88.0,
+    "hba1c": 9.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04868864694233163,
+   "expected_tier1_labs": 0.06526481408360904
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 118.0,
+    "bmi": 34.4,
+    "total_chol": null,
+    "hdl": 71.0,
+    "hba1c": 9.0,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.07080334585354923,
+   "expected_tier1_labs": 0.12109860201385526
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 159.6,
+    "bmi": 48.0,
+    "total_chol": 265.0,
+    "hdl": 62.0,
+    "hba1c": 7.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.02591080506553966,
+   "expected_tier1_labs": 0.02787073426252667
+  },
+  {
+   "input": {
+    "age": 53.0,
+    "sbp": 93.6,
+    "bmi": 26.1,
+    "total_chol": 154.0,
+    "hdl": 28.0,
+    "hba1c": 9.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.009805839448606503,
+   "expected_tier1_labs": 0.0113936929906335
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 133.8,
+    "bmi": 52.6,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 10.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03362153285884627,
+   "expected_tier1_labs": 0.10248939783991863
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 102.9,
+    "bmi": 29.4,
+    "total_chol": 242.0,
+    "hdl": 30.0,
+    "hba1c": 4.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.016621613511350296,
+   "expected_tier1_labs": 0.01735726303995501
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 160.3,
+    "bmi": 37.7,
+    "total_chol": 155.0,
+    "hdl": 43.0,
+    "hba1c": 8.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.056713212175449515,
+   "expected_tier1_labs": 0.054582954296878566
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 141.5,
+    "bmi": 31.9,
+    "total_chol": 163.0,
+    "hdl": 24.0,
+    "hba1c": 8.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.03905945255229608,
+   "expected_tier1_labs": 0.039685671618771554
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": 120.9,
+    "bmi": 51.0,
+    "total_chol": 354.0,
+    "hdl": 46.0,
+    "hba1c": 8.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.007650387343533012,
+   "expected_tier1_labs": 0.011728059695143789
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 192.5,
+    "bmi": 42.2,
+    "total_chol": 260.0,
+    "hdl": 52.0,
+    "hba1c": 4.6,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.039492582773267566,
+   "expected_tier1_labs": 0.03870822291516986
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 175.0,
+    "bmi": null,
+    "total_chol": 212.0,
+    "hdl": 41.0,
+    "hba1c": 11.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.16603347338168284,
+   "expected_tier1_labs": 0.22347236284875086
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 138.7,
+    "bmi": 34.3,
+    "total_chol": 256.0,
+    "hdl": 85.0,
+    "hba1c": 9.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.08027044066087684,
+   "expected_tier1_labs": 0.10532938428495366
+  },
+  {
+   "input": {
+    "age": 60.0,
+    "sbp": 210.5,
+    "bmi": 27.4,
+    "total_chol": 253.0,
+    "hdl": 47.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.1331320072977126,
+   "expected_tier1_labs": 0.06798573309415337
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 104.1,
+    "bmi": 49.7,
+    "total_chol": 270.0,
+    "hdl": 83.0,
+    "hba1c": 8.3,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.030198990283855563,
+   "expected_tier1_labs": 0.03437844385569875
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 350.0,
+    "hdl": null,
+    "hba1c": 11.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.08477259008591377,
+   "expected_tier1_labs": 0.21667916147775515
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 177.2,
+    "bmi": 21.9,
+    "total_chol": 214.0,
+    "hdl": null,
+    "hba1c": 5.6,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.09503432707304926,
+   "expected_tier1_labs": 0.14236573260617286
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": null,
+    "bmi": 40.7,
+    "total_chol": 220.0,
+    "hdl": null,
+    "hba1c": 11.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.1380893588725723,
+   "expected_tier1_labs": 0.2672722951817526
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 114.0,
+    "bmi": 23.6,
+    "total_chol": 226.0,
+    "hdl": 94.0,
+    "hba1c": 10.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.08374358593729271,
+   "expected_tier1_labs": 0.09804679462510194
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": null,
+    "bmi": 25.9,
+    "total_chol": 227.0,
+    "hdl": null,
+    "hba1c": 10.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.013544952837187532,
+   "expected_tier1_labs": 0.028521107866167583
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 190.4,
+    "bmi": null,
+    "total_chol": 121.0,
+    "hdl": 56.0,
+    "hba1c": 11.3,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.12187231129541214,
+   "expected_tier1_labs": 0.11494720184046701
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": 177.1,
+    "bmi": 42.7,
+    "total_chol": 111.0,
+    "hdl": 98.0,
+    "hba1c": 6.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03942237151658919,
+   "expected_tier1_labs": 0.027022993442986667
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 150.5,
+    "bmi": 52.4,
+    "total_chol": 166.0,
+    "hdl": 61.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.008666175262625432,
+   "expected_tier1_labs": 0.0032426425539800767
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": 99.9,
+    "bmi": 39.8,
+    "total_chol": 159.0,
+    "hdl": null,
+    "hba1c": 7.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04466742290856075,
+   "expected_tier1_labs": 0.06381597535235115
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 175.2,
+    "bmi": 44.7,
+    "total_chol": 218.0,
+    "hdl": 101.0,
+    "hba1c": 10.4,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.13349558425062397,
+   "expected_tier1_labs": 0.14171052975452367
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 203.9,
+    "bmi": 18.1,
+    "total_chol": 216.0,
+    "hdl": 80.0,
+    "hba1c": 7.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.16468145482260432,
+   "expected_tier1_labs": 0.16588073541382908
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 213.8,
+    "bmi": 32.2,
+    "total_chol": 227.0,
+    "hdl": 48.0,
+    "hba1c": 11.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.19630066703435473,
+   "expected_tier1_labs": 0.23826649418214066
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 152.3,
+    "bmi": 38.8,
+    "total_chol": 137.0,
+    "hdl": 47.0,
+    "hba1c": 7.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.08142364109853967,
+   "expected_tier1_labs": 0.06672345087442072
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": 214.4,
+    "bmi": 48.7,
+    "total_chol": 122.0,
+    "hdl": 26.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.20370003614943727,
+   "expected_tier1_labs": 0.07944221972677645
+  },
+  {
+   "input": {
+    "age": 72.0,
+    "sbp": 213.6,
+    "bmi": 42.5,
+    "total_chol": 295.0,
+    "hdl": 48.0,
+    "hba1c": 11.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.24013940499714614,
+   "expected_tier1_labs": 0.3292303594196059
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 131.7,
+    "bmi": 45.5,
+    "total_chol": 134.0,
+    "hdl": 50.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.03914250960074346,
+   "expected_tier1_labs": 0.014169466058862575
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 182.1,
+    "bmi": 29.7,
+    "total_chol": 219.0,
+    "hdl": 64.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.1287690210279515,
+   "expected_tier1_labs": 0.06111523398114007
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 164.5,
+    "bmi": 36.0,
+    "total_chol": null,
+    "hdl": 45.0,
+    "hba1c": 8.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03510216748176129,
+   "expected_tier1_labs": 0.05803488556460649
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 147.7,
+    "bmi": 42.2,
+    "total_chol": 264.0,
+    "hdl": 40.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.08072899115272841,
+   "expected_tier1_labs": 0.04335515255466836
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 173.6,
+    "bmi": 19.7,
+    "total_chol": 240.0,
+    "hdl": 76.0,
+    "hba1c": 4.6,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.18688227304019478,
+   "expected_tier1_labs": 0.1607522979976031
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 141.3,
+    "bmi": 42.1,
+    "total_chol": 292.0,
+    "hdl": 47.0,
+    "hba1c": 6.0,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.13886392722502777,
+   "expected_tier1_labs": 0.16809864781249312
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 174.1,
+    "bmi": 47.3,
+    "total_chol": 243.0,
+    "hdl": 105.0,
+    "hba1c": 8.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04389294210183601,
+   "expected_tier1_labs": 0.043324503032750025
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": 191.4,
+    "bmi": 27.1,
+    "total_chol": 336.0,
+    "hdl": 96.0,
+    "hba1c": 7.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.015956579882453442,
+   "expected_tier1_labs": 0.019622760499747344
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 171.1,
+    "bmi": 53.0,
+    "total_chol": 236.0,
+    "hdl": 59.0,
+    "hba1c": 8.0,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.11283818929057952,
+   "expected_tier1_labs": 0.11673768720751618
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 139.8,
+    "bmi": 47.5,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 6.3,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0071644499248027845,
+   "expected_tier1_labs": 0.019281144531891233
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 182.8,
+    "bmi": 46.5,
+    "total_chol": 272.0,
+    "hdl": 31.0,
+    "hba1c": 6.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.5796387261221521,
+   "expected_tier1_labs": 0.6078713307573369
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 110.5,
+    "bmi": 36.9,
+    "total_chol": 252.0,
+    "hdl": 103.0,
+    "hba1c": 11.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.05691951691223663,
+   "expected_tier1_labs": 0.07576087388058932
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 113.3,
+    "bmi": 35.1,
+    "total_chol": 156.0,
+    "hdl": 83.0,
+    "hba1c": 9.3,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.004138841830896881,
+   "expected_tier1_labs": 0.004138962997822946
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 181.8,
+    "bmi": 50.4,
+    "total_chol": 239.0,
+    "hdl": 105.0,
+    "hba1c": 9.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.10010463631037389,
+   "expected_tier1_labs": 0.11666220580389805
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 140.8,
+    "bmi": 18.6,
+    "total_chol": 118.0,
+    "hdl": 108.0,
+    "hba1c": 6.2,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.007942536690639051,
+   "expected_tier1_labs": 0.004992523593044415
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 162.2,
+    "bmi": 47.3,
+    "total_chol": null,
+    "hdl": 106.0,
+    "hba1c": 5.8,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.09598519418529203,
+   "expected_tier1_labs": 0.13368758896202704
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 87.6,
+    "bmi": 26.8,
+    "total_chol": 209.0,
+    "hdl": 56.0,
+    "hba1c": 11.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.006385206491973663,
+   "expected_tier1_labs": 0.009114136267580642
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": 196.2,
+    "bmi": 28.6,
+    "total_chol": 171.0,
+    "hdl": 46.0,
+    "hba1c": 8.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.017673333278581144,
+   "expected_tier1_labs": 0.017588260984108265
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 181.3,
+    "bmi": 50.9,
+    "total_chol": 193.0,
+    "hdl": 78.0,
+    "hba1c": 4.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.055112327477031584,
+   "expected_tier1_labs": 0.042027630904127034
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": 160.5,
+    "bmi": 32.9,
+    "total_chol": 175.0,
+    "hdl": 79.0,
+    "hba1c": 10.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.1360296636464619,
+   "expected_tier1_labs": 0.14221095161996497
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 218.7,
+    "bmi": 40.5,
+    "total_chol": 348.0,
+    "hdl": 105.0,
+    "hba1c": 4.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.05461717022932306,
+   "expected_tier1_labs": 0.06186102579534831
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 171.1,
+    "bmi": 30.1,
+    "total_chol": 172.0,
+    "hdl": 94.0,
+    "hba1c": 10.3,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.11887223234861397,
+   "expected_tier1_labs": 0.11788687272162465
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 109.8,
+    "bmi": 48.1,
+    "total_chol": 305.0,
+    "hdl": 106.0,
+    "hba1c": 7.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.05502449270392559,
+   "expected_tier1_labs": 0.07019318380845878
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 287.0,
+    "hdl": 39.0,
+    "hba1c": 4.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.29272292272553285,
+   "expected_tier1_labs": 0.3110861036493667
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 124.8,
+    "bmi": 37.3,
+    "total_chol": 359.0,
+    "hdl": 50.0,
+    "hba1c": 10.2,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.023439265774763213,
+   "expected_tier1_labs": 0.04573476292221149
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 94.2,
+    "bmi": 26.9,
+    "total_chol": 224.0,
+    "hdl": 61.0,
+    "hba1c": 11.4,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.024001688483089437,
+   "expected_tier1_labs": 0.03482882013710127
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 138.8,
+    "bmi": 39.5,
+    "total_chol": null,
+    "hdl": 105.0,
+    "hba1c": 10.3,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.11472485870803925,
+   "expected_tier1_labs": 0.20852471307694
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": null,
+    "bmi": 43.8,
+    "total_chol": 358.0,
+    "hdl": 103.0,
+    "hba1c": 8.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.033870319563407476,
+   "expected_tier1_labs": 0.04634403659217925
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 91.8,
+    "bmi": 46.9,
+    "total_chol": 274.0,
+    "hdl": 22.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.14779270169265826,
+   "expected_tier1_labs": 0.08348491661282172
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 209.2,
+    "bmi": 42.7,
+    "total_chol": 121.0,
+    "hdl": 86.0,
+    "hba1c": 6.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0188248853636592,
+   "expected_tier1_labs": 0.011924190361135161
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 102.7,
+    "bmi": 51.6,
+    "total_chol": 306.0,
+    "hdl": 79.0,
+    "hba1c": 7.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.02800316986479383,
+   "expected_tier1_labs": 0.03762520792699923
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 219.0,
+    "bmi": 32.1,
+    "total_chol": 230.0,
+    "hdl": 58.0,
+    "hba1c": 6.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03429798187802442,
+   "expected_tier1_labs": 0.03164631941665569
+  },
+  {
+   "input": {
+    "age": 47.0,
+    "sbp": 174.7,
+    "bmi": null,
+    "total_chol": 117.0,
+    "hdl": 28.0,
+    "hba1c": 7.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.051384235536682255,
+   "expected_tier1_labs": 0.044924341420053825
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 116.2,
+    "bmi": 19.2,
+    "total_chol": null,
+    "hdl": 44.0,
+    "hba1c": 6.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.020053700614113646,
+   "expected_tier1_labs": 0.033656845069717334
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 170.7,
+    "bmi": 27.7,
+    "total_chol": 233.0,
+    "hdl": 29.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.013170510176216966,
+   "expected_tier1_labs": 0.006379296200891828
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 216.0,
+    "hdl": 90.0,
+    "hba1c": 9.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.025976621687369573,
+   "expected_tier1_labs": 0.02686101744102119
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": 195.3,
+    "bmi": 31.5,
+    "total_chol": 213.0,
+    "hdl": 84.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.01743186729499623,
+   "expected_tier1_labs": 0.007069392764739183
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 141.8,
+    "bmi": 44.6,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 11.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03966664046122876,
+   "expected_tier1_labs": 0.1371803224521827
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 107.8,
+    "bmi": 32.4,
+    "total_chol": null,
+    "hdl": 46.0,
+    "hba1c": 10.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0030148973922414484,
+   "expected_tier1_labs": 0.006829023369309533
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": 115.8,
+    "bmi": 32.4,
+    "total_chol": 219.0,
+    "hdl": 76.0,
+    "hba1c": 11.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03509853152463361,
+   "expected_tier1_labs": 0.04758045167862122
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 122.1,
+    "bmi": 35.2,
+    "total_chol": null,
+    "hdl": 77.0,
+    "hba1c": 5.6,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.017867576832181518,
+   "expected_tier1_labs": 0.02451999255980603
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 176.0,
+    "bmi": 28.4,
+    "total_chol": 178.0,
+    "hdl": 94.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0598600706658996,
+   "expected_tier1_labs": 0.02313631703357716
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 218.0,
+    "bmi": 21.0,
+    "total_chol": 286.0,
+    "hdl": 57.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.017490129140253177,
+   "expected_tier1_labs": 0.008029913153005207
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 93.3,
+    "bmi": 29.8,
+    "total_chol": 244.0,
+    "hdl": null,
+    "hba1c": 7.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.01162412511792563,
+   "expected_tier1_labs": 0.021377642186010952
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": 162.4,
+    "bmi": 45.7,
+    "total_chol": null,
+    "hdl": 45.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.10909582362579415,
+   "expected_tier1_labs": 0.0738038833601437
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 117.5,
+    "bmi": 45.6,
+    "total_chol": 326.0,
+    "hdl": 52.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.012416400003475535,
+   "expected_tier1_labs": 0.007630463044591322
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": null,
+    "bmi": 45.3,
+    "total_chol": null,
+    "hdl": 100.0,
+    "hba1c": 5.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.15737063718749,
+   "expected_tier1_labs": 0.19412927309469508
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 138.6,
+    "bmi": 26.1,
+    "total_chol": 349.0,
+    "hdl": 54.0,
+    "hba1c": 9.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.014956155790022182,
+   "expected_tier1_labs": 0.025262960687551673
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 210.8,
+    "bmi": 48.9,
+    "total_chol": 259.0,
+    "hdl": null,
+    "hba1c": 9.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.20596639573265663,
+   "expected_tier1_labs": 0.3484145996744054
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 87.9,
+    "bmi": 22.0,
+    "total_chol": 332.0,
+    "hdl": 64.0,
+    "hba1c": 11.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.024172323391506757,
+   "expected_tier1_labs": 0.04434403992199964
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 142.0,
+    "hdl": 47.0,
+    "hba1c": 9.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.020277903391433323,
+   "expected_tier1_labs": 0.01775518525820424
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 185.2,
+    "bmi": 18.5,
+    "total_chol": 302.0,
+    "hdl": 36.0,
+    "hba1c": 7.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.046993364381183546,
+   "expected_tier1_labs": 0.05920923269577171
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": null,
+    "bmi": 38.7,
+    "total_chol": null,
+    "hdl": 69.0,
+    "hba1c": 6.3,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.026368974445160336,
+   "expected_tier1_labs": 0.03997598191164784
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 165.8,
+    "bmi": 40.5,
+    "total_chol": 213.0,
+    "hdl": 75.0,
+    "hba1c": 12.0,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.3248304326524024,
+   "expected_tier1_labs": 0.3769790949542069
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 208.0,
+    "bmi": 53.5,
+    "total_chol": 121.0,
+    "hdl": 61.0,
+    "hba1c": 9.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.4100741977607034,
+   "expected_tier1_labs": 0.36575415608345
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 94.0,
+    "bmi": 33.5,
+    "total_chol": 165.0,
+    "hdl": 61.0,
+    "hba1c": 7.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.017352462690860142,
+   "expected_tier1_labs": 0.015258862461940739
+  },
+  {
+   "input": {
+    "age": 53.0,
+    "sbp": 195.6,
+    "bmi": 24.4,
+    "total_chol": 110.0,
+    "hdl": 62.0,
+    "hba1c": 8.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.062298983066887574,
+   "expected_tier1_labs": 0.04719608693764672
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 89.6,
+    "bmi": 34.2,
+    "total_chol": null,
+    "hdl": 101.0,
+    "hba1c": 6.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.009220464696449542,
+   "expected_tier1_labs": 0.012810896978785362
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 196.6,
+    "bmi": 49.8,
+    "total_chol": 175.0,
+    "hdl": 49.0,
+    "hba1c": 11.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0379262048414273,
+   "expected_tier1_labs": 0.040630147698247625
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": null,
+    "bmi": 35.9,
+    "total_chol": 195.0,
+    "hdl": 94.0,
+    "hba1c": 5.9,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.10331806624379572,
+   "expected_tier1_labs": 0.08698804859722148
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 183.5,
+    "bmi": 23.3,
+    "total_chol": 271.0,
+    "hdl": 80.0,
+    "hba1c": 6.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.14725559986010442,
+   "expected_tier1_labs": 0.16482679471632297
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 130.7,
+    "bmi": 50.1,
+    "total_chol": 125.0,
+    "hdl": 32.0,
+    "hba1c": 10.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.023074970490839442,
+   "expected_tier1_labs": 0.021884054176570328
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": 87.6,
+    "bmi": 18.3,
+    "total_chol": 317.0,
+    "hdl": 46.0,
+    "hba1c": 4.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0743794535759808,
+   "expected_tier1_labs": 0.08722983245699828
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 213.5,
+    "bmi": 29.3,
+    "total_chol": null,
+    "hdl": 54.0,
+    "hba1c": 4.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.027061593535807317,
+   "expected_tier1_labs": 0.03764851956132837
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 170.4,
+    "bmi": 37.6,
+    "total_chol": null,
+    "hdl": 72.0,
+    "hba1c": 4.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.09813848737724383,
+   "expected_tier1_labs": 0.12155172033795777
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": 139.8,
+    "bmi": 32.0,
+    "total_chol": 321.0,
+    "hdl": 39.0,
+    "hba1c": 5.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03746864676270112,
+   "expected_tier1_labs": 0.05022455993935805
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 139.6,
+    "bmi": 32.8,
+    "total_chol": 164.0,
+    "hdl": 79.0,
+    "hba1c": 5.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.3873709370168926,
+   "expected_tier1_labs": 0.32013202788625145
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 156.2,
+    "bmi": 46.4,
+    "total_chol": 144.0,
+    "hdl": 105.0,
+    "hba1c": 7.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.020309340611047524,
+   "expected_tier1_labs": 0.01605900801157737
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 130.4,
+    "bmi": 42.2,
+    "total_chol": 111.0,
+    "hdl": 49.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.05067172479072068,
+   "expected_tier1_labs": 0.01800940165637881
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": 172.2,
+    "bmi": 21.7,
+    "total_chol": 250.0,
+    "hdl": 36.0,
+    "hba1c": 10.0,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04073060951850732,
+   "expected_tier1_labs": 0.05231877676894346
+  },
+  {
+   "input": {
+    "age": 67.0,
+    "sbp": 210.0,
+    "bmi": 19.6,
+    "total_chol": 155.0,
+    "hdl": 104.0,
+    "hba1c": 9.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.2625848999423405,
+   "expected_tier1_labs": 0.25231100077861657
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 128.0,
+    "bmi": 49.6,
+    "total_chol": 128.0,
+    "hdl": 21.0,
+    "hba1c": 4.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.20762147560848462,
+   "expected_tier1_labs": 0.1537027571460901
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 165.9,
+    "bmi": 30.9,
+    "total_chol": 332.0,
+    "hdl": 48.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0832796297543585,
+   "expected_tier1_labs": 0.04802989550619835
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": 105.0,
+    "bmi": 33.6,
+    "total_chol": 269.0,
+    "hdl": 70.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04368538155146013,
+   "expected_tier1_labs": 0.0224921558265378
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 88.5,
+    "bmi": 51.5,
+    "total_chol": null,
+    "hdl": 79.0,
+    "hba1c": 11.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.006241169934891811,
+   "expected_tier1_labs": 0.014183420383977314
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 104.2,
+    "bmi": 36.7,
+    "total_chol": 194.0,
+    "hdl": 34.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.005495953871423002,
+   "expected_tier1_labs": 0.002452802283384199
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 174.1,
+    "bmi": 17.0,
+    "total_chol": 229.0,
+    "hdl": 55.0,
+    "hba1c": 7.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.07956636196680149,
+   "expected_tier1_labs": 0.0816144312827999
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 126.0,
+    "hdl": 65.0,
+    "hba1c": 4.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.13533951618380266,
+   "expected_tier1_labs": 0.08482415274013107
+  },
+  {
+   "input": {
+    "age": 78.0,
+    "sbp": 201.0,
+    "bmi": null,
+    "total_chol": 283.0,
+    "hdl": 84.0,
+    "hba1c": 4.3,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.7901660197355425,
+   "expected_tier1_labs": 0.776305173126142
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": null,
+    "bmi": 34.6,
+    "total_chol": 225.0,
+    "hdl": 35.0,
+    "hba1c": 6.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.027216890813916032,
+   "expected_tier1_labs": 0.026297819954520033
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": 117.0,
+    "bmi": 19.7,
+    "total_chol": 151.0,
+    "hdl": 46.0,
+    "hba1c": 6.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.018436797138250693,
+   "expected_tier1_labs": 0.015854716656309803
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 164.2,
+    "bmi": 42.9,
+    "total_chol": 157.0,
+    "hdl": 80.0,
+    "hba1c": 7.2,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.008893118245189829,
+   "expected_tier1_labs": 0.007503354354906706
+  },
+  {
+   "input": {
+    "age": 67.0,
+    "sbp": 203.6,
+    "bmi": 31.1,
+    "total_chol": 320.0,
+    "hdl": 66.0,
+    "hba1c": 5.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.12556957930210125,
+   "expected_tier1_labs": 0.14664907868181618
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 145.1,
+    "bmi": 53.0,
+    "total_chol": 272.0,
+    "hdl": 71.0,
+    "hba1c": 7.6,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.11409220296845157,
+   "expected_tier1_labs": 0.13443659076514727
+  },
+  {
+   "input": {
+    "age": 58.0,
+    "sbp": 170.8,
+    "bmi": 38.4,
+    "total_chol": 324.0,
+    "hdl": 73.0,
+    "hba1c": 7.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.1707451527841127,
+   "expected_tier1_labs": 0.21051575845824924
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 178.7,
+    "bmi": 41.0,
+    "total_chol": 114.0,
+    "hdl": 78.0,
+    "hba1c": 7.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0178949093389443,
+   "expected_tier1_labs": 0.014046253624374441
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 110.8,
+    "bmi": 52.4,
+    "total_chol": 162.0,
+    "hdl": 106.0,
+    "hba1c": 5.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03833064933644126,
+   "expected_tier1_labs": 0.02697376093518435
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 114.6,
+    "bmi": 17.8,
+    "total_chol": 359.0,
+    "hdl": 99.0,
+    "hba1c": 9.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.0030976852872714507,
+   "expected_tier1_labs": 0.005373320247072462
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 149.4,
+    "bmi": 54.3,
+    "total_chol": 353.0,
+    "hdl": 88.0,
+    "hba1c": 4.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.006819761119070369,
+   "expected_tier1_labs": 0.008197767659061923
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 107.6,
+    "bmi": 52.0,
+    "total_chol": 223.0,
+    "hdl": 87.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.16454526865258737,
+   "expected_tier1_labs": 0.07792719496989021
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": 129.6,
+    "bmi": 23.4,
+    "total_chol": 192.0,
+    "hdl": 56.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.05438710084414012,
+   "expected_tier1_labs": 0.023219529216568183
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": 190.3,
+    "bmi": null,
+    "total_chol": 289.0,
+    "hdl": 106.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04252264236872306,
+   "expected_tier1_labs": 0.020877161696615215
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 123.9,
+    "bmi": 41.3,
+    "total_chol": 272.0,
+    "hdl": 86.0,
+    "hba1c": 6.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0639587094992248,
+   "expected_tier1_labs": 0.07338520622997616
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": null,
+    "bmi": 50.4,
+    "total_chol": 347.0,
+    "hdl": 75.0,
+    "hba1c": 4.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.0072183038770464595,
+   "expected_tier1_labs": 0.00845485132897795
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 153.4,
+    "bmi": 45.8,
+    "total_chol": 193.0,
+    "hdl": 29.0,
+    "hba1c": 11.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03998295056534067,
+   "expected_tier1_labs": 0.04981051330083173
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 217.1,
+    "bmi": 20.8,
+    "total_chol": 141.0,
+    "hdl": 48.0,
+    "hba1c": 7.0,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.20992323651769246,
+   "expected_tier1_labs": 0.1790820603587042
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": 117.3,
+    "bmi": 31.4,
+    "total_chol": 262.0,
+    "hdl": 31.0,
+    "hba1c": 11.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.12547433380229375,
+   "expected_tier1_labs": 0.18475301280407921
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": null,
+    "bmi": 54.3,
+    "total_chol": 293.0,
+    "hdl": 70.0,
+    "hba1c": 5.2,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.009852446398561069,
+   "expected_tier1_labs": 0.010456218256650045
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": null,
+    "bmi": 21.5,
+    "total_chol": 194.0,
+    "hdl": 24.0,
+    "hba1c": 8.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.10881863674881705,
+   "expected_tier1_labs": 0.11780555107056093
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": 209.5,
+    "bmi": 41.3,
+    "total_chol": 271.0,
+    "hdl": 39.0,
+    "hba1c": 8.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.00964254827660211,
+   "expected_tier1_labs": 0.012461803838039872
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 172.1,
+    "bmi": 18.2,
+    "total_chol": 168.0,
+    "hdl": 96.0,
+    "hba1c": 8.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.07549607278923214,
+   "expected_tier1_labs": 0.06871910097108289
+  },
+  {
+   "input": {
+    "age": 60.0,
+    "sbp": 148.7,
+    "bmi": 20.0,
+    "total_chol": 193.0,
+    "hdl": 49.0,
+    "hba1c": 7.4,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03225290104915631,
+   "expected_tier1_labs": 0.032543930837038625
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 214.2,
+    "bmi": 30.6,
+    "total_chol": 333.0,
+    "hdl": null,
+    "hba1c": 11.8,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.3058672219782206,
+   "expected_tier1_labs": 0.5618341080356233
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 219.6,
+    "bmi": 52.7,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 4.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.2179460338054885,
+   "expected_tier1_labs": 0.37150328028314866
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 142.4,
+    "bmi": null,
+    "total_chol": 274.0,
+    "hdl": 92.0,
+    "hba1c": 7.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.060868635379357564,
+   "expected_tier1_labs": 0.07349237023853966
+  },
+  {
+   "input": {
+    "age": 58.0,
+    "sbp": 118.3,
+    "bmi": 47.4,
+    "total_chol": 218.0,
+    "hdl": null,
+    "hba1c": 11.3,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.01712438560480996,
+   "expected_tier1_labs": 0.03558372545386115
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 128.5,
+    "bmi": 28.9,
+    "total_chol": 317.0,
+    "hdl": 95.0,
+    "hba1c": 10.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.02115608988152323,
+   "expected_tier1_labs": 0.02997154485057611
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 216.0,
+    "bmi": 45.0,
+    "total_chol": 272.0,
+    "hdl": 71.0,
+    "hba1c": 6.4,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03200767214993258,
+   "expected_tier1_labs": 0.03154307430714376
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": null,
+    "bmi": 43.5,
+    "total_chol": 117.0,
+    "hdl": 32.0,
+    "hba1c": 11.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.14209166033522092,
+   "expected_tier1_labs": 0.1496139451753637
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 101.1,
+    "bmi": 22.7,
+    "total_chol": 296.0,
+    "hdl": 52.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0028018690703725253,
+   "expected_tier1_labs": 0.0015763290177537067
+  },
+  {
+   "input": {
+    "age": 78.0,
+    "sbp": 139.9,
+    "bmi": 30.5,
+    "total_chol": 175.0,
+    "hdl": null,
+    "hba1c": 10.4,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.08427176383028306,
+   "expected_tier1_labs": 0.14246966762298344
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 292.0,
+    "hdl": 23.0,
+    "hba1c": 8.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.05897310710019273,
+   "expected_tier1_labs": 0.08522849314178077
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 159.6,
+    "bmi": 39.8,
+    "total_chol": 191.0,
+    "hdl": 40.0,
+    "hba1c": 10.3,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.2650649726390785,
+   "expected_tier1_labs": 0.2945861140274512
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 175.1,
+    "bmi": 45.6,
+    "total_chol": 296.0,
+    "hdl": 47.0,
+    "hba1c": 10.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.07332855732777839,
+   "expected_tier1_labs": 0.11709973504981452
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 187.5,
+    "bmi": 38.9,
+    "total_chol": 205.0,
+    "hdl": 45.0,
+    "hba1c": 11.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.031830952267993776,
+   "expected_tier1_labs": 0.039246463899316054
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": 201.5,
+    "bmi": null,
+    "total_chol": 191.0,
+    "hdl": 61.0,
+    "hba1c": 11.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.031239620312731153,
+   "expected_tier1_labs": 0.03869260152410867
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 113.1,
+    "bmi": null,
+    "total_chol": 138.0,
+    "hdl": 20.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.02789218537258821,
+   "expected_tier1_labs": 0.01071159780196437
+  },
+  {
+   "input": {
+    "age": 45.0,
+    "sbp": 105.5,
+    "bmi": 41.4,
+    "total_chol": 196.0,
+    "hdl": 46.0,
+    "hba1c": 6.2,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0030032787044151376,
+   "expected_tier1_labs": 0.002888856625870022
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 146.6,
+    "bmi": 40.2,
+    "total_chol": 223.0,
+    "hdl": 98.0,
+    "hba1c": 9.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.2825856712543926,
+   "expected_tier1_labs": 0.29758772887503193
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 113.0,
+    "bmi": 20.8,
+    "total_chol": 229.0,
+    "hdl": 60.0,
+    "hba1c": 8.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.07063893820304792,
+   "expected_tier1_labs": 0.08976195940047829
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 120.3,
+    "bmi": 48.8,
+    "total_chol": 160.0,
+    "hdl": 109.0,
+    "hba1c": 7.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0032068207497014654,
+   "expected_tier1_labs": 0.0025867786979463284
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 156.2,
+    "bmi": 20.4,
+    "total_chol": null,
+    "hdl": 95.0,
+    "hba1c": 7.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.10197479405553668,
+   "expected_tier1_labs": 0.15814359812751566
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": 113.7,
+    "bmi": 39.2,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 9.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03553292843694482,
+   "expected_tier1_labs": 0.10477754643662597
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 148.9,
+    "bmi": 41.4,
+    "total_chol": 137.0,
+    "hdl": 93.0,
+    "hba1c": 6.1,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.021657869049788354,
+   "expected_tier1_labs": 0.01625881630658181
+  },
+  {
+   "input": {
+    "age": 47.0,
+    "sbp": 152.5,
+    "bmi": 48.0,
+    "total_chol": 167.0,
+    "hdl": 31.0,
+    "hba1c": 8.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.017525497607291367,
+   "expected_tier1_labs": 0.017974135883469827
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 169.4,
+    "bmi": null,
+    "total_chol": 123.0,
+    "hdl": 85.0,
+    "hba1c": 5.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.14305742340958782,
+   "expected_tier1_labs": 0.10398366294038598
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 125.7,
+    "bmi": 22.0,
+    "total_chol": null,
+    "hdl": 105.0,
+    "hba1c": 8.8,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.012075265109873265,
+   "expected_tier1_labs": 0.02227748668766959
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": 211.8,
+    "bmi": 36.8,
+    "total_chol": 323.0,
+    "hdl": 35.0,
+    "hba1c": 6.5,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.17986094152691234,
+   "expected_tier1_labs": 0.21358183678292428
+  },
+  {
+   "input": {
+    "age": 53.0,
+    "sbp": 192.8,
+    "bmi": 31.2,
+    "total_chol": 178.0,
+    "hdl": 91.0,
+    "hba1c": 7.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.02637015856952357,
+   "expected_tier1_labs": 0.0242975952056765
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 166.9,
+    "bmi": 45.6,
+    "total_chol": 157.0,
+    "hdl": 71.0,
+    "hba1c": 6.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.11559207381074946,
+   "expected_tier1_labs": 0.09138602466420244
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 108.6,
+    "bmi": 26.5,
+    "total_chol": 213.0,
+    "hdl": 89.0,
+    "hba1c": 7.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03795749245383664,
+   "expected_tier1_labs": 0.036239376193583674
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 136.4,
+    "bmi": null,
+    "total_chol": 278.0,
+    "hdl": 92.0,
+    "hba1c": 9.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03867641622653495,
+   "expected_tier1_labs": 0.046829960508114256
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 108.5,
+    "bmi": 32.7,
+    "total_chol": 332.0,
+    "hdl": 76.0,
+    "hba1c": 5.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.036328897147237305,
+   "expected_tier1_labs": 0.04751216264525309
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 146.0,
+    "bmi": 49.6,
+    "total_chol": 359.0,
+    "hdl": 89.0,
+    "hba1c": 8.1,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.07548013648161332,
+   "expected_tier1_labs": 0.11121645664572145
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 147.2,
+    "bmi": 37.0,
+    "total_chol": 230.0,
+    "hdl": 27.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.011658748219930829,
+   "expected_tier1_labs": 0.005006203338482234
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 143.2,
+    "bmi": 32.6,
+    "total_chol": 147.0,
+    "hdl": null,
+    "hba1c": 7.0,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.010861480039033257,
+   "expected_tier1_labs": 0.01446745825346323
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 193.1,
+    "bmi": 41.8,
+    "total_chol": 237.0,
+    "hdl": 46.0,
+    "hba1c": 7.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.16138933688575804,
+   "expected_tier1_labs": 0.1780462208119889
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": null,
+    "bmi": 45.5,
+    "total_chol": 157.0,
+    "hdl": 81.0,
+    "hba1c": 11.7,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.030653637209800973,
+   "expected_tier1_labs": 0.030521491511681514
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": null,
+    "bmi": 50.0,
+    "total_chol": 332.0,
+    "hdl": 91.0,
+    "hba1c": 4.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04548836762498834,
+   "expected_tier1_labs": 0.04638470934685476
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": 93.7,
+    "bmi": 51.1,
+    "total_chol": 215.0,
+    "hdl": 60.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.0048183449144098426,
+   "expected_tier1_labs": 0.002055529292398667
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 133.5,
+    "bmi": 30.2,
+    "total_chol": 217.0,
+    "hdl": 92.0,
+    "hba1c": 11.1,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.014317983834193056,
+   "expected_tier1_labs": 0.016692205737752305
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 148.5,
+    "bmi": 34.9,
+    "total_chol": 242.0,
+    "hdl": 42.0,
+    "hba1c": 10.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.19493273632223293,
+   "expected_tier1_labs": 0.2613861597488743
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 182.3,
+    "bmi": 51.0,
+    "total_chol": 314.0,
+    "hdl": 47.0,
+    "hba1c": 6.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.16083207077351522,
+   "expected_tier1_labs": 0.18808610557508268
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 129.3,
+    "bmi": 22.3,
+    "total_chol": 150.0,
+    "hdl": 56.0,
+    "hba1c": 5.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.004953774896622271,
+   "expected_tier1_labs": 0.003859280299579154
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": 186.2,
+    "bmi": 42.3,
+    "total_chol": 357.0,
+    "hdl": 45.0,
+    "hba1c": 9.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.06207087824425009,
+   "expected_tier1_labs": 0.10778992299129916
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 128.4,
+    "bmi": 32.3,
+    "total_chol": 261.0,
+    "hdl": 93.0,
+    "hba1c": 4.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.055174127929204834,
+   "expected_tier1_labs": 0.05241631595459329
+  },
+  {
+   "input": {
+    "age": 60.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 151.0,
+    "hdl": null,
+    "hba1c": 8.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.0722370545468346,
+   "expected_tier1_labs": 0.10708062380311587
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 115.8,
+    "bmi": 31.0,
+    "total_chol": null,
+    "hdl": 28.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.015236119745620318,
+   "expected_tier1_labs": 0.01214234888930133
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 199.5,
+    "bmi": 53.2,
+    "total_chol": 118.0,
+    "hdl": 33.0,
+    "hba1c": 5.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.03471335602288508,
+   "expected_tier1_labs": 0.024719679038362488
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": null,
+    "bmi": 29.6,
+    "total_chol": 244.0,
+    "hdl": null,
+    "hba1c": 10.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.08389100730103524,
+   "expected_tier1_labs": 0.16147770614255788
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 92.7,
+    "bmi": 49.6,
+    "total_chol": 355.0,
+    "hdl": 89.0,
+    "hba1c": 6.1,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.08842647455364269,
+   "expected_tier1_labs": 0.11990916078889753
+  },
+  {
+   "input": {
+    "age": 57.0,
+    "sbp": 113.8,
+    "bmi": 28.2,
+    "total_chol": 240.0,
+    "hdl": 23.0,
+    "hba1c": 5.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04315252208667112,
+   "expected_tier1_labs": 0.0434107604999879
+  },
+  {
+   "input": {
+    "age": 47.0,
+    "sbp": 197.6,
+    "bmi": 16.2,
+    "total_chol": 198.0,
+    "hdl": 81.0,
+    "hba1c": 11.7,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.016436921296796983,
+   "expected_tier1_labs": 0.018755210147742053
+  },
+  {
+   "input": {
+    "age": 46.0,
+    "sbp": 153.7,
+    "bmi": 29.0,
+    "total_chol": 212.0,
+    "hdl": 25.0,
+    "hba1c": 10.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.013222159398856972,
+   "expected_tier1_labs": 0.01769895097091868
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": null,
+    "bmi": 53.1,
+    "total_chol": 113.0,
+    "hdl": 99.0,
+    "hba1c": 5.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0742796702776099,
+   "expected_tier1_labs": 0.043322398737672074
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 123.9,
+    "bmi": 44.0,
+    "total_chol": 231.0,
+    "hdl": 91.0,
+    "hba1c": 6.9,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.014325707254763795,
+   "expected_tier1_labs": 0.014467966953795073
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": 205.9,
+    "bmi": 33.1,
+    "total_chol": 293.0,
+    "hdl": 89.0,
+    "hba1c": 5.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.30706042985309717,
+   "expected_tier1_labs": 0.33022934571706325
+  },
+  {
+   "input": {
+    "age": 47.0,
+    "sbp": 132.8,
+    "bmi": 25.5,
+    "total_chol": 152.0,
+    "hdl": 59.0,
+    "hba1c": 10.9,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.010868282282777517,
+   "expected_tier1_labs": 0.01135740019627246
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 179.3,
+    "bmi": 40.4,
+    "total_chol": 194.0,
+    "hdl": 98.0,
+    "hba1c": 6.0,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0595975765217409,
+   "expected_tier1_labs": 0.05126123201250532
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 146.7,
+    "bmi": 37.6,
+    "total_chol": 208.0,
+    "hdl": 90.0,
+    "hba1c": 6.1,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.11174462543594005,
+   "expected_tier1_labs": 0.10370262617733628
+  },
+  {
+   "input": {
+    "age": 53.0,
+    "sbp": 152.4,
+    "bmi": 53.3,
+    "total_chol": 152.0,
+    "hdl": 92.0,
+    "hba1c": 7.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04703720869278108,
+   "expected_tier1_labs": 0.03600522175595781
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 186.3,
+    "bmi": 51.3,
+    "total_chol": 115.0,
+    "hdl": null,
+    "hba1c": 11.2,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0849863568391255,
+   "expected_tier1_labs": 0.1312257168440176
+  },
+  {
+   "input": {
+    "age": 58.0,
+    "sbp": 176.5,
+    "bmi": 22.7,
+    "total_chol": null,
+    "hdl": 108.0,
+    "hba1c": 11.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.016989450229503197,
+   "expected_tier1_labs": 0.034988912680919394
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 148.1,
+    "bmi": 25.0,
+    "total_chol": 299.0,
+    "hdl": 107.0,
+    "hba1c": 7.4,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.015038902482830614,
+   "expected_tier1_labs": 0.01720639011511844
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 129.9,
+    "bmi": 48.5,
+    "total_chol": null,
+    "hdl": 60.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.014387205976740173,
+   "expected_tier1_labs": 0.010116284522274298
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 161.0,
+    "bmi": null,
+    "total_chol": 241.0,
+    "hdl": 35.0,
+    "hba1c": 7.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03664787140620767,
+   "expected_tier1_labs": 0.03926012447225193
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": null,
+    "bmi": 39.0,
+    "total_chol": 195.0,
+    "hdl": 22.0,
+    "hba1c": 9.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03324318022339562,
+   "expected_tier1_labs": 0.038696015421614494
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 120.3,
+    "bmi": 50.9,
+    "total_chol": 250.0,
+    "hdl": 65.0,
+    "hba1c": 10.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.005438085367109257,
+   "expected_tier1_labs": 0.007580763907103952
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 97.3,
+    "bmi": 52.5,
+    "total_chol": null,
+    "hdl": 48.0,
+    "hba1c": 5.8,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.11166047267120202,
+   "expected_tier1_labs": 0.16297061106639651
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 186.7,
+    "bmi": 51.8,
+    "total_chol": 184.0,
+    "hdl": 62.0,
+    "hba1c": 6.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.1468384798973624,
+   "expected_tier1_labs": 0.13492923073546195
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": null,
+    "bmi": 23.1,
+    "total_chol": 127.0,
+    "hdl": null,
+    "hba1c": 7.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.007127925098538241,
+   "expected_tier1_labs": 0.009704882235833757
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 200.2,
+    "bmi": 35.9,
+    "total_chol": 144.0,
+    "hdl": 29.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.024693342328015015,
+   "expected_tier1_labs": 0.009136547385073327
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 129.9,
+    "bmi": null,
+    "total_chol": 139.0,
+    "hdl": 94.0,
+    "hba1c": 9.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.05627183072575927,
+   "expected_tier1_labs": 0.05005591188548795
+  },
+  {
+   "input": {
+    "age": 47.0,
+    "sbp": 161.6,
+    "bmi": 28.7,
+    "total_chol": 153.0,
+    "hdl": 100.0,
+    "hba1c": 11.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.01069413122516494,
+   "expected_tier1_labs": 0.011425535678823356
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 95.4,
+    "bmi": null,
+    "total_chol": 334.0,
+    "hdl": 90.0,
+    "hba1c": 5.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04722008652027406,
+   "expected_tier1_labs": 0.06199074780299267
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 159.9,
+    "bmi": 30.3,
+    "total_chol": 117.0,
+    "hdl": null,
+    "hba1c": 6.2,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.033356685547900014,
+   "expected_tier1_labs": 0.03880483610866607
+  },
+  {
+   "input": {
+    "age": 58.0,
+    "sbp": 90.0,
+    "bmi": 30.7,
+    "total_chol": 248.0,
+    "hdl": 20.0,
+    "hba1c": 11.9,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.0230818604649588,
+   "expected_tier1_labs": 0.039444468638212014
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 156.1,
+    "bmi": null,
+    "total_chol": 281.0,
+    "hdl": 33.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.2595948903566794,
+   "expected_tier1_labs": 0.1633608736351106
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 205.3,
+    "bmi": 19.5,
+    "total_chol": 226.0,
+    "hdl": 106.0,
+    "hba1c": 11.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.11758525772878796,
+   "expected_tier1_labs": 0.14450801573633384
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 353.0,
+    "hdl": 109.0,
+    "hba1c": 6.6,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.023018291563613198,
+   "expected_tier1_labs": 0.027274428528296594
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": 186.7,
+    "bmi": 18.8,
+    "total_chol": 325.0,
+    "hdl": 54.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03124403407944741,
+   "expected_tier1_labs": 0.0164087823655335
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 129.1,
+    "bmi": 35.8,
+    "total_chol": 112.0,
+    "hdl": 58.0,
+    "hba1c": 5.7,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.013810576943855428,
+   "expected_tier1_labs": 0.009974530783113352
+  },
+  {
+   "input": {
+    "age": 70.0,
+    "sbp": 112.6,
+    "bmi": 31.5,
+    "total_chol": 268.0,
+    "hdl": 29.0,
+    "hba1c": 6.9,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.07978904464894664,
+   "expected_tier1_labs": 0.1023182012712646
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 155.9,
+    "bmi": 26.2,
+    "total_chol": 231.0,
+    "hdl": 93.0,
+    "hba1c": 10.0,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.051736118728278616,
+   "expected_tier1_labs": 0.05797795560857159
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 202.5,
+    "bmi": null,
+    "total_chol": 352.0,
+    "hdl": 106.0,
+    "hba1c": 10.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.12739068855556324,
+   "expected_tier1_labs": 0.19264131215741634
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": 253.0,
+    "hdl": 40.0,
+    "hba1c": 8.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.20011112629356675,
+   "expected_tier1_labs": 0.24827086696301584
+  },
+  {
+   "input": {
+    "age": 45.0,
+    "sbp": 141.4,
+    "bmi": 47.3,
+    "total_chol": 280.0,
+    "hdl": 72.0,
+    "hba1c": 5.9,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.008527260334104664,
+   "expected_tier1_labs": 0.00952417098826446
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": null,
+    "bmi": 34.7,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04276833313909088,
+   "expected_tier1_labs": 0.046091720697318324
+  },
+  {
+   "input": {
+    "age": 61.0,
+    "sbp": 136.4,
+    "bmi": 22.9,
+    "total_chol": 333.0,
+    "hdl": null,
+    "hba1c": 8.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.032768893157234254,
+   "expected_tier1_labs": 0.08653458213407923
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 124.8,
+    "bmi": 50.1,
+    "total_chol": 249.0,
+    "hdl": 44.0,
+    "hba1c": 4.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.23086799031795524,
+   "expected_tier1_labs": 0.22132630795233668
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 184.8,
+    "bmi": 45.7,
+    "total_chol": null,
+    "hdl": 91.0,
+    "hba1c": 9.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0227112960775166,
+   "expected_tier1_labs": 0.03847140694759554
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 206.1,
+    "bmi": 44.9,
+    "total_chol": 219.0,
+    "hdl": 79.0,
+    "hba1c": 5.6,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.28864409294821225,
+   "expected_tier1_labs": 0.24399603581940965
+  },
+  {
+   "input": {
+    "age": 64.0,
+    "sbp": 120.8,
+    "bmi": 48.7,
+    "total_chol": 130.0,
+    "hdl": 54.0,
+    "hba1c": 5.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.06295122549334915,
+   "expected_tier1_labs": 0.049165489866433744
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 214.4,
+    "bmi": 36.8,
+    "total_chol": null,
+    "hdl": 54.0,
+    "hba1c": 6.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.4751897168082944,
+   "expected_tier1_labs": 0.5978997414056327
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 115.9,
+    "bmi": 34.0,
+    "total_chol": 153.0,
+    "hdl": 76.0,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.016733810320234056,
+   "expected_tier1_labs": 0.00612171309103465
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": 184.8,
+    "bmi": 48.4,
+    "total_chol": 249.0,
+    "hdl": null,
+    "hba1c": 4.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.026680224600557398,
+   "expected_tier1_labs": 0.04196144654718486
+  },
+  {
+   "input": {
+    "age": 53.0,
+    "sbp": 164.6,
+    "bmi": 53.8,
+    "total_chol": 149.0,
+    "hdl": 67.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.03496358147288102,
+   "expected_tier1_labs": 0.012032977444421101
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 106.7,
+    "bmi": 37.9,
+    "total_chol": 133.0,
+    "hdl": 72.0,
+    "hba1c": 4.8,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.1538644356543066,
+   "expected_tier1_labs": 0.10693991244037131
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": null,
+    "bmi": 24.9,
+    "total_chol": 217.0,
+    "hdl": 84.0,
+    "hba1c": 8.4,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0038730458514570757,
+   "expected_tier1_labs": 0.004040416767131108
+  },
+  {
+   "input": {
+    "age": 78.0,
+    "sbp": 144.7,
+    "bmi": 24.5,
+    "total_chol": 207.0,
+    "hdl": 41.0,
+    "hba1c": 11.1,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.1825796903125934,
+   "expected_tier1_labs": 0.23513861956488175
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 203.8,
+    "bmi": null,
+    "total_chol": 134.0,
+    "hdl": 39.0,
+    "hba1c": 10.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.2414321266932648,
+   "expected_tier1_labs": 0.24983896001338868
+  },
+  {
+   "input": {
+    "age": 78.0,
+    "sbp": 216.4,
+    "bmi": 38.6,
+    "total_chol": 302.0,
+    "hdl": 28.0,
+    "hba1c": 6.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.6524208852901501,
+   "expected_tier1_labs": 0.6948302356902473
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": 108.4,
+    "bmi": null,
+    "total_chol": 318.0,
+    "hdl": 52.0,
+    "hba1c": 12.0,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.24054252893942746,
+   "expected_tier1_labs": 0.3902269669161622
+  },
+  {
+   "input": {
+    "age": 68.0,
+    "sbp": 175.1,
+    "bmi": 36.7,
+    "total_chol": null,
+    "hdl": 60.0,
+    "hba1c": 6.1,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.10681639590346398,
+   "expected_tier1_labs": 0.16471046902197717
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 176.3,
+    "bmi": 20.8,
+    "total_chol": 129.0,
+    "hdl": 78.0,
+    "hba1c": 9.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.25513286469312907,
+   "expected_tier1_labs": 0.24420505144434315
+  },
+  {
+   "input": {
+    "age": 50.0,
+    "sbp": 137.3,
+    "bmi": null,
+    "total_chol": 317.0,
+    "hdl": 55.0,
+    "hba1c": 7.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.05777130559184546,
+   "expected_tier1_labs": 0.08280253712571502
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": 155.7,
+    "bmi": 48.0,
+    "total_chol": 236.0,
+    "hdl": 56.0,
+    "hba1c": 7.3,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.05066464975172135,
+   "expected_tier1_labs": 0.05478624236995413
+  },
+  {
+   "input": {
+    "age": 66.0,
+    "sbp": 153.0,
+    "bmi": 33.0,
+    "total_chol": 227.0,
+    "hdl": 79.0,
+    "hba1c": 6.2,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04587509829271716,
+   "expected_tier1_labs": 0.04607292319053791
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 123.8,
+    "bmi": 38.8,
+    "total_chol": 124.0,
+    "hdl": 86.0,
+    "hba1c": 9.0,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.013552889501791912,
+   "expected_tier1_labs": 0.011093808953437888
+  },
+  {
+   "input": {
+    "age": 65.0,
+    "sbp": 212.8,
+    "bmi": 36.6,
+    "total_chol": 286.0,
+    "hdl": 59.0,
+    "hba1c": 6.1,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.19337568751141224,
+   "expected_tier1_labs": 0.21165177990153333
+  },
+  {
+   "input": {
+    "age": 55.0,
+    "sbp": 137.2,
+    "bmi": 25.2,
+    "total_chol": 208.0,
+    "hdl": 66.0,
+    "hba1c": 6.6,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.008884173627002077,
+   "expected_tier1_labs": 0.008896206095788672
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 199.4,
+    "bmi": 44.4,
+    "total_chol": 177.0,
+    "hdl": 91.0,
+    "hba1c": 5.3,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.08755940681587333,
+   "expected_tier1_labs": 0.062040095106427086
+  },
+  {
+   "input": {
+    "age": 56.0,
+    "sbp": 153.2,
+    "bmi": 30.4,
+    "total_chol": 257.0,
+    "hdl": 64.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.04584748906242233,
+   "expected_tier1_labs": 0.02023486865220679
+  },
+  {
+   "input": {
+    "age": 41.0,
+    "sbp": 195.7,
+    "bmi": null,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 4.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.11138801493409019,
+   "expected_tier1_labs": 0.21092056859268657
+  },
+  {
+   "input": {
+    "age": 51.0,
+    "sbp": 133.6,
+    "bmi": null,
+    "total_chol": 216.0,
+    "hdl": 89.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.027536029578981238,
+   "expected_tier1_labs": 0.010583629382798875
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": null,
+    "bmi": 36.6,
+    "total_chol": 155.0,
+    "hdl": 87.0,
+    "hba1c": 6.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.015401390157367648,
+   "expected_tier1_labs": 0.010771316515126037
+  },
+  {
+   "input": {
+    "age": 59.0,
+    "sbp": 218.4,
+    "bmi": 42.7,
+    "total_chol": 180.0,
+    "hdl": 70.0,
+    "hba1c": 10.4,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0666230786801465,
+   "expected_tier1_labs": 0.07271216454353605
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 175.8,
+    "bmi": 45.1,
+    "total_chol": null,
+    "hdl": 36.0,
+    "hba1c": 7.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.07454821750928588,
+   "expected_tier1_labs": 0.11767945677989264
+  },
+  {
+   "input": {
+    "age": 45.0,
+    "sbp": 144.5,
+    "bmi": 43.1,
+    "total_chol": 166.0,
+    "hdl": 75.0,
+    "hba1c": 10.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.020999099131199468,
+   "expected_tier1_labs": 0.021092859365322722
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": null,
+    "bmi": 26.7,
+    "total_chol": 228.0,
+    "hdl": null,
+    "hba1c": 4.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04687208955202427,
+   "expected_tier1_labs": 0.06821084490258064
+  },
+  {
+   "input": {
+    "age": 73.0,
+    "sbp": 187.1,
+    "bmi": 23.9,
+    "total_chol": null,
+    "hdl": 62.0,
+    "hba1c": 6.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.09799725938883491,
+   "expected_tier1_labs": 0.15041468847682654
+  },
+  {
+   "input": {
+    "age": 45.0,
+    "sbp": 205.5,
+    "bmi": 17.8,
+    "total_chol": null,
+    "hdl": 74.0,
+    "hba1c": 8.7,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.034369457008250386,
+   "expected_tier1_labs": 0.060380446136219755
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 210.5,
+    "bmi": 33.1,
+    "total_chol": 296.0,
+    "hdl": 32.0,
+    "hba1c": 8.2,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.32968520535912493,
+   "expected_tier1_labs": 0.41398459389271103
+  },
+  {
+   "input": {
+    "age": 54.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": null,
+    "hdl": 96.0,
+    "hba1c": 9.6,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.10636487153961788,
+   "expected_tier1_labs": 0.16560075321740955
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 204.7,
+    "bmi": 36.7,
+    "total_chol": 155.0,
+    "hdl": null,
+    "hba1c": 8.0,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.05987536799105881,
+   "expected_tier1_labs": 0.08586260525473355
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 157.7,
+    "bmi": 49.0,
+    "total_chol": 179.0,
+    "hdl": 26.0,
+    "hba1c": 10.8,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.12645478387390516,
+   "expected_tier1_labs": 0.15628887560876986
+  },
+  {
+   "input": {
+    "age": 76.0,
+    "sbp": 116.5,
+    "bmi": 46.3,
+    "total_chol": 244.0,
+    "hdl": 65.0,
+    "hba1c": 8.4,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.038733811763014867,
+   "expected_tier1_labs": 0.04737196722280333
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 111.9,
+    "bmi": 19.0,
+    "total_chol": 339.0,
+    "hdl": 57.0,
+    "hba1c": 6.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.021475066328634974,
+   "expected_tier1_labs": 0.0287709262135947
+  },
+  {
+   "input": {
+    "age": 63.0,
+    "sbp": 93.4,
+    "bmi": 30.9,
+    "total_chol": 143.0,
+    "hdl": 53.0,
+    "hba1c": 8.2,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.014594797227006599,
+   "expected_tier1_labs": 0.012856440007721957
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 198.8,
+    "bmi": 40.0,
+    "total_chol": null,
+    "hdl": 73.0,
+    "hba1c": 11.4,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.2521947756102775,
+   "expected_tier1_labs": 0.41730229840063965
+  },
+  {
+   "input": {
+    "age": 62.0,
+    "sbp": 87.2,
+    "bmi": 18.3,
+    "total_chol": 265.0,
+    "hdl": 60.0,
+    "hba1c": 6.2,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.00657612489929873,
+   "expected_tier1_labs": 0.007832033159346066
+  },
+  {
+   "input": {
+    "age": 77.0,
+    "sbp": 123.6,
+    "bmi": 38.9,
+    "total_chol": 193.0,
+    "hdl": 23.0,
+    "hba1c": 5.5,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.0992277831664505,
+   "expected_tier1_labs": 0.09041030340566068
+  },
+  {
+   "input": {
+    "age": 74.0,
+    "sbp": 205.3,
+    "bmi": 44.6,
+    "total_chol": 165.0,
+    "hdl": 88.0,
+    "hba1c": 6.0,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.23351998628120244,
+   "expected_tier1_labs": 0.19399155384870487
+  },
+  {
+   "input": {
+    "age": 52.0,
+    "sbp": 129.8,
+    "bmi": 23.0,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 5.2,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.014679426293276475,
+   "expected_tier1_labs": 0.03775287640034311
+  },
+  {
+   "input": {
+    "age": 48.0,
+    "sbp": 136.9,
+    "bmi": 50.0,
+    "total_chol": 195.0,
+    "hdl": 96.0,
+    "hba1c": 6.7,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.038104701149637314,
+   "expected_tier1_labs": 0.034219611924200435
+  },
+  {
+   "input": {
+    "age": 72.0,
+    "sbp": 143.0,
+    "bmi": 16.9,
+    "total_chol": 238.0,
+    "hdl": 50.0,
+    "hba1c": 5.0,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.07051242358299183,
+   "expected_tier1_labs": 0.06680013679708735
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 105.8,
+    "bmi": 49.4,
+    "total_chol": 245.0,
+    "hdl": 55.0,
+    "hba1c": 10.9,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.03211678230494378,
+   "expected_tier1_labs": 0.04266922464654018
+  },
+  {
+   "input": {
+    "age": 75.0,
+    "sbp": 119.3,
+    "bmi": 17.1,
+    "total_chol": null,
+    "hdl": 79.0,
+    "hba1c": 5.5,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.07129783965493065,
+   "expected_tier1_labs": 0.10045001217037833
+  },
+  {
+   "input": {
+    "age": 44.0,
+    "sbp": 194.0,
+    "bmi": 52.0,
+    "total_chol": 165.0,
+    "hdl": 36.0,
+    "hba1c": 10.9,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": null,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.027790603932224583,
+   "expected_tier1_labs": 0.028474564924433943
+  },
+  {
+   "input": {
+    "age": 43.0,
+    "sbp": 202.9,
+    "bmi": 47.7,
+    "total_chol": 292.0,
+    "hdl": 85.0,
+    "hba1c": 11.7,
+    "male": 1.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04245941135541378,
+   "expected_tier1_labs": 0.06318053089065177
+  },
+  {
+   "input": {
+    "age": 49.0,
+    "sbp": 209.3,
+    "bmi": 52.2,
+    "total_chol": 218.0,
+    "hdl": 82.0,
+    "hba1c": null,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.06940250957573256,
+   "expected_tier1_labs": 0.028357622564157987
+  },
+  {
+   "input": {
+    "age": 42.0,
+    "sbp": 102.6,
+    "bmi": 21.8,
+    "total_chol": 300.0,
+    "hdl": null,
+    "hba1c": 9.3,
+    "male": 0.0,
+    "bp_med": null,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.004552788425446134,
+   "expected_tier1_labs": 0.01187052752130129
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": null,
+    "bmi": 47.3,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": 5.0,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.062309166347911844,
+   "expected_tier1_labs": 0.13648970944676062
+  },
+  {
+   "input": {
+    "age": 71.0,
+    "sbp": 100.8,
+    "bmi": 36.6,
+    "total_chol": 151.0,
+    "hdl": 101.0,
+    "hba1c": 11.3,
+    "male": 0.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.030523941390601154,
+   "expected_tier1_labs": 0.03420598073712956
+  },
+  {
+   "input": {
+    "age": 69.0,
+    "sbp": 153.5,
+    "bmi": 54.2,
+    "total_chol": 340.0,
+    "hdl": 36.0,
+    "hba1c": 6.1,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.04311007781670452,
+   "expected_tier1_labs": 0.059935933151765604
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": 153.2,
+    "bmi": 53.7,
+    "total_chol": 152.0,
+    "hdl": 21.0,
+    "hba1c": 5.8,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 1.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.011057968396450795,
+   "expected_tier1_labs": 0.009021283485476223
+  },
+  {
+   "input": {
+    "age": 47.0,
+    "sbp": 182.8,
+    "bmi": 49.8,
+    "total_chol": null,
+    "hdl": 52.0,
+    "hba1c": 7.6,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.029530616997626664,
+   "expected_tier1_labs": 0.05122679217022329
+  },
+  {
+   "input": {
+    "age": 40.0,
+    "sbp": 90.0,
+    "bmi": 18.0,
+    "total_chol": 120.0,
+    "hdl": 100.0,
+    "hba1c": 4.5,
+    "male": 0.0,
+    "bp_med": 0.0,
+    "smoker": 0.0,
+    "diabetes": 0.0
+   },
+   "expected_tier0_office": 0.0012377743911360908,
+   "expected_tier1_labs": 0.0008076129423702313
+  },
+  {
+   "input": {
+    "age": 79.0,
+    "sbp": 220.0,
+    "bmi": 50.0,
+    "total_chol": 350.0,
+    "hdl": 25.0,
+    "hba1c": 11.5,
+    "male": 1.0,
+    "bp_med": 1.0,
+    "smoker": 1.0,
+    "diabetes": 1.0
+   },
+   "expected_tier0_office": 0.7097588917275576,
+   "expected_tier1_labs": 0.8211434744408295
+  },
+  {
+   "input": {
+    "age": 60.0,
+    "sbp": null,
+    "bmi": null,
+    "total_chol": null,
+    "hdl": null,
+    "hba1c": null,
+    "male": 1.0,
+    "bp_med": null,
+    "smoker": null,
+    "diabetes": null
+   },
+   "expected_tier0_office": 0.047169981174677744,
+   "expected_tier1_labs": 0.05500101037801788
+  }
+ ]
+}

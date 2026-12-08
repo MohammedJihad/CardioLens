@@ -1,0 +1,152 @@
+{
+ "sources": {
+  "before": "https://github.com/MohammedJihad/CardioLens/blob/main/reports/superseded/2026-12_external_encoding_bug/external_validation_metrics.csv",
+  "after": "https://github.com/MohammedJihad/CardioLens/blob/main/reports/external_validation_metrics.csv",
+  "provenance": "https://github.com/MohammedJihad/CardioLens/blob/main/docs/evolution/provenance.json"
+ },
+ "external": [
+  {
+   "cohort": "Hungarian",
+   "before": {
+    "cohort": "Hungarian",
+    "n": 294,
+    "disease_rate": 0.361,
+    "ca_missing_%": 99.0,
+    "thal_missing_%": 90.0,
+    "roc_auc": 0.857,
+    "roc_auc_ci": [
+     0.81,
+     0.902
+    ],
+    "pr_auc": 0.753,
+    "brier": 0.178,
+    "sensitivity@0.2": 0.887,
+    "specificity@0.2": 0.638
+   },
+   "after": {
+    "cohort": "Hungarian",
+    "n": 294,
+    "disease_rate": 0.361,
+    "mean_score": 0.28,
+    "ca_missing_%": 99.0,
+    "thal_missing_%": 90.0,
+    "roc_auc": 0.874,
+    "roc_auc_ci": [
+     0.829,
+     0.916
+    ],
+    "pr_auc": 0.808,
+    "brier": 0.15,
+    "sensitivity@0.2": 0.906,
+    "specificity@0.2": 0.596
+   }
+  },
+  {
+   "cohort": "VA Long Beach",
+   "before": {
+    "cohort": "VA Long Beach",
+    "n": 200,
+    "disease_rate": 0.745,
+    "ca_missing_%": 99.0,
+    "thal_missing_%": 83.0,
+    "roc_auc": 0.672,
+    "roc_auc_ci": [
+     0.581,
+     0.754
+    ],
+    "pr_auc": 0.83,
+    "brier": 0.339,
+    "sensitivity@0.2": 0.866,
+    "specificity@0.2": 0.314
+   },
+   "after": {
+    "cohort": "VA Long Beach",
+    "n": 200,
+    "disease_rate": 0.745,
+    "mean_score": 0.437,
+    "ca_missing_%": 99.0,
+    "thal_missing_%": 83.0,
+    "roc_auc": 0.723,
+    "roc_auc_ci": [
+     0.643,
+     0.798
+    ],
+    "pr_auc": 0.859,
+    "brier": 0.274,
+    "sensitivity@0.2": 0.919,
+    "specificity@0.2": 0.294
+   }
+  },
+  {
+   "cohort": "Switzerland",
+   "before": {
+    "cohort": "Switzerland",
+    "n": 123,
+    "disease_rate": 0.935,
+    "ca_missing_%": 96.0,
+    "thal_missing_%": 42.0,
+    "roc_auc": 0.81,
+    "roc_auc_ci": [
+     0.623,
+     0.962
+    ],
+    "pr_auc": 0.981,
+    "brier": 0.337,
+    "sensitivity@0.2": 0.974,
+    "specificity@0.2": 0.375
+   },
+   "after": {
+    "cohort": "Switzerland",
+    "n": 123,
+    "disease_rate": 0.935,
+    "mean_score": 0.501,
+    "ca_missing_%": 96.0,
+    "thal_missing_%": 42.0,
+    "roc_auc": 0.739,
+    "roc_auc_ci": [
+     0.588,
+     0.907
+    ],
+    "pr_auc": 0.978,
+    "brier": 0.29,
+    "sensitivity@0.2": 0.904,
+    "specificity@0.2": 0.375
+   }
+  }
+ ],
+ "provenance": {
+  "rows": 303,
+  "uniquely_matched": 303,
+  "mappings": {
+   "cp": {
+    "1.0 -> 3": 23,
+    "3.0 -> 2": 87,
+    "2.0 -> 1": 50,
+    "4.0 -> 0": 143
+   },
+   "slope": {
+    "3.0 -> 0": 21,
+    "1.0 -> 2": 142,
+    "2.0 -> 1": 140
+   },
+   "thal": {
+    "6.0 -> 1": 18,
+    "3.0 -> 2": 166,
+    "7.0 -> 3": 117,
+    "? -> 0": 2
+   },
+   "restecg": {
+    "2.0 -> 0": 147,
+    "0.0 -> 1": 152,
+    "1.0 -> 2": 4
+   },
+   "target": {
+    "0 -> 1": 165,
+    "2 -> 0": 36,
+    "1 -> 0": 54,
+    "3 -> 0": 35,
+    "4 -> 0": 13
+   }
+  }
+ }
+}

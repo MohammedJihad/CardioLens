@@ -1,117 +1,83 @@
 import type { Metadata } from "next";
-import { SectionHeader } from "@/components/section-header";
-import { TickDivider } from "@/components/tick-divider";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { PageHeader, Section } from "@/components/v2/ui";
 import { SITE } from "@/lib/site";
+import { blob } from "@/lib/v2/data";
 
-export const metadata: Metadata = { title: "About" };
-
-/**
- * /about — limitations, privacy, and the project story. Copy is verbatim from
- * copy.md. The can/cannot columns use neutral keylines (accent for "can",
- * muted for "cannot") — deliberately NOT red/green, because limits are facts,
- * not errors.
- */
+export const metadata: Metadata = {
+  title: "About & limitations",
+  description: "What CardioLens 2.0 can and cannot do, privacy, architecture and how the project is built and verified.",
+};
 
 const CAN = [
-  "Show how one frozen model scores research-style input patterns.",
-  "Explain which inputs moved a given score, within the model.",
-  "Demonstrate that performance drops on unseen cohorts.",
-  "Make a real ML evaluation readable.",
+  "Show how a transparent model ranks research-style input patterns, computed on your device.",
+  "Explain, within the model, which inputs pushed a score up or down.",
+  "Show — with real data — why ranking can transfer across eras while probabilities drift.",
+  "Make a pre-registered ML evaluation readable, including its disappointing parts.",
 ];
-
 const CANNOT = [
   "Make any claim about a real person's health or give a verdict about a body.",
-  "Give medical advice or a clinical recommendation.",
-  "Promise its probabilities hold outside this research data.",
+  "Give medical advice or a recommendation about treatment or testing.",
+  "Promise its probabilities hold outside the research data and era it learned from.",
   "Replace a conversation with a qualified clinician.",
 ];
 
-function List({
-  items,
-  marker,
-}: {
-  items: string[];
-  marker: { symbol: string; className: string };
-}) {
-  return (
-    <ul className="space-y-s3">
-      {items.map((it) => (
-        <li key={it} className="flex gap-s3 text-base leading-normal text-ink">
-          <span aria-hidden="true" className={marker.className}>
-            {marker.symbol}
-          </span>
-          <span>{it}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const STACK = [
+  ["Research", "Python 3.12 · scikit-learn · XGBoost · LightGBM · CatBoost · pandas; pre-registered protocols with SHA-256 freezes; bootstrap CIs."],
+  ["Model in the browser", "Logistic regression re-implemented in ~150 lines of TypeScript from exported coefficients; parity-tested against scikit-learn on 403 cases."],
+  ["Website", "Next.js 15 (App Router, static generation) · TypeScript · Tailwind CSS · hand-built accessible SVG charts · light and dark themes."],
+  ["Legacy service", "FastAPI for the 1.x demo only: stateless, rate-limited, body-size capped, security headers, inputs never stored."],
+  ["Quality gates", "pytest (pipeline, API, frozen-file hashes) · Node tests (parity, data integrity, banned wording) · type-check · production build."],
+];
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-container px-s5 py-s9">
-      <SectionHeader
-        as="h1"
-        eyebrow="Honest limits"
-        headline="What CardioLens can and can't do."
-        intro="A short, plain account of where this educational demo is useful and where it is not."
-      />
+    <>
+      <PageHeader kicker="About" title="What CardioLens can — and can't — do."
+        lede="A short, plain account of where this educational research platform is useful and where it is not, how your inputs are handled, and how it is built." />
 
-      {/* Can / cannot — neutral keylines, never red/green */}
-      <div className="mt-s7 grid gap-s5 md:grid-cols-2">
-        <Card className="border-l-2 p-s6" style={{ borderLeftColor: "var(--accent)" }}>
-          <h2 className="eyebrow mb-s4">Can</h2>
-          <List items={CAN} marker={{ symbol: "✓", className: "text-accent-text" }} />
-        </Card>
-        <Card
-          className="border-l-2 p-s6"
-          style={{ borderLeftColor: "var(--text-muted)" }}
-        >
-          <h2 className="mb-s4 font-mono text-xs uppercase tracking-eyebrow text-muted">
-            Cannot
-          </h2>
-          <List items={CANNOT} marker={{ symbol: "—", className: "text-muted" }} />
-        </Card>
-      </div>
+      <Section kicker="Honest limits" title="Can, and cannot.">
+        <div className="grid gap-s5 md:grid-cols-2">
+          {[{ t: "Can", items: CAN, mark: "✓", cls: "text-accent-text", bar: "var(--accent)" },
+            { t: "Cannot", items: CANNOT, mark: "—", cls: "text-muted", bar: "var(--text-muted)" }].map((c) => (
+            <div key={c.t} className="figure border-l-2 p-s6" style={{ borderLeftColor: c.bar }}>
+              <h3 className="kicker mb-s4">{c.t}</h3>
+              <ul className="space-y-s3">
+                {c.items.map((i) => (
+                  <li key={i} className="flex gap-s3 text-base leading-normal text-ink">
+                    <span aria-hidden="true" className={c.cls}>{c.mark}</span><span>{i}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <div className="figure mt-s6 border-l-2 p-s6" style={{ borderLeftColor: "var(--accent)" }}>
+          <h3 className="font-display text-2xl">If you&apos;re worried about your heart.</h3>
+          <p className="mt-s3 max-w-measure text-muted">This is an educational research platform, not a source of medical advice. If you have symptoms or concerns, contact a qualified clinician or your local emergency number. CardioLens cannot help with an urgent situation.</p>
+        </div>
+      </Section>
 
-      <TickDivider className="my-s8" />
+      <Section kicker="Privacy" title="Your inputs stay with you."
+        intro={<>
+          <p>The 2.0 model explorer runs entirely in your browser: the coefficients ship with the page and the score is computed on your device. Nothing you enter is sent, stored or logged. There are no accounts, no database, no analytics and no tracking cookies.</p>
+          <p>The legacy 1.x demo sends an input pattern to its API to compute a score and a model-based explanation, then forgets it; the API stores nothing and returns errors without echoing inputs.</p>
+        </>} />
 
-      {/* When to seek real help — important, must be present */}
-      <Card className="border-l-2 p-s6" style={{ borderLeftColor: "var(--accent)" }}>
-        <SectionHeader
-          headline="If you're worried about your heart."
-          intro="This is an educational demo, not a source of medical advice. If you have symptoms or concerns, contact a qualified clinician or your local emergency number. CardioLens cannot help with an urgent situation."
-        />
-      </Card>
-
-      <TickDivider className="my-s8" />
-
-      {/* Privacy */}
-      <SectionHeader
-        headline="Your inputs are not stored."
-        intro="The /try page sends your input pattern to the model to compute a score and a model-based explanation, then forgets it. No accounts, no database, no analytics of what you enter, no cookies tracking your medical inputs."
-      />
-
-      <TickDivider className="my-s8" />
-
-      {/* Project story / stack */}
-      <SectionHeader
-        headline="Why this exists."
-        intro="CardioLens turns a finished, frozen heart-disease ML study into a readable case study — built to show evaluation done honestly, limitations and all."
-      />
-      <p className="mt-s5 max-w-measure font-mono text-2xs leading-normal text-muted">
-        Static Next.js front end · existing FastAPI model service · charts drawn
-        from the project's real research reports.
-      </p>
-      <div className="mt-s6">
-        <Button href={SITE.repoUrl}>View the code on GitHub</Button>
-        <p className="mt-s3 font-mono text-2xs text-muted">
-          The repository link is a placeholder until the project owner wires in the
-          URL.
-        </p>
-      </div>
-    </div>
+      <Section kicker="How it is built" title="Architecture.">
+        <dl className="grid gap-s4 md:grid-cols-2">
+          {STACK.map(([k, v]) => (
+            <div key={k} className="border-t border-border pt-s3">
+              <dt className="text-sm font-semibold text-ink">{k}</dt>
+              <dd className="mt-s1 text-sm leading-relaxed text-muted">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-s6 flex flex-wrap gap-s3">
+          <Button href={SITE.repoUrl}>Source code on GitHub</Button>
+          <Button href={blob("REPRODUCE.md")} variant="secondary">Reproduce the results</Button>
+        </div>
+      </Section>
+    </>
   );
 }

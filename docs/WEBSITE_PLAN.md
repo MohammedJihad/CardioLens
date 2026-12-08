@@ -1,5 +1,7 @@
 # Website Build Plan
 
+> Note (December 2026): the external-validation figures quoted in this plan predate the encoding correction; current values live in `reports/external_validation_metrics.csv`.
+
 A premium, mostly-static Next.js case-study site that re-presents the frozen heart-disease
 ML science and adds one live interactive demo on `/try` (calls the existing FastAPI).
 

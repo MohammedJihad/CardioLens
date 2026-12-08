@@ -1,0 +1,158 @@
+{
+  "sites": {
+    "Cleveland": {
+      "n": 302,
+      "prevalence": 0.457
+    },
+    "Hungarian": {
+      "n": 294,
+      "prevalence": 0.361
+    },
+    "VA Long Beach": {
+      "n": 200,
+      "prevalence": 0.745
+    },
+    "Switzerland": {
+      "n": 123,
+      "prevalence": 0.935
+    }
+  },
+  "summary_mean_over_held_out_sites": [
+    {
+      "tier": "exercise_11",
+      "model": "catboost",
+      "mean_auc": 0.799,
+      "mean_log_loss": 0.511,
+      "mean_brier": 0.168,
+      "mean_cal_slope": 0.896,
+      "worst_site_auc": 0.723
+    },
+    {
+      "tier": "exercise_11",
+      "model": "lightgbm",
+      "mean_auc": 0.805,
+      "mean_log_loss": 0.512,
+      "mean_brier": 0.168,
+      "mean_cal_slope": 0.93,
+      "worst_site_auc": 0.725
+    },
+    {
+      "tier": "exercise_11",
+      "model": "logreg",
+      "mean_auc": 0.805,
+      "mean_log_loss": 0.518,
+      "mean_brier": 0.169,
+      "mean_cal_slope": 0.976,
+      "worst_site_auc": 0.714
+    },
+    {
+      "tier": "exercise_11",
+      "model": "random_forest",
+      "mean_auc": 0.798,
+      "mean_log_loss": 0.533,
+      "mean_brier": 0.178,
+      "mean_cal_slope": 1.142,
+      "worst_site_auc": 0.724
+    },
+    {
+      "tier": "exercise_11",
+      "model": "xgboost",
+      "mean_auc": 0.808,
+      "mean_log_loss": 0.507,
+      "mean_brier": 0.167,
+      "mean_cal_slope": 0.99,
+      "worst_site_auc": 0.731
+    },
+    {
+      "tier": "full_13",
+      "model": "catboost",
+      "mean_auc": 0.794,
+      "mean_log_loss": 0.52,
+      "mean_brier": 0.171,
+      "mean_cal_slope": 0.86,
+      "worst_site_auc": 0.708
+    },
+    {
+      "tier": "full_13",
+      "model": "lightgbm",
+      "mean_auc": 0.794,
+      "mean_log_loss": 0.533,
+      "mean_brier": 0.177,
+      "mean_cal_slope": 0.897,
+      "worst_site_auc": 0.712
+    },
+    {
+      "tier": "full_13",
+      "model": "logreg",
+      "mean_auc": 0.802,
+      "mean_log_loss": 0.507,
+      "mean_brier": 0.166,
+      "mean_cal_slope": 0.952,
+      "worst_site_auc": 0.717
+    },
+    {
+      "tier": "full_13",
+      "model": "random_forest",
+      "mean_auc": 0.796,
+      "mean_log_loss": 0.534,
+      "mean_brier": 0.179,
+      "mean_cal_slope": 1.17,
+      "worst_site_auc": 0.713
+    },
+    {
+      "tier": "full_13",
+      "model": "xgboost",
+      "mean_auc": 0.804,
+      "mean_log_loss": 0.525,
+      "mean_brier": 0.174,
+      "mean_cal_slope": 0.989,
+      "worst_site_auc": 0.722
+    },
+    {
+      "tier": "pretest_7",
+      "model": "catboost",
+      "mean_auc": 0.776,
+      "mean_log_loss": 0.497,
+      "mean_brier": 0.161,
+      "mean_cal_slope": 0.905,
+      "worst_site_auc": 0.688
+    },
+    {
+      "tier": "pretest_7",
+      "model": "lightgbm",
+      "mean_auc": 0.78,
+      "mean_log_loss": 0.497,
+      "mean_brier": 0.161,
+      "mean_cal_slope": 0.942,
+      "worst_site_auc": 0.688
+    },
+    {
+      "tier": "pretest_7",
+      "model": "logreg",
+      "mean_auc": 0.774,
+      "mean_log_loss": 0.494,
+      "mean_brier": 0.159,
+      "mean_cal_slope": 0.876,
+      "worst_site_auc": 0.679
+    },
+    {
+      "tier": "pretest_7",
+      "model": "random_forest",
+      "mean_auc": 0.78,
+      "mean_log_loss": 0.515,
+      "mean_brier": 0.167,
+      "mean_cal_slope": 1.033,
+      "worst_site_auc": 0.689
+    },
+    {
+      "tier": "pretest_7",
+      "model": "xgboost",
+      "mean_auc": 0.777,
+      "mean_log_loss": 0.501,
+      "mean_brier": 0.163,
+      "mean_cal_slope": 0.963,
+      "worst_site_auc": 0.683
+    }
+  ],
+  "note": "Leave-one-site-out. O/E and slope per site are in study_b_loso.csv. Base rates differ 36%-94% across sites, so O/E mostly reflects prevalence shift."
+}

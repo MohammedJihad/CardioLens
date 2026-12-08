@@ -1,0 +1,127 @@
+{
+  "nhanes3": {
+    "horizon_months": 120,
+    "flow": [
+      {
+        "step": "all NHANES III adult-file participants (17+)",
+        "n": 20050
+      },
+      {
+        "step": "aged 40-79",
+        "n": 9616
+      },
+      {
+        "step": "eligible for mortality linkage",
+        "n": 9608
+      },
+      {
+        "step": "examined (follow-up from exam available)",
+        "n": 8491
+      },
+      {
+        "step": "no self-reported prior CVD (cohort-specific items, see protocol)",
+        "n": 7500
+      },
+      {
+        "step": "with >=120 months follow-up if alive",
+        "n": 7500
+      }
+    ],
+    "n": 7500,
+    "cvd_deaths": 392,
+    "other_deaths": 775,
+    "predictor_mean": {
+      "age": 56.891,
+      "sbp": 129.816,
+      "bmi": 27.876,
+      "total_chol": 217.583,
+      "hdl": 51.356,
+      "hba1c": 5.783,
+      "male": 0.468,
+      "bp_med": 0.216,
+      "smoker": 0.249,
+      "diabetes": 0.102
+    },
+    "missing_pct": {
+      "age": 0.0,
+      "sbp": 4.0,
+      "bmi": 0.3,
+      "total_chol": 4.3,
+      "hdl": 5.1,
+      "hba1c": 3.3,
+      "male": 0.0,
+      "bp_med": 0.5,
+      "smoker": 0.0,
+      "diabetes": 0.1
+    },
+    "race_ethnicity_n": {
+      "Non-Hispanic White": 3399,
+      "Non-Hispanic Black": 1978,
+      "Mexican American": 1815,
+      "Other": 308
+    }
+  },
+  "nhanes_2009_2010": {
+    "horizon_months": 108,
+    "flow": [
+      {
+        "step": "all NHANES 2009-2010 participants",
+        "n": 10537
+      },
+      {
+        "step": "aged 40-79",
+        "n": 3710
+      },
+      {
+        "step": "eligible for mortality linkage",
+        "n": 3701
+      },
+      {
+        "step": "examined (follow-up from exam available)",
+        "n": 3621
+      },
+      {
+        "step": "no self-reported prior CVD (cohort-specific items, see protocol)",
+        "n": 3150
+      },
+      {
+        "step": "with >=108 months follow-up if alive",
+        "n": 3125
+      }
+    ],
+    "n": 3125,
+    "cvd_deaths": 61,
+    "other_deaths": 245,
+    "predictor_mean": {
+      "age": 56.38,
+      "sbp": 125.986,
+      "bmi": 29.519,
+      "total_chol": 204.52,
+      "hdl": 53.916,
+      "hba1c": 5.906,
+      "male": 0.475,
+      "bp_med": 0.335,
+      "smoker": 0.2,
+      "diabetes": 0.142
+    },
+    "missing_pct": {
+      "age": 0.0,
+      "sbp": 3.9,
+      "bmi": 1.0,
+      "total_chol": 5.5,
+      "hdl": 5.5,
+      "hba1c": 4.5,
+      "male": 0.0,
+      "bp_med": 0.2,
+      "smoker": 0.0,
+      "diabetes": 0.0
+    },
+    "race_ethnicity_n": {
+      "Non-Hispanic White": 1455,
+      "Non-Hispanic Black": 592,
+      "Mexican American": 586,
+      "Other Hispanic": 336,
+      "Other/Multiracial": 156
+    }
+  }
+}

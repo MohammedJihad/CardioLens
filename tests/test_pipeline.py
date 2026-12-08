@@ -71,15 +71,52 @@ def test_kaggle_inverted_rule_flips_and_rejects_nonbinary():
 
 
 def test_schema_harmonize_remaps_uci_encodings():
-    """UCI-original cp/slope/thal translate into the canonical encoding."""
+    """UCI-original cp/slope/restecg/thal translate into the canonical encoding.
+
+    Expected values come from record-level reconciliation against the original
+    UCI file (docs/evolution/provenance.json), NOT from a "-1 shift" assumption.
+    """
     from src.schema import harmonize
-    df = pd.DataFrame({"cp": [1, 4], "slope": [1, 3], "thal": [3, 7]})
+    df = pd.DataFrame({"cp": [1, 4], "slope": [1, 3], "restecg": [0, 2], "thal": [3, 7]})
     out = harmonize(df, "uci_original")
-    assert list(out["cp"]) == [0, 3]
-    assert list(out["slope"]) == [0, 2]
-    assert list(out["thal"]) == [1, 3]
+    assert list(out["cp"]) == [3, 0]          # typical angina, asymptomatic
+    assert list(out["slope"]) == [2, 0]       # upsloping, downsloping
+    assert list(out["restecg"]) == [1, 0]     # normal, LV hypertrophy
+    assert list(out["thal"]) == [2, 3]        # normal, reversible defect
     # canonical encoding is returned untouched
     assert harmonize(df, "canonical").equals(df)
+
+
+def test_schema_mapping_matches_reconciled_provenance():
+    """Every pair in the reconciliation record must agree with UCI_TO_CANONICAL."""
+    import json
+    from src.schema import UCI_TO_CANONICAL
+    prov = json.loads((config.ROOT / "docs/evolution/provenance.json").read_text())
+    for field, pairs in prov["mappings"].items():
+        if field == "target":
+            continue
+        for pair in pairs:
+            src_val, dst_val = (s.strip() for s in pair.split("->"))
+            if src_val == "?":
+                continue  # missing in source -> Kaggle artefact code, not a real category
+            assert UCI_TO_CANONICAL[field][int(float(src_val))] == int(dst_val), (field, pair)
+
+
+def test_canonical_codes_have_expected_clinical_signature():
+    """Semantic contract: disease rate per canonical code must match its meaning.
+
+    Asymptomatic chest pain, flat/downsloping ST and reversible thallium defects
+    are the classic high-prevalence groups in this cohort; upsloping ST and a
+    normal thallium result are the low-prevalence groups. A future recoding
+    error flips these inequalities and fails here, even if the mapping table
+    itself is internally consistent.
+    """
+    df = load_processed(save=False)
+    rate = lambda f, v: df.loc[df[f] == v, config.TARGET].mean()  # noqa: E731
+    assert rate("cp", 0) > 0.6 > rate("cp", 1)          # asymptomatic >> atypical
+    assert rate("slope", 1) > 0.5 > rate("slope", 2)    # flat >> upsloping
+    assert rate("thal", 3) > 0.6 > rate("thal", 2)      # reversible >> normal
+    assert (df["restecg"] == 2).sum() < 10              # ST-T abnormality is the rare class
 
 
 def test_predict_one_schema():
@@ -289,6 +326,8 @@ def _api_client():
     pytest.importorskip("httpx")
     from fastapi.testclient import TestClient
     from api.main import app
+    from api.protection import LIMITER
+    LIMITER.reset()          # each test starts with a fresh rate-limit window
     return TestClient(app)
 
 
@@ -324,14 +363,124 @@ def test_api_predict_validation_rejects_bad_input():
     assert client.post("/predict", json=bad).status_code == 422
 
 
-def test_streamlit_app_present_with_disclaimer_language():
-    app_file = config.ROOT / "app" / "streamlit_app.py"
-    assert app_file.exists()
-    text = app_file.read_text().lower()
-    assert "model score" in text
-    assert "disclaimer" in text
-    # anti-diagnosis framing must be present (phrase kept on one source line)
-    assert "never a diagnosis" in text or "not a diagnosis" in text
+# The original Streamlit demo was removed when the Next.js site replaced it, so
+# the old "streamlit app present" test no longer described anything real. These
+# tests cover the application that actually ships: the FastAPI service and the
+# Next.js snapshot it is paired with.
+
+def test_api_ready_and_model_info_describe_frozen_model():
+    client = _api_client()
+    assert client.get("/ready").json() == {"status": "ready"}
+    info = client.get("/model-info").json()
+    assert info["model"] == "Random Forest"
+    assert info["features"] == config.FEATURES
+    assert "not a diagnosis" in info["disclaimer"].lower()
+
+
+def test_api_score_equals_predict_one_score():
+    """/predict reuses the explanation's row-0 score; it must equal predict_one exactly."""
+    from src.predict import EXAMPLE, predict_one
+    client = _api_client()
+    for rec in (EXAMPLE, {**EXAMPLE, "cp": 2, "oldpeak": 1.0, "ca": 0, "thal": 2}):
+        body = client.post("/predict", json=rec).json()
+        ref = predict_one(rec)
+        assert body["model_score"] == ref["model_score"]
+        assert body["score_band"] == ref["score_band"]
+
+
+def test_api_explanation_factors_are_well_formed():
+    from src.predict import EXAMPLE
+    body = _api_client().post("/predict", json={**EXAMPLE, "cp": 2, "oldpeak": 1.0}).json()
+    assert 0.0 <= body["model_score"] <= 1.0
+    for key, direction in (("top_positive_factors", "up"), ("top_negative_factors", "down")):
+        for f in body[key]:
+            assert f["direction"] == direction
+            assert 0.0 <= f["magnitude"] <= 1.0
+            assert f["feature"] in config.FEATURE_LABELS.values()
+
+
+def test_api_rejects_unknown_fields_and_does_not_echo_inputs():
+    from src.predict import EXAMPLE
+    client = _api_client()
+    r = client.post("/predict", json={**EXAMPLE, "name": "Jane Doe"})
+    assert r.status_code == 422
+    assert "Jane Doe" not in r.text          # submitted values are never reflected back
+    r = client.post("/predict", json={**EXAMPLE, "age": 999})
+    assert r.status_code == 422 and "999" not in r.text
+
+
+def test_api_rate_limits_predict_per_client():
+    from api.protection import RATE_LIMIT_PER_MINUTE
+    from src.predict import EXAMPLE
+    client = _api_client()
+    codes = [client.post("/predict", json=EXAMPLE).status_code
+             for _ in range(RATE_LIMIT_PER_MINUTE + 1)]
+    assert codes[:-1] == [200] * RATE_LIMIT_PER_MINUTE
+    assert codes[-1] == 429
+    limited = client.post("/predict", json=EXAMPLE)
+    assert int(limited.headers["retry-after"]) >= 1
+    assert client.get("/health").status_code == 200   # other routes stay available
+
+
+def test_api_rejects_oversized_body_and_sets_security_headers():
+    from api.protection import MAX_BODY_BYTES
+    client = _api_client()
+    big = '{"age": 50, "pad": "' + "x" * (MAX_BODY_BYTES + 10) + '"}'
+    r = client.post("/predict", content=big, headers={"content-type": "application/json"})
+    assert r.status_code == 413
+    h = client.get("/health").headers
+    assert h["x-content-type-options"] == "nosniff"
+    assert h["cache-control"] == "no-store"
+
+
+def test_api_cors_allows_only_configured_origin():
+    from api.main import FRONTEND_ORIGIN
+    client = _api_client()
+    pre = {"Access-Control-Request-Method": "POST"}
+    ok = client.options("/predict", headers={"Origin": FRONTEND_ORIGIN, **pre})
+    assert ok.headers.get("access-control-allow-origin") == FRONTEND_ORIGIN
+    bad = client.options("/predict", headers={"Origin": "https://evil.example", **pre})
+    assert "access-control-allow-origin" not in bad.headers
+
+
+def test_rate_limiter_window_and_bounded_memory():
+    from api.protection import SlidingWindowLimiter
+    now = [0.0]
+    lim = SlidingWindowLimiter(limit=2, window=60, max_keys=3, clock=lambda: now[0])
+    assert lim.check("a") == 0 and lim.check("a") == 0 and lim.check("a") > 0
+    now[0] = 61.0
+    assert lim.check("a") == 0                       # window slid
+    for k in "bcdef":
+        lim.check(k)
+    assert len(lim._hits) == 3                        # table never exceeds max_keys
+
+
+def test_site_snapshot_matches_current_reports():
+    """The website shows exactly the external numbers in reports/ (no drift)."""
+    import csv
+    import json
+    snap = json.loads((config.ROOT / "web-data/reports-summary.json").read_text(encoding="utf-8"))
+    front = json.loads((config.ROOT / "frontend/src/data/reports-summary.json").read_text(encoding="utf-8"))
+    assert snap == front
+    key = {"Hungarian": "hungarian", "VA Long Beach": "va", "Switzerland": "switzerland"}
+    with open(config.REPORTS_DIR / "external_validation_metrics.csv", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            cohort = snap["external"][key[row["cohort"]]]
+            assert cohort["roc_auc"] == round(float(row["roc_auc"]), 3)
+            assert cohort["brier"] == round(float(row["brier"]), 3)
+
+
+def test_try_form_labels_match_schema_meanings():
+    """Every coded option shown on /try says what the model's code actually means."""
+    import re
+    from src.schema import CANONICAL_MEANING
+    ts = (config.ROOT / "frontend/src/components/try/field-config.ts").read_text(encoding="utf-8")
+    for field, meanings in CANONICAL_MEANING.items():
+        block = ts[ts.index(f'name: "{field}"'):]
+        block = block[:block.index("],")]
+        shown = dict((int(v), lab.strip()) for v, lab in
+                     re.findall(r'value: (\d+), label: "\d+ — ([^"]+)"', block))
+        assert shown == meanings, field
 
 
 # --------------------------------------------------------------------------- #
@@ -406,3 +555,18 @@ def test_docs_have_no_stale_no_external_validation_claim():
         if not p.exists():
             continue
         assert "no external validation" not in p.read_text().lower()
+
+
+def test_inference_path_never_writes_to_disk(monkeypatch):
+    """The live /predict path (score + explanation) must be read-only."""
+    import src.patient_report as pr
+    from src.predict import EXAMPLE, predict_one
+    pr._baseline.cache_clear()
+
+    def _refuse(*_a, **_k):
+        raise AssertionError("inference attempted to write a file")
+
+    monkeypatch.setattr(pd.DataFrame, "to_csv", _refuse)
+    assert 0.0 <= predict_one(EXAMPLE)["model_score"] <= 1.0
+    out = pr.explain_prediction(EXAMPLE)
+    assert 0.0 <= out["model_score"] <= 1.0

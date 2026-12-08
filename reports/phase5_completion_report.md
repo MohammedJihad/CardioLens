@@ -1,5 +1,7 @@
 # Phase 5 — Completion Report: External Validation
 
+> **Historical record — superseded in part (December 2026).** The external-validation numbers below were produced with an incorrect category-code translation. They are kept unchanged as a record of what was reported at the time. Current results: `reports/external_validation_report.md`; details: `docs/evolution/CORRECTION_2026-12.md`.
+
 _Educational and research use only. Outputs are **model scores**, not diagnoses;
 not a medical device; no clinical validation._
 

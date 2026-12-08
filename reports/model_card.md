@@ -112,21 +112,24 @@ Differences are mostly within noise given subgroup sizes and base-rate gaps. See
 
 ## External validation (Phase 5)
 The deployed model, trained only on Cleveland, was applied unchanged to three
-independent UCI cohorts (loaded from the original processed files, encodings
-harmonised). Result — **discrimination partially transfers, calibration does not**:
+UCI cohorts from the same multi-centre study (loaded from the original processed
+files, category codes translated into the training encoding). Result — **ranking
+partly transfers, probabilities do not**:
 
-| cohort | n | disease rate | ROC-AUC | Brier |
-|---|---|---|---|---|
-| Cleveland (internal test) | 61 | 0.46 | 0.892 | 0.137 |
-| Hungarian | 294 | 0.36 | 0.857 | 0.178 |
-| VA Long Beach | 200 | 0.75 | 0.672 | 0.339 |
-| Switzerland | 123 | 0.94 | 0.810 | 0.337 |
+> **Correction (December 2026).** The first external validation translated the external cohorts' category codes (`cp`, `slope`, `restecg`, `thal`) into the training encoding incorrectly, and the /try form showed the same wrong labels. Both were fixed and the external results were regenerated with the same frozen model. Superseded outputs: `reports/superseded/2026-12_external_encoding_bug/`. Details: `docs/evolution/CORRECTION_2026-12.md`.
 
-ROC-AUC drops on every cohort (VA worst) and Brier worsens sharply everywhere,
-because the model's top features `ca`/`thal` are missing in 83–99% of external
-rows (imputed with Cleveland's mode) and the base rates differ widely. **Honest
-conclusion: the model would need external recalibration/retraining before any use
-elsewhere.** See `reports/external_validation_report.md`.
+| cohort | n | disease rate | mean score | ROC-AUC | Brier |
+|---|---|---|---|---|---|
+| Cleveland (internal test) | 61 | 0.46 | — | 0.892 | 0.137 |
+| Hungarian | 294 | 0.36 | 0.28 | 0.874 | 0.150 |
+| VA Long Beach | 200 | 0.74 | 0.44 | 0.723 | 0.274 |
+| Switzerland | 123 | 0.94 | 0.50 | 0.739 | 0.290 |
+
+ROC-AUC is lower on every cohort and the mean score misses each cohort's observed
+rate. Base rates, heavy missingness of `ca`/`thal` (imputed with Cleveland's mode)
+and population differences are confounded. **Honest conclusion: the model would
+need local recalibration/retraining before any use elsewhere.** See
+`reports/external_validation_report.md`.
 
 ## Not intended uses
 Not for diagnosis, screening of real patients, triage, clinical decisions, or any
@@ -134,8 +137,11 @@ individual health use. Not a medical device. Not prospectively or clinically
 validated. The external validation here is retrospective and educational only.
 
 ## Version history
-- **v0.4 (Phase 5):** external validation on UCI Hungarian/VA/Switzerland cohorts —
-  discrimination partially transfers, calibration does not; documented honestly.
+- **v0.5 (December 2026):** corrected the external category-code translation
+  (`cp`, `slope`, `restecg`, `thal`) and the /try labels; external results
+  regenerated with the same frozen model; superseded outputs archived.
+- **v0.4 (Phase 5):** external validation on UCI Hungarian/VA/Switzerland cohorts
+  (category translation later found to be wrong — see v0.5).
 - **v0.3 (Phase 3):** data card, exploratory subgroup analysis, clinical-reporting
   checklist; model card expanded with version history and not-intended uses.
 - **v0.2 (Phase 1–2):** leakage-free threshold selection, bootstrap CIs, nested CV,

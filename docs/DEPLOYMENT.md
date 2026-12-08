@@ -3,7 +3,58 @@
 This guide takes the repository from your machine to a **live, public demo** that
 anyone can try — without changing any of the frozen science.
 
-CardioLens has two deployable pieces:
+## CardioLens 2.0 at a glance (December 2026)
+
+| Piece | What it is | Where it goes | Cost |
+|---|---|---|---|
+| **Website (2.0 + legacy pages)** | Next.js, every route statically pre-rendered; the 2.0 model runs in the visitor's browser | **Vercel** project `cardiolens`, Git-connected, Root Directory `frontend` | Free (Hobby) |
+| **Legacy 1.x API** | FastAPI service used only by `/legacy/try` | **Render** (`render.yaml`) | Free tier |
+
+Why this architecture:
+- **Performance and cost.** 2.0 needs no server: pages are static HTML/JS on
+  Vercel's CDN, and the logistic regression runs client-side from exported
+  coefficients (~23 kB).
+- **Stability.** If the free Render API is asleep, only the legacy demo waits;
+  every 2.0 page is unaffected.
+- **Security and privacy.** No backend receives 2.0 inputs, and there is no
+  database or analytics. Security headers are set in `frontend/next.config.mjs`
+  and in the API middleware.
+- **Maintenance.** Pushing to `main` deploys production automatically, and pull
+  requests get preview deployments. CI (`.github/workflows/ci.yml`) runs the
+  Python and website gates on every PR.
+
+### Current hosting: GitHub Pages (December 2026)
+
+The Vercel account behind `cardiolens-psi.vercel.app` was blocked, returning
+`402 DEPLOYMENT_DISABLED` for every deployment. Unblocking it is an owner-only
+billing/account action, so the live site moved to **GitHub Pages**, which is free
+for public repositories.
+
+- **Workflow.** `.github/workflows/pages.yml` runs on every push to `main`. It
+  runs `npm run verify`, builds a static export (`STATIC_EXPORT=1`,
+  `BASE_PATH=/CardioLens`) and deploys `frontend/out`.
+- **URL.** https://mohammedjihad.github.io/CardioLens/
+- **What a static host cannot do.** Server redirects and response headers don't
+  apply, so old 1.x URLs show the 404 page, which links to `/legacy`. Everything
+  else is identical.
+- **Legacy demo (CORS).** For `/legacy/try` to reach the API from Pages, set the
+  API env var `FRONTEND_ORIGIN` on Render to a comma-separated list
+  (`https://mohammedjihad.github.io,https://cardiolens-psi.vercel.app`). The API
+  accepts several origins since 2.0.
+- **Switching back to Vercel.** Once the account is restored, no code change is
+  needed: the Vercel project still builds `frontend/` with redirects and headers.
+
+Release checklist:
+1. `cd frontend && npm run verify` passes.
+2. `python quality/verify_frozen.py` and `pytest` pass.
+3. Merge to `main`; Vercel builds `frontend/`.
+4. Smoke-test `/`, `/explorer`, `/lab/*`, `/legacy/try` and one old URL (for
+   example `/try`), which should redirect to `/legacy/try`.
+
+Old 1.x URLs (`/try`, `/results`, `/external`, `/thresholds`, `/transparency`,
+`/evidence`) permanently redirect to `/legacy/...`.
+
+The sections below describe the original 1.x setup (still valid for the API).
 
 | Piece | What it is | Where it goes | Cost |
 |---|---|---|---|
@@ -158,3 +209,24 @@ and expose `$PORT` the same way.
 - Deploying changes **none** of the frozen science (`src/ models/ reports/ data/ notebooks/ tests/`); the model artifact is unchanged.
 
 *CardioLens is an educational ML demo on historical public research data — not medical advice.*
+
+## API protection settings (added December 2026)
+
+The API ships with built-in, dependency-free protection (`api/protection.py`):
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `RATE_LIMIT_PER_MINUTE` | `30` | `POST /predict` requests allowed per client address per 60 s (then HTTP 429 + `Retry-After`) |
+| `MAX_BODY_BYTES` | `4096` | Larger request bodies get HTTP 413 (a real request is under 300 bytes) |
+
+- The start commands in `render.yaml` and the `Dockerfile` pass `--proxy-headers
+  --forwarded-allow-ips='*'` so the limiter sees the real caller behind the host's
+  proxy. Only use that flag where the API is reachable **only** through the
+  host's proxy (true on Render, Fly, Railway, HF Spaces).
+- Limits are per process: with several workers/instances each keeps its own
+  table. This is abuse protection for a free demo, not DDoS defence.
+- Request bodies are never stored or logged; 422 responses do not echo inputs.
+- `GET /ready` returns 503 until the model loads and scores a reference record —
+  point the host's health check at `/ready` if it supports readiness probes.
+- Measured locally (`python quality/load_test.py`): see
+  `quality/load_test_results.json`.

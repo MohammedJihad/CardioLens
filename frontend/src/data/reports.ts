@@ -40,6 +40,8 @@ export interface ExternalCohort {
   label: string;
   n: number;
   disease_rate: number;
+  /** Average model score on the cohort (calibration-in-the-large). */
+  mean_score: number;
   roc_auc: number;
   roc_auc_ci: [number, number];
   pr_auc: number;

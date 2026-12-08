@@ -6,8 +6,8 @@ services:
     name: cardiolens-api
     runtime: python
     plan: free            # free tier sleeps after ~15 min idle (the /try page has a "waking up" state)
-    buildCommand: "pip install -r api/requirements.txt && python -m src.data"
-    startCommand: "uvicorn api.main:app --host 0.0.0.0 --port $PORT"
+    buildCommand: "pip install -r api/requirements.txt"
+    startCommand: "uvicorn api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'"
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION

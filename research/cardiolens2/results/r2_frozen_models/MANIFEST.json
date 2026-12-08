@@ -1,0 +1,154 @@
+{
+  "fitted_on": {
+    "all_1999_2008": {
+      "n": 11937,
+      "events": 371
+    },
+    "development_1999_2004": {
+      "n": 6774,
+      "events": 222
+    }
+  },
+  "models": {
+    "logreg__tier0_office__all.joblib": {
+      "model": "logreg",
+      "tier": "tier0_office",
+      "fitted_on": "all",
+      "params": {
+        "clf__C": 10
+      },
+      "sha256": "0d2f50954b9437e4c48c4f416309b31f447776f5c5d6c69a11a788b41f9ba3dd"
+    },
+    "spline_logreg__tier0_office__all.joblib": {
+      "model": "spline_logreg",
+      "tier": "tier0_office",
+      "fitted_on": "all",
+      "params": {
+        "clf__C": 0.1
+      },
+      "sha256": "4fd7e0c916947908d3978420aa2b98ce247aa88e60154b15834d99e8f42bc90d"
+    },
+    "random_forest__tier0_office__all.joblib": {
+      "model": "random_forest",
+      "tier": "tier0_office",
+      "fitted_on": "all",
+      "params": {
+        "clf__max_features": "sqrt",
+        "clf__min_samples_leaf": 20
+      },
+      "sha256": "4bfab486b7c6522a5916fb101f39eff9a1fa05d927aa6f6218d0e3fec1f6fe9f"
+    },
+    "xgboost__tier0_office__all.joblib": {
+      "model": "xgboost",
+      "tier": "tier0_office",
+      "fitted_on": "all",
+      "params": {
+        "clf__learning_rate": 0.03,
+        "clf__max_depth": 2,
+        "clf__n_estimators": 200
+      },
+      "sha256": "e6be32c22a6656ec1a2242b7d0a11305bdba51d63b825ad97be06812a9511008"
+    },
+    "lightgbm__tier0_office__all.joblib": {
+      "model": "lightgbm",
+      "tier": "tier0_office",
+      "fitted_on": "all",
+      "params": {
+        "clf__learning_rate": 0.03,
+        "clf__n_estimators": 200,
+        "clf__num_leaves": 4
+      },
+      "sha256": "6b6259a75f4cac7650d5c8724ca3a66b4401e3992bcf88b7133b35bb6cb44ec4"
+    },
+    "catboost__tier0_office__all.joblib": {
+      "model": "catboost",
+      "tier": "tier0_office",
+      "fitted_on": "all",
+      "params": {
+        "clf__depth": 3,
+        "clf__iterations": 300,
+        "clf__learning_rate": 0.03
+      },
+      "sha256": "ff4b568640bbdbfc3526f425234f6596a2ee241bd6e9f6a3fe4fee82e804718c"
+    },
+    "logreg__tier1_labs__all.joblib": {
+      "model": "logreg",
+      "tier": "tier1_labs",
+      "fitted_on": "all",
+      "params": {
+        "clf__C": 1
+      },
+      "sha256": "58e80e86d5d446c79a5592754856bcf2dee943a34ad4ca3971a6b6326fa9c5bf"
+    },
+    "spline_logreg__tier1_labs__all.joblib": {
+      "model": "spline_logreg",
+      "tier": "tier1_labs",
+      "fitted_on": "all",
+      "params": {
+        "clf__C": 0.1
+      },
+      "sha256": "529bae7c4ba92e4f8bfd47fb7ca211c819a111e860b93b2ee16e5bbb0a745d36"
+    },
+    "random_forest__tier1_labs__all.joblib": {
+      "model": "random_forest",
+      "tier": "tier1_labs",
+      "fitted_on": "all",
+      "params": {
+        "clf__max_features": "sqrt",
+        "clf__min_samples_leaf": 20
+      },
+      "sha256": "d06e9b86e87724ae12d1fe51fea0ed22a8395a5fbdbfdad8f4a39665d8153d4c"
+    },
+    "xgboost__tier1_labs__all.joblib": {
+      "model": "xgboost",
+      "tier": "tier1_labs",
+      "fitted_on": "all",
+      "params": {
+        "clf__learning_rate": 0.03,
+        "clf__max_depth": 2,
+        "clf__n_estimators": 200
+      },
+      "sha256": "25861b4b31237502c7ad0566495aa467795bb3526d123272f6ec8b97908f261c"
+    },
+    "lightgbm__tier1_labs__all.joblib": {
+      "model": "lightgbm",
+      "tier": "tier1_labs",
+      "fitted_on": "all",
+      "params": {
+        "clf__learning_rate": 0.03,
+        "clf__n_estimators": 200,
+        "clf__num_leaves": 4
+      },
+      "sha256": "4f14ccada360e9f1a9c1aa145470cc0fd8cb99216cb6abc05d6eb645e754873f"
+    },
+    "catboost__tier1_labs__all.joblib": {
+      "model": "catboost",
+      "tier": "tier1_labs",
+      "fitted_on": "all",
+      "params": {
+        "clf__depth": 3,
+        "clf__iterations": 300,
+        "clf__learning_rate": 0.03
+      },
+      "sha256": "dd10ed067a32ad97cf3b77493faea583a3612477fbb3c2c49c11f35578fbd73d"
+    },
+    "logreg__tier0_office__devonly.joblib": {
+      "model": "logreg",
+      "tier": "tier0_office",
+      "fitted_on": "devonly",
+      "params": {
+        "clf__C": 10
+      },
+      "sha256": "fc2d334b6cb3132c5c275ea55808655681216016b21dd20a50d2bd3204834cd0"
+    },
+    "logreg__tier1_labs__devonly.joblib": {
+      "model": "logreg",
+      "tier": "tier1_labs",
+      "fitted_on": "devonly",
+      "params": {
+        "clf__C": 1
+      },
+      "sha256": "c8cee223bff0afc48373da5bd49ae410b26630e88aeac5f18c701199f3503745"
+    }
+  }
+}

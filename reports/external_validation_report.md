@@ -1,45 +1,53 @@
-# External Validation (Phase 5)
+# External Validation (Phase 5, corrected 2026-12)
 
 _Educational and research use only. Outputs are **model scores**, not diagnoses; this is not a medical device and has had no clinical validation._
 
+> **Correction notice.** The first version of this analysis translated the
+> external cohorts' categorical codes (`cp`, `slope`, `thal`, `restecg`) into the
+> training encoding incorrectly. The mapping was fixed in `src/schema.py` after
+> record-level reconciliation with the original UCI file, and these results were
+> regenerated with the **same frozen model**. The superseded outputs are kept in
+> `reports/superseded/2026-12_external_encoding_bug/` for transparency. See
+> `docs/evolution/CORRECTION_2026-12.md`.
+
 The **deployed** calibrated model (Random Forest), trained only on Cleveland, is applied
-unchanged to three independent UCI cohorts. Missing values are imputed by the
-model's own pipeline using Cleveland statistics (i.e. true deployment behaviour).
-Operating threshold = **0.2** (selected earlier on Cleveland training out-of-fold).
+unchanged to three further UCI cohorts collected in the same 1980s multi-centre
+study (Detrano et al., 1989) — external sites, but not an independent study.
+Missing values are imputed by the model's own pipeline using Cleveland statistics
+(i.e. true deployment behaviour). Operating threshold = **0.2** (selected earlier
+on Cleveland training out-of-fold).
 
-Internal Cleveland test ROC-AUC for reference: **0.892**.
+Internal Cleveland test ROC-AUC for reference: **0.892** (Brier 0.137).
 
-| cohort        |   n |   disease_rate |   ca_missing_% |   thal_missing_% |   roc_auc | roc_auc_ci     |   pr_auc |   brier |   sensitivity@0.2 |   specificity@0.2 |
-|:--------------|----:|---------------:|---------------:|-----------------:|----------:|:---------------|---------:|--------:|------------------:|------------------:|
-| Hungarian     | 294 |          0.361 |             99 |               90 |     0.857 | [0.81, 0.902]  |    0.753 |   0.178 |             0.887 |             0.638 |
-| VA Long Beach | 200 |          0.745 |             99 |               83 |     0.672 | [0.581, 0.754] |    0.83  |   0.339 |             0.866 |             0.314 |
-| Switzerland   | 123 |          0.935 |             96 |               42 |     0.81  | [0.623, 0.962] |    0.981 |   0.337 |             0.974 |             0.375 |
+| cohort        |   n |   disease_rate |   mean_score |   ca_missing_% |   thal_missing_% |   roc_auc | roc_auc_ci     |   pr_auc |   brier |   sensitivity@0.2 |   specificity@0.2 |
+|:--------------|----:|---------------:|-------------:|---------------:|-----------------:|----------:|:---------------|---------:|--------:|------------------:|------------------:|
+| Hungarian     | 294 |          0.361 |        0.28  |             99 |               90 |     0.874 | [0.829, 0.916] |    0.808 |   0.15  |             0.906 |             0.596 |
+| VA Long Beach | 200 |          0.745 |        0.437 |             99 |               83 |     0.723 | [0.643, 0.798] |    0.859 |   0.274 |             0.919 |             0.294 |
+| Switzerland   | 123 |          0.935 |        0.501 |             96 |               42 |     0.739 | [0.588, 0.907] |    0.978 |   0.29  |             0.904 |             0.375 |
+
+`mean_score` is calibration-in-the-large: if the model were calibrated for a
+cohort, its average score would be close to that cohort's observed rate.
 
 ## What this shows
-- **Discrimination partially transfers, but calibration does not.** ROC-AUC falls
-  from the internal 0.892 to **0.857 (Hungarian)**, **0.810 (Switzerland)**
-  and **0.672 (VA)** — every cohort is lower, and VA drops the most. Yet Brier
-  scores worsen sharply on all three (0.178–0.339 vs 0.137
-  internally): probabilities calibrated on Cleveland do **not** match external base
-  rates.
-- The model keeps *some* ranking ability from the always-recorded features (age,
-  cp, oldpeak, thalach, exang), so discrimination does not collapse to chance — but
-  its two most important features, `ca` and `thal`, are **missing in 83–99%** of
-  external rows and get imputed with Cleveland's mode, depriving the model of its
-  top signal (see `figures/external_missingness.png`).
-- **Base rates differ sharply** (Cleveland ~46% vs Hungarian ~36%, VA ~75%,
-  Switzerland ~94%), which drives the miscalibration the Brier scores capture.
-  Switzerland is an extreme, low-`n`, ~94%-disease cohort with cholesterol recorded
-  as 0 (missing) — read it with great caution.
+- **Ranking ability partly transfers.** External ROC-AUC: **0.874 (Hungarian)**, **0.723 (VA Long Beach)**, **0.739 (Switzerland)**, versus
+  0.892 internally. It does not collapse to chance, but every cohort is lower
+  and the intervals are wide.
+- **Probabilities do not transfer.** Brier scores are 0.150–0.290 externally vs
+  0.137 internally, and the average score misses each cohort's base rate
+  (Hungarian: mean score 0.28 vs observed 0.36; VA Long Beach: mean score 0.44 vs observed 0.74; Switzerland: mean score 0.50 vs observed 0.94). Part of the Brier gap is mechanical — Brier depends on prevalence —
+  but the calibration-in-the-large gap is a direct miscalibration signal.
+- **Three causes are confounded and this analysis cannot separate them:**
+  very different base rates; heavy missingness of the model's strongest inputs
+  (`ca` missing 96–99%, `thal` missing 42–90%, imputed with Cleveland's
+  mode); and different patient populations and acquisition protocols.
+  Switzerland is small and almost entirely positive — read it with great caution.
 
 ## Honest conclusion
-External validation behaves exactly as good practice predicts: a single small,
-historical, single-centre model **partly** preserves discrimination but loses
-calibration on new populations and acquisition protocols. Deploying it elsewhere
-would require, at minimum, **external recalibration or retraining** on
-representative local data using features that are actually recorded there. This is
-the expected and scientifically valuable outcome of external validation — a
-limitation surfaced honestly, not a failure to hide.
+A single small, historical, single-centre model partly preserves ranking but not
+probability calibration on new sites. Using it elsewhere would require, at
+minimum, **local recalibration or retraining** on representative data using
+features that are actually recorded there. This is a retrospective, educational
+analysis — not a clinical validation.
 
 → `figures/external_auc_comparison.png`, `external_roc_curves.png`,
 `external_missingness.png`.

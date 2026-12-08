@@ -1,4 +1,7 @@
 # CardioLens — Educational ML Demo
+
+> **Corrected December 2026.** External-validation values in this dossier (Sections 1, 7, 8) were regenerated after a category-encoding fix, with the same frozen model. The original June 2026 PDF and charts are archived in `docs/final-dossier/superseded/2026-06_original/`; details in `docs/evolution/CORRECTION_2026-12.md`.
+
 ### A Responsible Machine-Learning Case Study on Historical Heart-Disease Research Data
 
 > **Not medical advice.** Every figure is a *model score on historical public research data* — not a medical verdict and not a clinical tool. Generated June 2026. Companion to `CardioLens_Project_Dossier.pdf` (the premium, fully-designed version).
@@ -25,7 +28,7 @@ The project has two halves. A reproducible ML study on the UCI Cleveland dataset
 
 | Internal ROC-AUC | External cohorts | Calibration (Brier) |
 |---|---|---|
-| **0.892** (held-out, n=61) | **3** (never trained on) | **0.137** internal → up to 0.339 external |
+| **0.892** (held-out, n=61) | **3** (never trained on) | **0.137** internal → up to 0.290 external |
 
 - **Problem it demonstrates** — a model can *rank* cases well yet be *poorly calibrated*; that gap widens on unseen data.
 - **Why educational only** — small (61 held-out), single-centre, decades-old data; no prospective or clinical validation.
@@ -100,16 +103,16 @@ The deployed model, trained only on Cleveland, was applied unchanged to three in
 | Cohort | n | Disease rate | ROC-AUC | Brier | ca missing | thal missing |
 |---|---:|---:|---:|---:|---:|---:|
 | Cleveland (internal) | 61 | 0.46 | 0.892 | 0.137 | — | — |
-| Hungarian | 294 | 0.36 | 0.857 | 0.178 | 99% | 90% |
-| VA Long Beach | 200 | 0.74 | 0.672 | 0.339 | 99% | 83% |
-| Switzerland | 123 | 0.94 | 0.810 | 0.337 | 96% | 42% |
+| Hungarian | 294 | 0.36 | 0.874 | 0.150 | 99% | 90% |
+| VA Long Beach | 200 | 0.74 | 0.723 | 0.274 | 99% | 83% |
+| Switzerland | 123 | 0.94 | 0.739 | 0.290 | 96% | 42% |
 
 ![Missingness](assets/chart_missingness.png)
 *Figure 4 — The model's strongest features are barely recorded externally: ca 96–99% missing, thal 42–90% missing.*
 
-- Ranking partly survives (Hungarian 0.857 ≈ internal).
-- **VA Long Beach is weakest** (0.672) — its disease rate (0.74) and population differ most, and its strong features are almost entirely missing.
-- Calibration breaks everywhere (Brier 0.137 internal → 0.178–0.339 external).
+- Ranking partly survives (Hungarian 0.874 ≈ internal).
+- **VA Long Beach is weakest** (0.723) — its disease rate (0.74) and population differ most, and its strong features are almost entirely missing.
+- Calibration breaks everywhere (Brier 0.137 internal → 0.150–0.290 external).
 - Root cause — ca/thal imputed with Cleveland's mode; base rates differ widely.
 
 > **Honest conclusion.** The model would need external recalibration/retraining before any use elsewhere.

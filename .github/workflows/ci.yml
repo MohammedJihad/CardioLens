@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python · frozen science, API and pipeline tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        # scikit-learn is pinned to the version that serialised models/best_model.joblib.
+        run: pip install -r requirements.txt "scikit-learn==1.8.0"
+      - name: Frozen-file guard (models, data, reports unchanged)
+        run: python quality/verify_frozen.py
+      - name: pytest
+        env:
+          PYTHONUTF8: "1"
+        run: pytest -q -p no:warnings
+
+  frontend:
+    name: Website · typecheck, lint, parity, build, built-site checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run verify

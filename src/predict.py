@@ -5,13 +5,17 @@ one patient dictionary. Used by the tests and the Streamlit demo.
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import joblib
 import pandas as pd
 
 from . import config
 
 
+@lru_cache(maxsize=1)
 def load_model():
+    """Load the frozen model bundle once per process (read-only; never mutated)."""
     if not config.MODEL_PATH.exists():
         raise FileNotFoundError(
             f"No trained model at {config.MODEL_PATH}. Run `python -m src.train` first."

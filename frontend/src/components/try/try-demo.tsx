@@ -52,7 +52,14 @@ export function TryDemo() {
   const [errorKind, setErrorKind] = React.useState<PredictErrorKind | null>(null);
   const [showSummary, setShowSummary] = React.useState(false);
 
+  const requestId = React.useRef(0);
+  React.useEffect(() => () => { requestId.current += 1; }, []);
+
   function handleChange(name: string, value: string) {
+    requestId.current += 1;
+    setResult(null);
+    setStatus("idle");
+    setErrorKind(null);
     setValues((v) => ({ ...v, [name]: value }));
     // Live-clear a field's error once it becomes valid.
     setErrors((prev) => {
@@ -69,10 +76,12 @@ export function TryDemo() {
   }
 
   async function score(record: PatientRecord) {
+    const id = ++requestId.current;
     setStatus("loading");
     setResult(null);
     setErrorKind(null);
     const res = await predict(record);
+    if (id !== requestId.current) return;
     if (res.ok) {
       setResult(res.data);
       setStatus("success");
@@ -109,6 +118,7 @@ export function TryDemo() {
   }
 
   function handleReset() {
+    requestId.current += 1;
     setValues({});
     setErrors({});
     setShowSummary(false);

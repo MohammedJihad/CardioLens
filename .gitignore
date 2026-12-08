@@ -26,3 +26,6 @@ frontend/.env.local
 Thumbs.db
 *.log
 docs/final-dossier/*.html     # the PDF + MD are the shipped dossier; HTML is intermediate
+
+# local editor/agent config
+.claude/

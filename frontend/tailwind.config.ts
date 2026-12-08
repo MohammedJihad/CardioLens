@@ -33,6 +33,8 @@ const config: Config = {
         },
         focus: "var(--focus-ring)",
         danger: "var(--danger-text)",
+        drift: "var(--c-amber)",
+        coral: "var(--c-coral)",
         gauge: {
           low: "var(--gauge-low)",
           mid: "var(--gauge-mid)",
@@ -84,6 +86,7 @@ const config: Config = {
       },
       maxWidth: {
         container: "72rem",
+        wide: "84rem",
         measure: "68ch",
       },
       borderRadius: {

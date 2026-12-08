@@ -83,7 +83,7 @@
    **Headline** `Then we tried to break it.`
    **Intro** `We ran the same frozen model on cohorts it had never seen. Its
    ability to rank cases partly survived; its calibrated probabilities did not.`
-   **Caveat** `Discrimination partially transfers; calibration does not.`
+   **Caveat** `Ranking partly transfers; probabilities do not.`
 
 - **Closing CTA block headline:** `Run one pattern through the lens.`
 - **Closing CTA sub:** `A single input pattern, scored live and explained. Nothing
@@ -202,8 +202,8 @@
 6. **Eyebrow** `WHY — MISSING FEATURES` · **Line** `Two of the model's strongest
    inputs were {{external.missing_range}} missing in these cohorts.` · caveat
    `The model leaned on signals the new data barely had.`
-- **Story conclusion (pinned end card):** `Discrimination partially transfers.
-  Calibration does not. That gap is the most important thing on this whole site.`
+- **Story conclusion (pinned end card):** `Ranking partly transfers.
+  Probabilities do not. That gap is the most important thing on this whole site.`
 - Caveat: `Retrospective educational validation on historical public research data.`
 
 ---
