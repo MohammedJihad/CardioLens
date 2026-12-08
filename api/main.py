@@ -15,6 +15,7 @@ Interactive docs:  http://127.0.0.1:8000/docs
 from __future__ import annotations
 
 import os
+from urllib.parse import urlsplit
 import sys
 from pathlib import Path
 
@@ -62,7 +63,13 @@ app = FastAPI(
 # Override in deployment with the FRONTEND_ORIGIN env var; several origins may be
 # given comma-separated (e.g. the Vercel and GitHub Pages hosts of the same site).
 FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:3000")
-FRONTEND_ORIGINS = [o.strip().rstrip("/") for o in FRONTEND_ORIGIN.split(",") if o.strip()]
+def _origin(entry: str) -> str:
+    """Reduce 'https://host/some/path/' to the browser Origin form 'https://host'."""
+    parts = urlsplit(entry.strip())
+    return f"{parts.scheme}://{parts.netloc}" if parts.scheme and parts.netloc else entry.strip().rstrip("/")
+
+
+FRONTEND_ORIGINS = [_origin(o) for o in FRONTEND_ORIGIN.split(",") if o.strip()]
 # Added first so it sits INSIDE CORS: a 429/413 still carries CORS headers and the
 # browser can show the real reason instead of a generic network error.
 app.add_middleware(ProtectionMiddleware)
