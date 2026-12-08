@@ -6,6 +6,11 @@ import type { ApiFactor } from "@/lib/api";
  * are teal, but color is never the only signal: each row carries an arrow and
  * an explicit "pushed the score up/down" label, plus the mono magnitude.
  */
+// The frozen 1.x API (src/config.py) still labels `thal` "Thalassemia result"; the
+// variable is the thallium stress-test result (see the December 2026 correction).
+// Relabel at display time only — the frozen Python code is not modified.
+const DISPLAY_LABEL: Record<string, string> = { "Thalassemia result": "Thallium test result" };
+
 function Row({ factor, max }: { factor: ApiFactor; max: number }) {
   const up = factor.direction === "up";
   const width = max > 0 ? Math.max(4, (factor.magnitude / max) * 100) : 0;
@@ -13,7 +18,7 @@ function Row({ factor, max }: { factor: ApiFactor; max: number }) {
   return (
     <li className="grid grid-cols-[1fr_auto] items-center gap-x-s4 gap-y-s1 py-s2">
       <span className="text-sm text-ink">
-        {factor.feature} — {phrase}
+        {DISPLAY_LABEL[factor.feature] ?? factor.feature} — {phrase}
       </span>
       <span className="font-mono text-2xs tabular-nums text-muted">
         <span aria-hidden="true" className="mr-s1">
