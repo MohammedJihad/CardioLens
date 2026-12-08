@@ -24,9 +24,10 @@ interface Cell {
 
 function cellStyle(count: number, max: number): React.CSSProperties {
   const t = max > 0 ? count / max : 0;
-  // 14% → 92% navy mixed into the surface: adapts to light/dark via the vars.
-  const mix = Math.round(14 + t * 78);
-  const onDark = t >= 0.6;
+  // Two contrast-safe bands (WCAG AA for small text in both themes): light cells
+  // 14–54% navy with body text, dark cells 76–92% navy with on-primary text.
+  const onDark = t >= 0.5;
+  const mix = Math.round(onDark ? 76 + (t - 0.5) * 32 : 14 + t * 80);
   return {
     backgroundColor: `color-mix(in srgb, var(--primary) ${mix}%, var(--bg-surface))`,
     color: onDark ? "var(--text-onprimary)" : "var(--text)",
@@ -42,10 +43,10 @@ function CountCell({ cell, max }: { cell: Cell; max: number }) {
       <span className="block font-mono text-3xl leading-none tabular-nums">
         {cell.count}
       </span>
-      <span className="mt-s2 block font-mono text-2xs uppercase tracking-eyebrow opacity-80">
+      <span className="mt-s2 block font-mono text-2xs uppercase tracking-eyebrow">
         {cell.abbr}
       </span>
-      <span className="mt-s1 block text-2xs leading-snug opacity-80">{cell.desc}</span>
+      <span className="mt-s1 block text-2xs leading-snug">{cell.desc}</span>
     </td>
   );
 }

@@ -33,7 +33,7 @@ const config: Config = {
         },
         focus: "var(--focus-ring)",
         danger: "var(--danger-text)",
-        drift: "var(--c-amber)",
+        drift: "var(--drift-text)",
         coral: "var(--c-coral)",
         gauge: {
           low: "var(--gauge-low)",

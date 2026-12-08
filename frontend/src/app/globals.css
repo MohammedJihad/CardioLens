@@ -23,6 +23,7 @@
   --c-teal-text:   #277A6F;
   --c-amber:       #C98A3B;
   --c-coral:       #C2614E;
+  --drift-text:    #8F5A1C; /* amber for text, >= 4.5:1 on the light base */
   --c-error:       #B4452F;
 
   --bg:            var(--c-base);
@@ -138,6 +139,7 @@
     --c-teal-text:#46A89B;
     --c-amber:    #D69A4E;
     --c-coral:    #D2725E;
+    --drift-text: #D69A4E;
 
     --bg:            var(--c-base);
     --bg-surface:    var(--c-surface);
@@ -146,7 +148,7 @@
     --border-strong: #3A465A;
     --text:          var(--c-ink);
     --text-muted:    var(--c-muted);
-    --text-onprimary:#0E1117;
+    --text-onprimary:#F5F7FA;
     --accent:        var(--c-teal);
     --accent-text:   var(--c-teal-text);
     --primary:       #4C6190;
@@ -187,7 +189,7 @@
   --border-strong: #3A465A;
   --text:          var(--c-ink);
   --text-muted:    var(--c-muted);
-  --text-onprimary:#0E1117;
+  --text-onprimary:#F5F7FA;
   --accent:        var(--c-teal);
   --accent-text:   var(--c-teal-text);
   --primary:       #4C6190;
@@ -250,11 +252,19 @@
 
   a {
     color: var(--accent-text);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
   }
 
   ::selection {
     background-color: color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+
+  /* Grid items default to min-width:auto, so one wide table (scrollable inside its
+     own frame) would stretch the whole column past the viewport. */
+  .grid > * {
+    min-width: 0;
   }
 
   /* Keyboard focus — visible, ≥3:1 ring on every background it lands on */
@@ -294,6 +304,8 @@
 
   .visually-hidden {
     position: absolute;
+    left: 0;
+    top: 0;
     width: 1px;
     height: 1px;
     padding: 0;

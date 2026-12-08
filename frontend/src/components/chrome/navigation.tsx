@@ -61,7 +61,7 @@ export function Navigation() {
       className="sticky top-0 z-sticky border-b border-border bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-md"
     >
       <div className="mx-auto flex h-[60px] max-w-wide items-center justify-between gap-s4 px-s5">
-        <Link href="/" className="group flex items-center gap-s2 text-ink no-underline" aria-label="CardioLens home">
+        <Link href="/" className="group flex items-center gap-s2 text-ink no-underline">
           <LensMark className="h-[22px] w-[22px] text-accent transition-transform duration-slow ease-entrance group-hover:rotate-[30deg]" />
           <span className="font-display text-lg font-medium tracking-tight">CardioLens</span>
           <span className="rounded-full border border-border px-s2 py-[1px] font-mono text-2xs text-muted">2.0</span>

@@ -48,7 +48,7 @@ test("every internal link points at a built page or a declared redirect", () => 
   const redirects = new Set(["/try", "/results", "/external", "/thresholds", "/transparency", "/evidence"]);
   const broken = [];
   for (const f of html) {
-    for (const [, href] of fs.readFileSync(f, "utf8").matchAll(/href="(\/[^"#?]*)/g)) {
+    for (const [, href] of fs.readFileSync(f, "utf8").matchAll(/<a\b[^>]*?\shref="(\/[^"#?]*)/g)) {
       const p = href.replace(/\/$/, "") || "/";
       if (p.startsWith("/_next") || p.startsWith("/favicon")) continue;
       if (!routes.has(p) && !redirects.has(p)) broken.push(`${route(f)} → ${href}`);

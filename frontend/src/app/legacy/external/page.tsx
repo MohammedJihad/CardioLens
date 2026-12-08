@@ -86,7 +86,7 @@ export default function ExternalPage() {
           <li key={b.eyebrow} className="grid gap-s3 sm:grid-cols-[auto_1fr] sm:gap-s5">
             <span
               aria-hidden="true"
-              className="font-mono text-2xl tabular-nums text-border-strong"
+              className="font-mono text-2xl tabular-nums text-muted"
             >
               {String(i + 1).padStart(2, "0")}
             </span>

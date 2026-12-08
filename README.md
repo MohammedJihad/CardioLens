@@ -105,6 +105,8 @@ frontend/                    Next.js 15 (App Router, fully static), TypeScript, 
   src/components/v2/         hand-built accessible SVG charts and lab instruments
   src/data/v2/               snapshot generated from research results
   tests/                     parity, built-site (banned wording, links, h1/meta), data consistency
+  e2e/                       Playwright browser tests: every page, labs, explorer vs engine, legacy API (mocked),
+                             axe WCAG 2.2 AA in light and dark, mobile layout
 api/                         FastAPI service for the legacy 1.x demo only (stateless, rate-limited)
 src/ models/ reports/ data/  CardioLens 1.x — frozen
 ```
@@ -121,6 +123,7 @@ src/ models/ reports/ data/  CardioLens 1.x — frozen
 ```bash
 # website
 cd frontend && npm ci && npm run verify && npm run dev
+npm run test:e2e    # browser tests (uses your installed Google Chrome; run after `npm run build`)
 
 # research (Python 3.12, scikit-learn 1.8.0)
 pip install -r requirements.txt "scikit-learn==1.8.0" xgboost lightgbm catboost

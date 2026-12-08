@@ -3,7 +3,8 @@
 import * as React from "react";
 import { contributions, percentileOf, score, shiftOdds, type Profile } from "@/lib/v2/engine";
 import { LR, type TierKey } from "@/lib/v2/model";
-import { FEATURE_LABEL, FEATURE_UNIT } from "@/lib/v2/format";
+import { FEATURE_LABEL, FEATURE_UNIT, fmtScore as pctStr } from "@/lib/v2/format";
+import { PRESETS } from "@/lib/v2/presets";
 import { Segmented } from "./ui";
 import { cn } from "@/lib/utils";
 
@@ -26,18 +27,9 @@ const BIN: { key: keyof Profile; label: string; yes: string; no: string }[] = [
   { key: "diabetes", label: "Diagnosed diabetes", yes: "Yes", no: "No" },
 ];
 
-const PRESETS: { id: string; label: string; note: string; p: Profile }[] = [
-  { id: "a", label: "Pattern A", note: "45 · female · no risk factors", p: { age: 45, male: 0, sbp: 116, bmi: 24.5, bp_med: 0, smoker: 0, diabetes: 0, total_chol: 190, hdl: 62, hba1c: 5.3 } },
-  { id: "b", label: "Pattern B", note: "58 · male · smoker", p: { age: 58, male: 1, sbp: 138, bmi: 29, bp_med: 0, smoker: 1, diabetes: 0, total_chol: 225, hdl: 42, hba1c: 5.7 } },
-  { id: "c", label: "Pattern C", note: "68 · female · treated BP, diabetes", p: { age: 68, male: 0, sbp: 146, bmi: 31.5, bp_med: 1, smoker: 0, diabetes: 1, total_chol: 205, hdl: 48, hba1c: 7.4 } },
-  { id: "d", label: "Pattern D", note: "76 · male · several factors", p: { age: 76, male: 1, sbp: 162, bmi: 27, bp_med: 1, smoker: 1, diabetes: 1, total_chol: 240, hdl: 38, hba1c: 7.9 } },
-];
 
 
-function pctStr(p: number) {
-  if (p < 0.001) return "<0.1%";
-  return `${(p * 100).toFixed(p < 0.1 ? 1 : 0)}%`;
-}
+
 function ordinal(n: number) {
   const r = Math.round(n);
   const s = ["th", "st", "nd", "rd"], v = r % 100;
@@ -116,7 +108,7 @@ export function Explorer({ eraOddsRatio, laterEraOE }: { eraOddsRatio: number; l
       {/* Mobile: keep the score in view while inputs are edited (decorative duplicate). */}
       <div aria-hidden="true" className="fixed inset-x-0 bottom-0 z-sticky flex items-center justify-between gap-s3 border-t border-border bg-[color-mix(in_srgb,var(--bg-surface)_92%,transparent)] px-s5 py-s2 backdrop-blur lg:hidden">
         <span className="kicker">Model score</span>
-        <span className="num font-display text-2xl text-ink">{pctStr(s.probability)}</span>
+        <span data-testid="mobile-score" className="num font-display text-2xl text-ink">{pctStr(s.probability)}</span>
         <span className="num font-mono text-2xs text-muted">{ordinal(pctAll)} pct</span>
       </div>
 
@@ -126,7 +118,7 @@ export function Explorer({ eraOddsRatio, laterEraOE }: { eraOddsRatio: number; l
           <div className="grid gap-s5 p-s5 md:grid-cols-[1.1fr_1fr] md:p-s6">
             <div>
               <p className="kicker">Model score · 10-year cardiovascular death</p>
-              <p className="num mt-s3 font-display text-[3.75rem] leading-none tracking-tight text-ink">{pctStr(s.probability)}</p>
+              <p data-testid="model-score" className="num mt-s3 font-display text-[3.75rem] leading-none tracking-tight text-ink">{pctStr(s.probability)}</p>
               <p className="mt-s3 max-w-[38ch] text-sm leading-relaxed text-muted">
                 Model-estimated probability on research data: among US adults aged 40–79 without prior cardiovascular disease,
                 surveyed 1999–2008, about {Math.max(1, Math.round(s.probability * 1000))} in 1,000 with this input pattern died of a
@@ -154,7 +146,7 @@ export function Explorer({ eraOddsRatio, laterEraOE }: { eraOddsRatio: number; l
           {outOfRange.length || s.imputed.length ? (
             <div className="border-t border-border px-s5 py-s3 text-xs text-muted md:px-s6">
               {outOfRange.length ? <p>Outside the bulk of the training data: {outOfRange.map((f) => f.label.toLowerCase()).join(", ")}. The model extrapolates linearly here — treat the score with extra caution.</p> : null}
-              {s.imputed.length ? <p className="mt-s1">Filled as unknown: {s.imputed.map((k) => FEATURE_LABEL[k].toLowerCase()).join(", ")}.</p> : null}
+              {s.imputed.length ? <p data-testid="imputed-note" className="mt-s1">Filled as unknown: {s.imputed.map((k) => FEATURE_LABEL[k].toLowerCase()).join(", ")}.</p> : null}
             </div>
           ) : null}
         </div>

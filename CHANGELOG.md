@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.1 — Automated browser tests (December 2026)
+- Playwright end-to-end suite (96 tests) in CI and in the GitHub Pages deploy gate:
+  - every route, desktop and mobile: renders, no console or network errors, no horizontal overflow;
+  - lab interactions; explorer scores checked against the engine and the frozen Python value;
+  - legacy demo against a mocked API (success, 422/429/500, malformed and unreachable);
+  - keyboard navigation, theme persistence, reduced motion;
+  - axe WCAG 2.2 AA in light and dark.
+- Fixes found by the suite:
+  - accessible name of the home link;
+  - contrast of the dark-mode primary button, amber figures, the legacy banner link and confusion-matrix cells;
+  - links inside text are now underlined;
+  - invalid `<dl>` content;
+  - grid columns stretched by wide tables on mobile;
+  - visually-hidden tables overflowing;
+  - missing site icon (404 on every page).
+
 ## 2.0.0 — CardioLens 2.0 platform (December 2026)
 ### Added
 - In-browser model explorer for the pre-registered NHANES logistic regression: percentiles by age band, a model-based log-odds explanation, an era lens and pattern comparison. Nothing is sent or stored.

@@ -29,7 +29,7 @@ jobs:
         run: pytest -q -p no:warnings
 
   frontend:
-    name: Website · typecheck, lint, parity, build, built-site checks
+    name: Website · typecheck, lint, parity, build, built-site and browser tests
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -43,3 +43,14 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run verify
+      - name: Browser tests (Playwright on the runner's Google Chrome)
+        run: npm run test:e2e
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7
